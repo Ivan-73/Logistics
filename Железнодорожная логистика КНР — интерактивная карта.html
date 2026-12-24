@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Железнодорожная логистика КНР → ЕАЭС → Европа — интерактивная карта</title>
+<style>
+:root{--bg:#eef2f6;--panel:#fff;--ink:#0f2130;--muted:#5b6b7b;--line:#d6e0e9;--accent:#0b6a86;--accent2:#0e8aa8;--sh:0 6px 24px rgba(15,33,48,.07)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.top{background:linear-gradient(90deg,#082b3b,#0a3a4f);color:#dff1f8;padding:12px 20px}
+.top h1{font-size:19px;margin:0;font-weight:650}
+.top p{margin:2px 0 0;font-size:12px;color:#9fc6d6}
+.layout{display:grid;grid-template-columns:380px minmax(0,1fr);gap:16px;max-width:1500px;margin:0 auto;padding:16px}
+@media (max-width:1050px){.layout{grid-template-columns:1fr}}
+.side{display:flex;flex-direction:column;gap:14px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--sh)}
+h2{font-size:15px;margin:0 0 8px}
+h3{font-size:14px;margin:0 0 6px}
+label.field{display:flex;flex-direction:column;font-size:11px;color:var(--muted);gap:3px;margin-bottom:8px}
+select,input.search{width:100%;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;font-size:13px;background:#fff;color:var(--ink)}
+.btnrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.btn{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:9px;padding:6px 11px;cursor:pointer;font-size:12.5px;font-family:inherit}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:#fff;color:var(--accent)}
+.count{font-size:12px;color:var(--muted)}
+#matchList{max-height:300px;overflow:auto;margin-top:4px}
+.mrow{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:9px;padding:6px 8px;margin:5px 0;background:#fff;cursor:pointer;font-family:inherit}
+.mrow:hover{border-color:var(--accent)}
+.mrow.on{border-color:var(--accent);background:#eaf6fa}
+.mrow b{display:block;font-size:12.5px}
+.mrow span{font-size:11px;color:var(--muted)}
+.mapbox{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--sh)}
+#map{display:block;width:100%;height:auto;background:#dceef6}
+.legend{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:11px;line-height:1.5}
+.legend .ll{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.legend .sw{width:26px;height:3px;display:inline-block;border-radius:2px}
+.legend .sw.solid{background:#0b6a86}
+.legend .sw.dash{background:repeating-linear-gradient(90deg,#0b6a86 0 5px,transparent 5px 8px)}
+.legend .sw.dot{background:repeating-linear-gradient(90deg,#0b6a86 0 3px,transparent 3px 7px)}
+.legend .sw.kaz{background:#0b6a86}
+.legend .sw.zab{background:#d97706}
+.legend .sw.mon{background:#2563eb}
+.legend .sw.suf{background:#1a7f4b}
+.legend .sw.multi{background:#7c3aed}
+.legend .dia{width:9px;height:9px;border:2px solid #a15c07;background:#fff;transform:rotate(45deg);display:inline-block}
+.tip{display:none;position:fixed;z-index:999;pointer-events:none;max-width:330px;background:#0a3a4f;color:#eaf6fb;font-size:12px;line-height:1.4;padding:6px 9px;border-radius:7px;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.land{fill:#efe9dc;stroke:#c9d4c2;stroke-width:1}
+.water{fill:#dceef6;stroke:#bfd5e2;stroke-width:.7}
+.harbor{fill:#dceef6;stroke:none}
+.landlabel{font-size:12px;fill:#b3ab97;letter-spacing:1.5px;pointer-events:none;font-weight:700}
+.sealabel{font-size:9px;fill:#7fa9be;font-style:italic;pointer-events:none}
+.route-path{fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.3;cursor:pointer}
+.s-kaz{stroke:#0b6a86}.s-zab{stroke:#d97706}.s-mon{stroke:#2563eb}.s-suf{stroke:#1a7f4b}.s-multi{stroke:#7c3aed}
+.m-cons{stroke-dasharray:5 4}
+.m-multi{stroke-dasharray:2 3}
+.route-path:hover{opacity:.85;stroke-width:2.4}
+.route-path.active{stroke:#e11d48;stroke-width:3;opacity:1}
+.route-path.dim{opacity:.045;pointer-events:none}
+.station-node{cursor:pointer}
+.station-node .dot{fill:#fff;stroke:#0b6a86;stroke-width:1.6}
+.station-node.dest .dot{fill:#0b6a86}
+.station-node .hit{fill:transparent;stroke:none}
+.station-node:hover .dot{fill:#e11d48}
+.station-node text{font-size:9.5px;fill:#0f2130;pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:2.6;letter-spacing:.01em}
+.station-node text.small{font-size:8.4px}
+.station-node .leader{stroke:#7d98a8;stroke-width:.7;stroke-dasharray:2 1.5}
+.station-node.dim{opacity:.25}
+.station-node.active .dot{fill:#e11d48;stroke:#e11d48}
+.border-node{cursor:pointer}
+.border-node .diamond{fill:#fff;stroke:#a15c07;stroke-width:1.4}
+.border-node .hit{fill:transparent;stroke:none}
+.border-node:hover .diamond{fill:#fde8c8}
+.border-node.active .diamond{fill:#e11d48;stroke:#e11d48}
+.zoombox{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:4px;z-index:5}
+.zoombox button{width:28px;height:28px;border:1px solid var(--line);background:rgba(255,255,255,.95);border-radius:8px;cursor:pointer;font-size:16px;line-height:1;color:var(--ink);font-family:inherit}
+.zoombox button:hover{background:#eaf6fa}
+.dhead{font-size:17px;font-weight:650;line-height:1.25}
+.code{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:var(--accent)}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.kv div{border:1px solid var(--line);border-radius:10px;padding:7px 9px}
+.kv b{display:block;font-size:15px;line-height:1.25}
+.kv span{font-size:11px;color:var(--muted)}
+.lbl{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:8px 0 1px;font-weight:700}
+.muted{color:var(--muted)}
+.s{font-size:12px}
+.hint{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <h1>Железнодорожная логистика КНР → ЕАЭС → Европа: интерактивная карта</h1>
+  <p>22 станции · 32 маршрута · 5 коридоров · 7 погранпереходов · офлайн SVG</p>
+</header>
+
+<div class="layout">
+  <aside class="side">
+    <div class="panel">
+      <h2>Фильтры</h2>
+      <label class="field">Терминал отправления
+        <select id="fFrom"></select>
+      </label>
+      <label class="field">Терминал назначения
+        <select id="fTo"></select>
+      </label>
+      <label class="field">Страна назначения
+        <select id="fCountry"></select>
+      </label>
+      <label class="field">Коридор
+        <select id="fCorridor"></select>
+      </label>
+      <label class="field">Тип
+        <select id="fMode">
+          <option value="">Все</option>
+          <option value="block">Контейнерный поезд</option>
+          <option value="cons">Сборный</option>
+          <option value="multi">Мультимодально</option>
+        </select>
+      </label>
+      <label class="field">Поиск
+        <input class="search" id="fQ" type="search" placeholder="город, переход, специализация...">
+      </label>
+      <div class="btnrow">
+        <button class="btn ghost" id="btnReset" type="button">Сбросить</button>
+        <span class="count" id="matchCount"></span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Подробности</h2>
+      <div id="details">
+        <p class="hint">Выберите маршрут в списке, нажмите на линию на карте, станцию или переход.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Найденные маршруты</h2>
+      <div id="matchList"></div>
+    </div>
+  </aside>
+
+  <section class="mapbox">
+    <svg id="map" viewBox="0 0 1200 600" role="img" aria-label="Карта железнодорожных маршрутов КНР — ЕАЭС — Европа">
+      <rect x="0" y="0" width="1200" height="600" fill="#dceef6"></rect>
+      <g id="landLayer"></g>
+      <g id="geoLayer"></g>
+      <g id="routesLayer"></g>
+      <g id="bordersLayer"></g>
+      <g id="stationsLayer"></g>
+    </svg>
+    <div class="zoombox">
+      <button type="button" id="zIn" title="Увеличить">+</button>
+      <button type="button" id="zOut" title="Уменьшить">−</button>
+      <button type="button" id="zReset" title="Сбросить масштаб">⟲</button>
+    </div>
+    <div class="legend">
+      <div class="ll"><span class="sw kaz"></span> Казахстан</div>
+      <div class="ll"><span class="sw zab"></span> Забайкальск</div>
+      <div class="ll"><span class="sw mon"></span> Монголия</div>
+      <div class="ll"><span class="sw suf"></span> Суйфэньхэ</div>
+      <div class="ll"><span class="sw multi"></span> Мультимодально</div>
+      <div class="ll"><span class="sw solid"></span> Контейнерный поезд</div>
+      <div class="ll"><span class="sw dash"></span> Сборный</div>
+      <div class="ll"><span class="sw dot"></span> Мультимодально</div>
+      <div class="ll"><span class="dia"></span> погранпереход</div>
+      <div class="ll"><span style="width:10px;height:10px;border-radius:50%;border:2px solid #0b6a86;display:inline-block;background:#fff"></span> станция</div>
+    </div>
+    <div class="tip" id="tip"></div>
+  </section>
+</div>
+
+<script>
+/* ================= ДАННЫЕ ================= */
+var STATIONS = [
+ {code:"CN-SIA", name:"Сиань", short:"Сиань", lon:108.94, lat:34.34, region:"КНР", kind:"origin", desc:"Крупнейший хаб Китай—Европа: 5 300+ поездов (Шэньси, 2024).", lab:[106.0,39.0]},
+ {code:"CN-CKG", name:"Чунцин", short:"Чунцин", lon:106.55, lat:29.56, region:"КНР", kind:"origin", desc:"Первый маршрут Китай—Европа (Чунцин — Дуйсбург).", lab:[101.5,26.5]},
+ {code:"CN-CTU", name:"Чэнду", short:"Чэнду", lon:104.07, lat:30.57, region:"КНР", kind:"origin", desc:"Хаб Китай—Европа; Чэнду — Малашевиче 18,7 сут.", lab:[97.0,32.0]},
+ {code:"CN-CGO", name:"Чжэнчжоу", short:"Чжэнчжоу", lon:113.63, lat:34.75, region:"КНР", kind:"origin", desc:"Контейнерный хаб; маршруты в Гамбург и Москву.", lab:[117.0,39.0]},
+ {code:"CN-YIW", name:"Иу", short:"Иу", lon:120.07, lat:29.31, region:"КНР", kind:"origin", desc:"Хаб экспортных грузов Чжэцзяна.", lab:[125.0,29.5]},
+ {code:"CN-HRB", name:"Харбин", short:"Харбин", lon:126.53, lat:45.80, region:"КНР", kind:"origin", desc:"Восточный хаб; переход Забайкальск — Маньчжурия.", dx:4, dy:-35},
+ {code:"CN-SHE", name:"Шэньян", short:"Шэньян", lon:123.43, lat:41.80, region:"КНР", kind:"origin", desc:"Хаб Северо-Востока КНР.", dx:-37, dy:-9},
+ {code:"CN-CSX", name:"Чанша", short:"Чанша", lon:112.94, lat:28.23, region:"КНР", kind:"origin", desc:"Хаб Южного Китая; контейнерные поезда в Россию и Европу.", lab:[109.0,25.0]},
+ {code:"CN-URC", name:"Урумчи", short:"Урумчи", lon:87.62, lat:43.82, region:"КНР", kind:"origin", desc:"Ближайший к границе хаб: Хоргос и Достык.", dx:-30, dy:-26},
+ {code:"CN-SFH", name:"Суйфэньхэ", short:"Суйфэньхэ", lon:131.15, lat:44.40, region:"КНР", kind:"origin", desc:"Переход Гродеково — Суйфэньхэ (Дальний Восток).", dx:15, dy:-38},
+ {code:"CN-CAN", name:"Гуанчжоу", short:"Гуанчжоу", lon:113.26, lat:23.13, region:"КНР", kind:"origin", desc:"Хаб дельты Жемчужной реки.", lab:[116.5,20.6]},
+
+ {code:"KZ-ALA", name:"Алматы", short:"Алматы", lon:76.89, lat:43.24, region:"Казахстан", kind:"dest", desc:"Южная столица; распределительный центр Казахстана.", dx:13, dy:36},
+ {code:"KZ-NQZ", name:"Астана", short:"Астана", lon:71.43, lat:51.17, region:"Казахстан", kind:"dest", desc:"Столица; терминал и распределительный центр.", dx:-20, dy:-37},
+ {code:"KG-FRU", name:"Бишкек", short:"Бишкек", lon:74.59, lat:42.87, region:"Кыргызстан", kind:"dest", desc:"Ж/д ветка из Казахстана; основной терминал Кыргызстана.", dx:-30, dy:31},
+ {code:"AM-EVN", name:"Ереван", short:"Ереван", lon:44.51, lat:40.18, region:"Армения", kind:"dest", desc:"Ж/д связь с ЕАЭС ограничена: нужен мультимодальный маршрут.", dx:0, dy:41},
+ {code:"RU-MOW", name:"Москва", short:"Москва", lon:37.62, lat:55.75, region:"РФ", kind:"dest", desc:"Терминалы: Ворсино, Белый Раст, Электроугли.", dx:-14, dy:-40},
+ {code:"RU-LED", name:"Санкт-Петербург", short:"Санкт-Петербург", lon:30.32, lat:59.94, region:"РФ", kind:"dest", desc:"Терминал Шушары; выход на Балтику.", dx:-23, dy:-16},
+ {code:"BY-MSQ", name:"Минск", short:"Минск", lon:27.56, lat:53.90, region:"Беларусь", kind:"dest", desc:"Терминал Колядичи.", dx:24, dy:-34},
+ {code:"BY-BQT", name:"Брест", short:"Брест", lon:23.69, lat:52.10, region:"Беларусь", kind:"dest", desc:"Перегрузочный узел на границе с Польшей.", lab:[21.0,49.6]},
+ {code:"PL-MLW", name:"Малашевиче", short:"Малашевиче", lon:23.53, lat:52.02, region:"Европа", kind:"dest", desc:"Крупнейший терминал на границе ЕС; смена колеи 1520 → 1435 мм.", lab:[25.2,55.2]},
+ {code:"DE-DUI", name:"Дуйсбург", short:"Дуйсбург", lon:6.76, lat:51.43, region:"Европа", kind:"dest", desc:"Хаб западной Европы; конечная точка маршрута Чунцин — Дуйсбург.", dx:-15, dy:-20},
+ {code:"DE-HAM", name:"Гамбург", short:"Гамбург", lon:9.99, lat:53.55, region:"Европа", kind:"dest", desc:"Крупный портовый и ж/д терминал; маршруты Китай — Гамбург.", dx:-12, dy:-32}
+];
+
+var BORDERS = [
+ {id:"b1", name:"Достык — Алашанькоу", lon:82.48, lat:45.25, note:"Основной переход Казахстан — КНР; колея 1520 / 1435 мм."},
+ {id:"b2", name:"Хоргос — Алтынколь", lon:80.20, lat:44.20, note:"Сухой порт KTZE Khorgos Gateway; альтернатива Достыку."},
+ {id:"b3", name:"Забайкальск — Маньчжурия", lon:117.40, lat:49.60, note:"Восточное направление: Сибирь, Урал, Москва."},
+ {id:"b4", name:"Гродеково — Суйфэньхэ", lon:131.30, lat:44.30, note:"Дальний Восток; вспомогательный переход."},
+ {id:"b5", name:"Эрлянь — Замын-Ууд", lon:111.90, lat:43.65, note:"КНР — Монголия; монгольский коридор."},
+ {id:"b6", name:"Наушки — Сухэ-Батор", lon:106.20, lat:50.40, note:"Россия — Монголия; монгольский коридор."},
+ {id:"b7", name:"Брест — Тересполь", lon:23.60, lat:52.05, note:"ЕАЭС — ЕС; смена колеи 1520 → 1435 мм."}
+];
+
+var ROUTES = [
+ {id:"r1", from:"Сиань", to:"Алматы", country:"Казахстан", via:"Достык — Алашанькоу", corridor:"Казахстан", km:3300, days:"8–12", mode:"block", spec:"Короткое плечо до Казахстана; контейнерные поезда."},
+ {id:"r2", from:"Сиань", to:"Астана", country:"Казахстан", via:"Достык — Алашанькоу", corridor:"Казахстан", km:4500, days:"10–14", mode:"block", spec:"Контейнерные поезда в столицу Казахстана."},
+ {id:"r3", from:"Сиань", to:"Бишкек", country:"Кыргызстан", via:"Достык — Алашанькоу", corridor:"Казахстан", km:3600, days:"10–15", mode:"block", spec:"Через Казахстан; ж/д ветка в Кыргызстан."},
+ {id:"r4", from:"Сиань", to:"Ереван", country:"Армения", via:"Актау — Баку (паром)", corridor:"Мультимодально", km:6000, days:"20–30", mode:"multi", spec:"Мультимодально: ж/д + паром через Каспий; прямого ж/д сообщения нет."},
+ {id:"r5", from:"Сиань", to:"Москва", country:"РФ", via:"Достык — Алашанькоу", corridor:"Казахстан", km:7200, days:"14–18", mode:"block", spec:"Основной маршрут; терминалы Ворсино, Белый Раст, Электроугли."},
+ {id:"r6", from:"Сиань", to:"Санкт-Петербург", country:"РФ", via:"Достык — Алашанькоу", corridor:"Казахстан", km:8000, days:"18–22", mode:"block", spec:"Через Достык; терминал Шушары."},
+ {id:"r7", from:"Сиань", to:"Минск", country:"Беларусь", via:"Достык — Алашанькоу", corridor:"Казахстан", km:9000, days:"19–24", mode:"block", spec:"Через Достык; терминал Колядичи."},
+ {id:"r8", from:"Сиань", to:"Брест", country:"Беларусь", via:"Достык — Алашанькоу", corridor:"Казахстан", km:9800, days:"21–26", mode:"block", spec:"До границы ЕС; далее — перегруз в Малашевиче."},
+ {id:"r9", from:"Сиань", to:"Малашевиче", country:"Европа", via:"Достык → Брест → Малашевиче", corridor:"Казахстан", km:10200, days:"22–28", mode:"block", spec:"Вход в ЕС; смена колеи 1520 → 1435 мм."},
+ {id:"r10", from:"Сиань", to:"Дуйсбург", country:"Европа", via:"Достык → Брест → Малашевиче", corridor:"Казахстан", km:10800, days:"25–30", mode:"block", spec:"Западная Европа; конечный терминал Дуйсбург."},
+ {id:"r11", from:"Сиань", to:"Гамбург", country:"Европа", via:"Достык → Брест → Малашевиче", corridor:"Казахстан", km:11000, days:"26–32", mode:"block", spec:"Север Германии; выход на порты."},
+ {id:"r12", from:"Чунцин", to:"Москва", country:"РФ", via:"Достык — Алашанькоу", corridor:"Казахстан", km:7800, days:"16–20", mode:"block", spec:"Терминал Tuanjiecun; контейнерные поезда."},
+ {id:"r13", from:"Чунцин", to:"Брест", country:"Беларусь", via:"Достык — Алашанькоу", corridor:"Казахстан", km:10000, days:"23–27", mode:"block", spec:"До границы ЕС."},
+ {id:"r14", from:"Чунцин", to:"Дуйсбург", country:"Европа", via:"Достык → Брест → Малашевиче", corridor:"Казахстан", km:11000, days:"25–30", mode:"block", spec:"Исторический маршрут Чунцин — Дуйсбург."},
+ {id:"r15", from:"Чэнду", to:"Москва", country:"РФ", via:"Достык — Алашанькоу", corridor:"Казахстан", km:8000, days:"16–20", mode:"block", spec:"Контейнерные поезда в Москву."},
+ {id:"r16", from:"Чэнду", to:"Малашевиче", country:"Европа", via:"Достык → Брест → Малашевиче", corridor:"Казахстан", km:10000, days:"20–26", mode:"block", spec:"Средний срок 18,7 сут по выборке 214 поездов."},
+ {id:"r17", from:"Чэнду", to:"Дуйсбург", country:"Европа", via:"Достык → Брест → Малашевиче", corridor:"Казахстан", km:10500, days:"24–29", mode:"block", spec:"Западная Европа."},
+ {id:"r18", from:"Чжэнчжоу", to:"Москва", country:"РФ", via:"Достык — Алашанькоу", corridor:"Казахстан", km:7000, days:"14–18", mode:"block", spec:"Контейнерные поезда в Москву."},
+ {id:"r19", from:"Чжэнчжоу", to:"Гамбург", country:"Европа", via:"Достык → Брест → Малашевиче", corridor:"Казахстан", km:10200, days:"22–28", mode:"block", spec:"Контейнерный хаб Чжэнчжоу — Гамбург."},
+ {id:"r20", from:"Иу", to:"Малашевиче", country:"Европа", via:"Достык → Брест → Малашевиче", corridor:"Казахстан", km:10800, days:"24–30", mode:"block", spec:"Экспортные грузы Чжэцзяна."},
+ {id:"r21", from:"Иу", to:"Дуйсбург", country:"Европа", via:"Достык → Брест → Малашевиче", corridor:"Казахстан", km:11000, days:"25–32", mode:"block", spec:"Западная Европа."},
+ {id:"r22", from:"Харбин", to:"Москва", country:"РФ", via:"Забайкальск — Маньчжурия", corridor:"Забайкальск", km:6800, days:"14–18", mode:"block", spec:"Восточное направление; короткое плечо."},
+ {id:"r23", from:"Харбин", to:"Минск", country:"Беларусь", via:"Забайкальск — Маньчжурия", corridor:"Забайкальск", km:8600, days:"18–23", mode:"block", spec:"Через Забайкальск."},
+ {id:"r24", from:"Шэньян", to:"Москва", country:"РФ", via:"Забайкальск — Маньчжурия", corridor:"Забайкальск", km:8000, days:"16–20", mode:"block", spec:"Северо-Восток КНР — Россия."},
+ {id:"r25", from:"Чанша", to:"Москва", country:"РФ", via:"Достык — Алашанькоу", corridor:"Казахстан", km:7500, days:"15–20", mode:"block", spec:"Южный Китай — Москва."},
+ {id:"r26", from:"Урумчи", to:"Алматы", country:"Казахстан", via:"Хоргос — Алтынколь", corridor:"Казахстан", km:1500, days:"4–7", mode:"block", spec:"Короткое плечо; сухой порт Хоргос."},
+ {id:"r27", from:"Урумчи", to:"Астана", country:"Казахстан", via:"Хоргос — Алтынколь", corridor:"Казахстан", km:2500, days:"6–9", mode:"block", spec:"Через Хоргос."},
+ {id:"r28", from:"Суйфэньхэ", to:"Москва", country:"РФ", via:"Гродеково — Суйфэньхэ", corridor:"Суйфэньхэ", km:8500, days:"18–24", mode:"block", spec:"Дальневосточный переход."},
+ {id:"r29", from:"Гуанчжоу", to:"Москва", country:"РФ", via:"Достык — Алашанькоу", corridor:"Казахстан", km:9000, days:"18–25", mode:"block", spec:"Дельта Жемчужной реки — Москва."},
+ {id:"r30", from:"Сиань", to:"Москва", country:"РФ", via:"Эрлянь — Замын-Ууд — Наушки", corridor:"Монголия", km:7500, days:"18–24", mode:"block", spec:"Монгольский коридор; альтернатива Казахстану."},
+ {id:"r31", from:"Сиань", to:"Москва", country:"РФ", via:"Достык — Алашанькоу", corridor:"Казахстан", km:7200, days:"20–28", mode:"cons", spec:"Сборные грузы (LCL); консолидация на терминале."},
+ {id:"r32", from:"Чжэнчжоу", to:"Москва", country:"РФ", via:"Достык — Алашанькоу", corridor:"Казахстан", km:7000, days:"20–28", mode:"cons", spec:"Сборные грузы (LCL)."}
+];
+
+var MODE_L = {block:"Контейнерный поезд", cons:"Сборный", multi:"Мультимодально"};
+
+var byName = {}, byCode = {};
+STATIONS.forEach(function(s){ byName[s.name] = s; byCode[s.code] = s; });
+
+/* ================= ПРОЕКЦИЯ ================= */
+/* Охват: lon −8…137, lat 18…64; одна функция xy для всей графики */
+function xy(lon, lat){
+  return [ (lon + 8) * 8.276, (64 - lat) * 13.043 ];
+}
+function xyStr(lon, lat){
+  var a = xy(lon, lat);
+  return a[0].toFixed(1) + ' ' + a[1].toFixed(1);
+}
+
+/* ================= СУША ================= */
+var EURASIA = [
+[-5.6,36.0],[-7.4,37.2],[-9.0,37.0],[-9.4,38.7],[-8.8,41.2],[-8.9,43.0],[-4.0,43.5],[-1.5,43.4],[-1.2,45.0],[-1.0,46.2],[-2.2,47.2],[-4.7,48.4],[-1.5,49.6],[1.5,50.9],[4.0,52.0],[5.3,53.2],[8.0,53.7],[8.5,55.4],[10.5,57.6],
+[9.5,58.5],[7.0,58.0],[5.4,59.0],[4.8,61.0],[7.0,63.0],[11.0,64.5],[14.5,67.0],[18.0,69.0],[21.0,70.5],[25.5,71.3],
+[30.0,70.8],[33.0,69.8],[36.0,69.0],[40.0,68.2],[44.0,68.3],[47.0,67.5],[53.0,68.7],[58.0,69.0],[60.0,69.8],[66.0,71.0],[69.0,72.5],[70.0,73.5],[72.0,72.5],[75.0,71.5],[78.0,72.5],[80.0,73.5],[85.0,74.5],[90.0,75.3],[95.0,76.0],[100.0,76.6],[104.0,77.1],[108.0,76.3],[112.0,75.4],[116.0,74.8],[120.0,74.0],[124.0,73.3],[128.0,73.5],[132.0,72.5],[136.0,71.5],[140.0,72.5],[144.0,71.5],[150.0,71.0],[156.0,70.5],[160.0,69.8],[166.0,69.5],[170.0,70.0],[176.0,69.5],[180.0,68.7],[184.0,68.0],[188.0,67.0],[190.5,66.1],
+[188.0,65.0],[184.0,64.0],[180.0,64.5],[177.0,64.7],[174.0,63.0],[170.0,62.0],[166.0,61.5],[163.0,60.8],[160.0,60.5],[157.0,59.0],[155.0,58.5],[153.0,57.5],[151.0,56.5],[150.0,55.5],[148.0,54.5],[146.0,53.5],[143.0,53.0],[141.0,52.0],
+[141.0,50.5],[140.0,49.0],[139.0,47.5],[137.0,46.0],[135.0,44.5],[133.0,43.5],[132.0,43.0],[131.3,42.6],[130.6,42.5],
+[129.5,41.5],[128.5,40.0],[127.5,39.5],[129.0,37.5],[129.5,35.5],[127.0,34.5],[126.3,35.5],[126.5,37.0],[125.0,38.0],[125.0,39.0],[124.5,39.8],[122.5,39.2],[121.5,38.8],[121.0,39.5],[121.5,40.5],[122.0,40.8],[120.0,40.5],[119.0,39.8],[118.0,39.2],[117.7,38.9],[117.5,38.2],[118.0,37.8],[119.0,37.5],[120.5,37.5],[122.0,37.5],[122.5,37.2],[122.0,36.5],[120.5,36.0],[119.5,35.0],[120.0,34.0],[121.0,32.5],[121.8,31.5],[122.0,30.8],[121.5,29.5],[121.0,28.0],[120.0,27.0],[119.5,25.8],[118.5,24.5],[117.0,23.5],[115.0,22.8],[113.8,22.5],[112.5,21.5],[110.5,21.0],[110.0,20.5],[108.5,21.5],[107.0,21.0],[106.0,20.0],[106.0,18.0],[108.0,16.5],[109.0,14.5],[109.0,12.5],[107.0,10.5],[105.0,9.0],[103.0,8.5],[101.5,9.0],[100.5,10.5],[100.0,12.0],[99.5,13.5],[100.0,14.5],[100.5,13.0],[102.0,12.0],[103.5,10.5],[104.5,8.5],[103.8,1.3],[101.0,2.5],[99.5,5.0],[98.5,8.0],[98.0,10.0],[98.5,13.0],[97.5,16.0],[96.5,16.5],[95.0,15.8],[94.0,18.0],[93.0,19.5],[91.0,22.0],[89.0,22.0],[87.0,21.5],[85.0,19.5],[82.0,17.0],[80.5,15.0],[80.0,13.0],[79.8,10.5],[77.5,8.2],[75.5,11.5],[73.5,16.0],[72.8,19.0],[72.5,21.0],[70.0,20.8],[68.5,23.0],[66.5,25.0],[62.0,25.2],[58.0,25.5],[56.5,26.8],[56.5,25.0],[59.5,22.5],[58.0,20.0],[55.0,17.5],[52.0,15.5],[48.0,14.0],[45.5,12.8],[43.3,12.6],
+[40.0,18.0],[37.0,24.0],[34.0,28.5],[32.3,31.2],
+[33.0,33.0],[36.0,36.0],[35.0,38.0],[33.0,40.0],[30.0,41.0],[28.0,41.5],[26.0,41.0],[24.0,40.0],[23.0,39.0],[21.0,39.5],[19.0,40.5],[17.0,41.5],[15.0,41.5],[13.0,45.0],[10.0,44.5],[8.0,44.0],[5.0,43.5],[2.0,42.5],[0.0,40.0],[-1.0,38.0],[-3.0,37.0],[-5.6,36.0]
+];
+
+var AFRICA = [
+[32.5,31.2],[30.0,31.6],[27.0,31.3],[24.0,31.8],[20.0,32.5],[17.0,31.0],[15.0,32.3],[12.0,33.5],[10.5,34.5],[10.0,37.0],[8.5,37.0],[3.0,36.8],[-2.0,35.5],[-5.5,35.8],[-7.0,34.0],[-9.5,32.0],[-9.5,30.0],[-12.0,28.0],[-14.0,26.0],[-16.0,22.0],[-17.0,18.0],[-16.0,14.5],[-14.0,11.0],[-5.0,5.0],[5.0,4.0],[15.0,4.0],[25.0,5.0],[35.0,6.0],[42.0,8.0],[48.0,11.0],[51.0,12.0],[44.0,11.5],[43.0,12.5],[42.0,14.0],[40.0,16.0],[38.0,19.0],[37.0,22.0],[35.0,25.0],[34.0,28.0],[33.5,29.5]
+];
+
+var KAMCHATKA = [[160.8,60.2],[162.0,59.5],[163.0,58.0],[163.0,56.5],[162.3,55.3],[161.2,54.2],[160.0,53.2],[159.0,52.2],[158.0,51.4],[157.0,50.9],[156.4,51.6],[156.0,52.5],[155.7,53.5],[155.7,54.7],[156.0,55.8],[156.6,57.0],[157.6,58.0],[158.6,58.8],[159.3,59.6],[159.5,60.3]];
+var SAKHALIN = [[142.0,46.1],[142.6,46.5],[143.2,46.6],[143.4,47.5],[143.3,49.0],[143.2,50.5],[142.9,52.0],[142.6,53.5],[142.3,54.3],[142.0,53.5],[141.9,52.0],[141.9,50.5],[142.0,49.0],[141.9,47.5],[141.8,46.7]];
+var HOKKAIDO = [[140.3,42.3],[141.5,41.8],[143.0,42.2],[144.5,42.8],[145.5,43.4],[145.3,44.3],[144.8,45.4],[143.5,44.5],[142.2,45.3],[141.4,45.5],[141.2,44.2],[140.5,43.3]];
+var HONSHU = [[141.4,41.4],[142.0,40.2],[141.3,39.0],[141.0,38.0],[140.0,36.8],[139.8,35.5],[138.5,34.7],[137.0,34.6],[136.0,33.6],[135.0,33.5],[134.0,34.3],[133.2,34.6],[134.0,35.6],[135.5,35.7],[136.5,36.5],[137.5,37.4],[138.5,37.8],[139.5,39.0],[140.3,40.5]];
+var KYUSHU = [[130.2,33.6],[131.5,33.4],[132.0,32.5],[131.5,31.2],[130.5,31.0],[129.8,32.0],[129.5,33.0]];
+var SHIKOKU = [[132.3,33.4],[134.2,33.7],[134.6,34.4],[133.3,34.3],[132.4,34.0]];
+var TAIWAN = [[120.1,22.0],[120.8,21.8],[121.6,22.5],[121.9,24.0],[121.9,25.0],[121.2,25.1],[120.7,24.0],[120.0,23.0]];
+var HAINAN = [[108.6,18.3],[109.6,18.0],[110.6,18.4],[111.0,19.5],[110.4,20.1],[109.4,19.9],[108.6,19.3]];
+var UK = [[-5.2,50.1],[-3.0,50.5],[-1.0,50.7],[1.4,51.0],[1.2,52.0],[1.7,52.6],[0.2,53.6],[-0.5,54.5],[-1.5,55.5],[-2.5,56.5],[-2.0,57.7],[-3.5,58.6],[-5.0,58.5],[-5.0,57.0],[-4.0,55.5],[-4.5,54.0],[-3.5,53.2],[-4.5,52.0],[-5.2,51.2]];
+var IRELAND = [[-9.9,51.5],[-8.0,51.8],[-6.2,52.2],[-5.8,54.0],[-6.5,55.2],[-8.0,55.3],[-10.0,54.2],[-9.8,53.0]];
+var SRILANKA = [[79.7,9.3],[80.8,9.7],[81.8,8.5],[81.5,6.5],[80.2,5.9],[79.6,7.0],[79.7,8.5]];
+var NOVAYA_ZEMLYA = [[52.0,71.0],[54.0,72.5],[57.0,73.5],[60.0,74.5],[66.0,76.5],[68.5,77.0],[65.0,76.0],[60.0,74.0],[56.0,72.0],[52.5,70.8]];
+var SUMATRA = [[95.2,5.8],[97.8,5.0],[99.5,3.3],[100.5,1.5],[102.0,0.4],[103.5,0.2],[103.0,1.6],[101.0,3.0],[99.5,4.3],[97.5,5.5]];
+var KURILS = [
+ [[155.5,50.7],[156.5,50.9],[156.4,50.0],[155.6,49.9]],
+ [[154.0,49.2],[154.9,48.9],[154.7,48.4],[154.0,48.6]],
+ [[152.1,47.4],[152.9,47.2],[152.7,46.7],[152.1,46.9]],
+ [[149.5,45.9],[150.5,45.8],[150.2,45.1],[149.4,45.2]],
+ [[147.3,45.2],[148.6,45.4],[148.4,44.4],[147.3,44.3]],
+ [[144.6,43.8],[145.6,44.2],[145.5,43.3],[144.7,43.2]]
+];
+var LAND = [EURASIA, AFRICA, KAMCHATKA, SAKHALIN, HOKKAIDO, HONSHU, KYUSHU, SHIKOKU, TAIWAN, HAINAN, UK, IRELAND, SRILANKA, NOVAYA_ZEMLYA].concat(KURILS, [SUMATRA]);
+
+/* ================= ВОДА (вырезы поверх суши) ================= */
+var MEDITERRANEAN = [[-5.5,35.8],[-3,37],[-1,38],[0,40],[2,42.5],[5,43.5],[8,44],[10,44.5],[13,45],[15,41.5],[17,41.5],[19,40.5],[21,39.5],[23,39],[24,40],[26,41],[28,41.5],[30,41],[33,40],[35,38],[36,36],[33,33],[32.3,31.2],[31,31.3],[28,31],[24,32],[20,32.5],[17,31],[15,32.5],[12,33.5],[10,34],[8,34.5],[5,35.5],[2,35.5],[0,35.3],[-3,35.5]];
+var BLACK_SEA = [[27.6,41.2],[28.0,42.5],[29.5,43.5],[31.0,45.2],[33.0,45.6],[34.5,44.8],[36.0,45.2],[37.5,45.0],[39.0,44.5],[41.0,43.2],[41.6,42.0],[40.5,41.2],[38.0,41.0],[35.5,41.5],[33.0,42.0],[31.0,41.5],[29.5,41.2]];
+var CASPIAN = [[46.8,37.0],[47.5,40.0],[48.5,42.5],[49.5,45.0],[51.0,46.8],[53.0,46.5],[54.0,44.5],[53.0,42.0],[52.5,39.5],[51.5,37.0],[50.0,36.7],[48.5,36.8]];
+var BALTIC = [[12.5,54.5],[21.0,54.6],[22.5,56.5],[24.0,58.0],[27.0,59.5],[30.5,60.0],[29.5,60.2],[26.0,59.8],[23.0,58.6],[20.0,57.0],[17.0,56.0],[14.0,55.5]];
+var RED_SEA = [[43.6,12.3],[42.0,14.0],[40.0,18.0],[37.0,24.0],[34.5,28.5],[32.3,30.0],[31.8,30.5],[32.0,31.5],[33.0,31.5],[34.5,29.0],[36.5,25.0],[38.5,21.0],[41.0,16.0],[43.0,13.0],[44.0,12.5]];
+var GULF_ADEN = [[43.5,12.5],[45.0,11.5],[48.0,11.5],[51.0,12.0],[50.0,13.5],[48.0,14.0],[45.5,12.8],[43.5,12.5]];
+var PERSIAN_GULF = [[47.6,30.2],[49.5,29.8],[51.0,28.5],[53.0,27.3],[55.5,26.8],[56.7,26.9],[57.0,26.3],[55.5,25.4],[53.5,24.2],[51.5,24.2],[50.5,25.5],[49.5,27.0],[48.1,28.6],[47.6,29.5]];
+var STRAITS = [[22.0,36.0],[25.0,36.0],[28.0,36.0],[30.5,36.5],[30.5,38.0],[29.5,39.0],[29.5,40.0],[30.0,41.0],[29.4,41.5],[28.5,41.4],[27.2,41.0],[26.0,40.4],[24.8,39.8],[23.5,38.5],[22.0,37.0]];
+var BOHAI = [[117.6,38.3],[118.0,38.0],[119.0,37.7],[120.2,37.7],[121.5,37.7],[122.2,37.9],[122.3,38.5],[121.8,39.2],[121.0,39.8],[121.6,40.3],[122.0,40.7],[121.0,40.9],[120.0,40.6],[119.0,40.0],[118.0,39.2],[117.5,38.7]];
+var PEARL = [[113.4,22.9],[113.2,22.5],[113.5,22.1],[114.0,22.0],[114.5,22.1],[114.6,22.5],[114.4,22.9],[114.0,23.0]];
+var ANIVA = [[142.1,45.9],[142.4,46.2],[142.7,46.5],[142.8,47.0],[142.3,47.0],[141.9,46.4]];
+var AVACHA = [[158.2,52.6],[158.8,52.7],[159.1,52.9],[158.9,53.2],[158.4,53.1],[158.0,52.9]];
+var WATER = [MEDITERRANEAN, BLACK_SEA, CASPIAN, BALTIC, RED_SEA, GULF_ADEN, PERSIAN_GULF, STRAITS, BOHAI, PEARL, ANIVA, AVACHA];
+
+/* ================= ГЕОМЕТРИЯ ================= */
+function polyPoints(poly){
+  return poly.map(function(p){ var a = xy(p[0], p[1]); return a[0].toFixed(1) + ',' + a[1].toFixed(1); }).join(' ');
+}
+function buildLand(){
+  var html = LAND.map(function(poly){ return '<polygon class="land" points="' + polyPoints(poly) + '"></polygon>'; }).join('');
+  html += WATER.map(function(poly){ return '<polygon class="water" points="' + polyPoints(poly) + '"></polygon>'; }).join('');
+  document.getElementById('landLayer').innerHTML = html;
+}
+
+function buildGeoLabels(){
+  var labels = [
+    ['КИТАЙ', 103.5, 33.5, 'landlabel'],
+    ['КАЗАХСТАН', 66.0, 47.5, 'landlabel'],
+    ['РОССИЯ', 52.0, 58.5, 'landlabel'],
+    ['МОНГОЛИЯ', 102.0, 46.0, 'landlabel'],
+    ['БЕЛАРУСЬ', 27.5, 51.0, 'landlabel'],
+    ['ПОЛЬША', 18.0, 50.0, 'landlabel'],
+    ['ГЕРМАНИЯ', 10.5, 49.8, 'landlabel'],
+    ['УКРАИНА', 31.5, 48.5, 'landlabel'],
+    ['ТУРЦИЯ', 33.0, 39.0, 'landlabel'],
+    ['ИРАН', 50.0, 33.0, 'landlabel'],
+    ['БАЛТИЙСКОЕ МОРЕ', 19.0, 57.6, 'sealabel'],
+    ['ЧЁРНОЕ МОРЕ', 34.0, 43.0, 'sealabel'],
+    ['КАСПИЙСКОЕ МОРЕ', 50.5, 41.5, 'sealabel'],
+    ['СРЕДИЗЕМНОЕ МОРЕ', 20.0, 34.0, 'sealabel'],
+    ['ЯПОНСКОЕ МОРЕ', 134.5, 39.5, 'sealabel', 'end'],
+    ['ЖЁЛТОЕ МОРЕ', 122.5, 35.0, 'sealabel']
+  ];
+  document.getElementById('geoLayer').innerHTML = labels.map(function(l){
+    var a = xy(l[1], l[2]);
+    var ta = l[4] ? ' text-anchor="' + l[4] + '"' : ' text-anchor="middle"';
+    return '<text class="' + l[3] + '" x="' + a[0].toFixed(0) + '" y="' + a[1].toFixed(0) + '"' + ta + '>' + l[0] + '</text>';
+  }).join('');
+}
+
+/* ================= ЖЕЛЕЗНОДОРОЖНАЯ СЕТЬ (путевые точки) ================= */
+var XIAN_DOSTYK = [[107.2,34.4],[105.5,35.8],[103.8,36.1],[102.6,37.9],[100.4,38.9],[98.3,39.8],[96.0,41.2],[93.5,42.8],[90.5,42.9],[89.2,42.9],[87.6,43.8],[85.5,44.5],[84.0,45.0],[82.5,45.15]];
+
+function cnToDostyk(name){
+  switch (name) {
+    case 'Сиань': return XIAN_DOSTYK.slice();
+    case 'Чунцин': return [[106.3,31.0],[106.2,32.8],[107.0,34.2]].concat(XIAN_DOSTYK);
+    case 'Чэнду': return [[104.8,32.0],[105.5,33.4],[107.2,34.3]].concat(XIAN_DOSTYK);
+    case 'Чжэнчжоу': return [[112.4,34.6],[110.5,34.5],[108.9,34.3]].concat(XIAN_DOSTYK);
+    case 'Иу': return [[119.0,30.5],[117.0,32.2],[115.0,33.8],[113.6,34.7],[112.4,34.6],[110.5,34.5],[108.9,34.3]].concat(XIAN_DOSTYK);
+    case 'Чанша': return [[112.9,30.0],[113.5,32.0],[113.6,34.7],[112.4,34.6],[110.5,34.5],[108.9,34.3]].concat(XIAN_DOSTYK);
+    case 'Гуанчжоу': return [[113.3,25.5],[112.9,28.2],[112.9,30.0],[113.5,32.0],[113.6,34.7],[112.4,34.6],[110.5,34.5],[108.9,34.3]].concat(XIAN_DOSTYK);
+    case 'Урумчи': return [[88.5,43.7],[86.5,44.2],[84.5,44.6],[83.0,44.9],[82.5,45.15]];
+  }
+  return [];
+}
+
+var KAZ_TO_MOSCOW = [[81.8,45.5],[79.9,46.9],[76.0,48.0],[73.5,49.8],[71.43,51.17],[69.4,53.3],[69.2,54.9],[65.3,55.4],[61.4,55.2],[56.0,54.7],[50.1,53.2],[45.0,53.2],[39.7,54.6]];
+var KAZ_TO_ALMATY = [[81.8,45.5],[79.9,46.9],[78.4,45.0],[77.5,44.0]];
+var KAZ_TO_BISHKEK = [[81.8,45.5],[79.9,46.9],[78.4,45.0],[77.5,44.0],[76.89,43.24],[75.2,43.0]];
+var KAZ_TO_ASTANA = [[81.8,45.5],[79.9,46.9],[76.0,48.0],[73.5,49.8]];
+
+var URC_TO_KHORGOS = [[88.5,43.7],[86.5,44.2],[84.5,44.6],[83.0,44.9],[80.2,44.2]];
+var KHORGOS_TO_ALMATY = [[79.8,44.0],[79.0,43.8],[77.8,43.4]];
+var KHORGOS_TO_ASTANA = [[79.8,44.0],[79.9,46.5],[78.0,47.8],[75.0,49.2],[73.5,49.8]];
+
+var ZAB_FROM_HRB = [[126.5,47.5],[124.5,49.0],[121.5,49.6],[119.5,49.6]];
+var ZAB_FROM_SHE = [[123.0,44.0],[121.5,46.5],[119.8,48.5]];
+var ZAB_TO_UUDE = [[115.5,51.3],[113.4,52.0],[111.0,52.0],[107.6,51.8]];
+var TRANS_UUDE_TO_MOSCOW = [[107.6,51.8],[104.3,52.3],[101.0,53.5],[97.0,55.0],[92.9,56.0],[88.0,55.7],[82.9,55.0],[78.0,55.2],[73.4,55.0],[69.5,56.0],[65.5,57.2],[62.5,57.0],[60.6,56.8],[58.0,57.3],[56.2,58.0],[52.0,57.5],[48.0,56.8],[44.0,56.3],[41.5,56.0],[37.62,55.75]];
+
+var MON_FROM_XIAN = [[110.0,36.5],[111.0,39.5],[111.7,40.8],[112.0,43.6]];
+var MON_TO_UUDE = [[111.3,44.5],[108.0,46.0],[106.9,47.9],[106.2,50.2],[106.2,50.5],[107.6,51.8]];
+var SFH_TO_UUDE = [[131.4,44.2],[131.9,43.8],[133.5,45.5],[135.1,48.5],[132.0,50.3],[128.0,51.8],[124.0,52.5],[120.0,52.0],[117.5,51.5],[113.4,52.0],[107.6,51.8]];
+
+var MULTI_TO_AKTAU = [[75.0,43.2],[72.0,44.8],[68.0,45.0],[64.0,45.0],[59.0,44.3],[55.0,44.4],[51.1,43.6]];
+var MULTI_FERRY = [[50.3,42.5],[49.9,40.4]];
+var MULTI_BAKU_YEREVAN = [[47.5,41.5],[45.8,41.7]];
+
+function afterMoscow(to){
+  var toMinsk = [[34.5,55.3],[31.5,54.6],[29.0,54.0],[27.56,53.90]];
+  var toBrest = toMinsk.concat([[26.2,53.2],[24.8,52.4],[23.69,52.10]]);
+  var toMal = toBrest.concat([[23.53,52.02]]);
+  var toBerlin = toMal.concat([[22.3,52.2],[21.0,52.2],[18.6,52.4],[16.9,52.4],[15.0,52.3],[13.4,52.5]]);
+  switch (to) {
+    case 'Санкт-Петербург': return [[35.5,57.2],[33.5,58.5],[31.5,59.3]];
+    case 'Минск': return toMinsk;
+    case 'Брест': return toBrest;
+    case 'Малашевиче': return toMal;
+    case 'Дуйсбург': return toBerlin.concat([[11.5,52.0],[10.0,51.5],[8.0,51.5]]);
+    case 'Гамбург': return toBerlin.concat([[12.0,53.5]]);
+  }
+  return [];
+}
+
+function corridorClass(c){
+  if (c === 'Казахстан') return 'kaz';
+  if (c === 'Забайкальск') return 'zab';
+  if (c === 'Монголия') return 'mon';
+  if (c === 'Суйфэньхэ') return 'suf';
+  return 'multi';
+}
+
+function pathThrough(a, mids, b){
+  var pts = [a];
+  for (var i = 0; i < mids.length; i++) pts.push({lon: mids[i][0], lat: mids[i][1]});
+  pts.push(b);
+  return 'M ' + pts.map(function(p){
+    var c = xy(p.lon, p.lat);
+    return c[0].toFixed(1) + ' ' + c[1].toFixed(1);
+  }).join(' L ');
+}
+
+function routeD(r){
+  var a = byName[r.from], b = byName[r.to];
+  var mid = [];
+  function add(arr){ for (var i = 0; i < arr.length; i++) mid.push(arr[i]); }
+  var c = r.corridor;
+
+  if (c === 'Казахстан') {
+    if (r.from === 'Урумчи') {
+      add(URC_TO_KHORGOS);
+      if (r.to === 'Алматы') add(KHORGOS_TO_ALMATY);
+      else if (r.to === 'Астана') add(KHORGOS_TO_ASTANA);
+    } else {
+      add(cnToDostyk(r.from));
+      if (r.to === 'Алматы') add(KAZ_TO_ALMATY);
+      else if (r.to === 'Бишкек') add(KAZ_TO_BISHKEK);
+      else if (r.to === 'Астана') add(KAZ_TO_ASTANA);
+      else { add(KAZ_TO_MOSCOW); add(afterMoscow(r.to)); }
+    }
+  } else if (c === 'Забайкальск') {
+    add(r.from === 'Харбин' ? ZAB_FROM_HRB : ZAB_FROM_SHE);
+    add(ZAB_TO_UUDE);
+    add(TRANS_UUDE_TO_MOSCOW);
+    add(afterMoscow(r.to));
+  } else if (c === 'Монголия') {
+    add(MON_FROM_XIAN);
+    add(MON_TO_UUDE);
+    add(TRANS_UUDE_TO_MOSCOW);
+    add(afterMoscow(r.to));
+  } else if (c === 'Суйфэньхэ') {
+    add(SFH_TO_UUDE);
+    add(TRANS_UUDE_TO_MOSCOW);
+    add(afterMoscow(r.to));
+  } else if (c === 'Мультимодально') {
+    add(cnToDostyk('Сиань'));
+    add(KAZ_TO_ALMATY);
+    add(MULTI_TO_AKTAU);
+    add(MULTI_FERRY);
+    add(MULTI_BAKU_YEREVAN);
+  }
+  return pathThrough(a, mid, b);
+}
+
+/* ================= ОТРИСОВКА ================= */
+function buildRoutes(){
+  document.getElementById('routesLayer').innerHTML = ROUTES.map(function(r){
+    var cc = corridorClass(r.corridor);
+    return '<path class="route-path s-' + cc + ' m-' + r.mode + '" data-rid="' + r.id + '" d="' + routeD(r) + '" vector-effect="non-scaling-stroke"></path>';
+  }).join('');
+}
+
+function buildBorders(){
+  document.getElementById('bordersLayer').innerHTML = BORDERS.map(function(b){
+    var a = xy(b.lon, b.lat);
+    return '<g class="border-node" data-bid="' + b.id + '" transform="translate(' + a[0].toFixed(1) + ',' + a[1].toFixed(1) + ')">' +
+      '<circle class="hit" r="9"></circle>' +
+      '<path class="diamond" d="M0,-4 L4,0 L0,4 L-4,0 Z"></path>' +
+    '</g>';
+  }).join('');
+}
+
+function buildStations(){
+  document.getElementById('stationsLayer').innerHTML = STATIONS.map(function(p){
+    var a = xy(p.lon, p.lat);
+    var rr = p.lab ? 3 : 4.2;
+    var inner = '<circle class="hit" r="' + (rr + 6) + '"></circle><circle class="dot" r="' + rr + '"></circle>';
+    if (p.lab){
+      var L = xy(p.lab[0], p.lab[1]);
+      var lx = L[0] - a[0], ly = L[1] - a[1];
+      inner += '<line class="leader" x1="0" y1="0" x2="' + lx.toFixed(1) + '" y2="' + ly.toFixed(1) + '"></line>' +
+               '<text class="small" x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" dominant-baseline="middle">' + esc(p.short) + '</text>';
+    } else {
+      inner += '<text class="plabel" x="' + (p.dx || 0) + '" y="' + (p.dy || 0) + '" text-anchor="middle">' + esc(p.short) + '</text>';
+    }
+    return '<g class="station-node ' + (p.kind || '') + '" data-code="' + p.code + '" transform="translate(' + a[0].toFixed(1) + ',' + a[1].toFixed(1) + ')">' + inner + '</g>';
+  }).join('');
+}
+
+/* ================= УТИЛИТЫ ================= */
+function $(s, r){ return (r || document).querySelector(s); }
+function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+function esc(s){ return String(s === undefined || s === null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function fmtInt(x){ return Number(x).toLocaleString('ru-RU'); }
+function routeById(id){ for (var i = 0; i < ROUTES.length; i++) if (ROUTES[i].id === id) return ROUTES[i]; return null; }
+function borderById(id){ for (var i = 0; i < BORDERS.length; i++) if (BORDERS[i].id === id) return BORDERS[i]; return null; }
+
+/* ================= ФИЛЬТРЫ ================= */
+var currentMatches = [];
+var activeId = null;
+
+function fillSelects(){
+  function opts(arr){ return '<option value="">Все</option>' + arr.map(function(v){ return '<option value="' + esc(v) + '">' + esc(v) + '</option>'; }).join(''); }
+  var froms = [], tos = [], countries = [], corridors = [];
+  ROUTES.forEach(function(r){
+    if (froms.indexOf(r.from) < 0) froms.push(r.from);
+    if (tos.indexOf(r.to) < 0) tos.push(r.to);
+    if (countries.indexOf(r.country) < 0) countries.push(r.country);
+    if (corridors.indexOf(r.corridor) < 0) corridors.push(r.corridor);
+  });
+  froms.sort(function(a,b){ return a.localeCompare(b, 'ru'); });
+  tos.sort(function(a,b){ return a.localeCompare(b, 'ru'); });
+  countries.sort(function(a,b){ return a.localeCompare(b, 'ru'); });
+  corridors.sort(function(a,b){ return a.localeCompare(b, 'ru'); });
+  $('#fFrom').innerHTML = opts(froms);
+  $('#fTo').innerHTML = opts(tos);
+  $('#fCountry').innerHTML = opts(countries);
+  $('#fCorridor').innerHTML = opts(corridors);
+}
+
+function applyFilters(){
+  var from = $('#fFrom').value, to = $('#fTo').value, country = $('#fCountry').value;
+  var corr = $('#fCorridor').value, mode = $('#fMode').value, q = ($('#fQ').value || '').trim().toLowerCase();
+
+  currentMatches = ROUTES.filter(function(r){
+    if (from && r.from !== from) return false;
+    if (to && r.to !== to) return false;
+    if (country && r.country !== country) return false;
+    if (corr && r.corridor !== corr) return false;
+    if (mode && r.mode !== mode) return false;
+    if (q){
+      var s = (r.from + ' ' + r.to + ' ' + r.via + ' ' + r.corridor + ' ' + r.country + ' ' + r.spec).toLowerCase();
+      if (s.indexOf(q) < 0) return false;
+    }
+    return true;
+  });
+
+  var mset = {}, stHit = {};
+  currentMatches.forEach(function(r){
+    mset[r.id] = 1;
+    stHit[r.from] = 1;
+    stHit[r.to] = 1;
+  });
+
+  $$('.route-path').forEach(function(el){
+    el.classList.toggle('dim', !mset[el.getAttribute('data-rid')]);
+  });
+  $$('.station-node').forEach(function(el){
+    var st = byCode[el.getAttribute('data-code')];
+    el.classList.toggle('dim', st ? !stHit[st.name] : true);
+  });
+
+  $('#matchCount').textContent = 'Найдено: ' + currentMatches.length + ' из ' + ROUTES.length + ' маршрутов';
+  renderMatchList();
+
+  if (currentMatches.length === 1){
+    showRoute(currentMatches[0].id);
+  } else if (activeId && !mset[activeId]){
+    clearSelection();
+  }
+}
+
+function renderMatchList(){
+  var box = $('#matchList');
+  if (!currentMatches.length){
+    box.innerHTML = '<p class="hint">Нет маршрутов под выбранные условия.</p>';
+    return;
+  }
+  var arr = currentMatches.slice().sort(function(a, b){ return a.km - b.km; });
+  box.innerHTML = arr.map(function(r){
+    return '<button type="button" class="mrow' + (r.id === activeId ? ' on' : '') + '" data-rid="' + r.id + '">' +
+      '<b>' + esc(r.from) + ' → ' + esc(r.to) + '</b>' +
+      '<span>' + fmtInt(r.km) + ' км · ' + esc(r.days) + ' сут · ' + esc(MODE_L[r.mode]) + ' · ' + esc(r.corridor) + '</span>' +
+    '</button>';
+  }).join('');
+}
+
+function resetFilters(){
+  ['fFrom','fTo','fCountry','fCorridor','fMode','fQ'].forEach(function(id){ $('#' + id).value = ''; });
+  activeId = null;
+  $$('.route-path.active').forEach(function(el){ el.classList.remove('active'); });
+  $$('.station-node.active').forEach(function(el){ el.classList.remove('active'); });
+  $$('.border-node.active').forEach(function(el){ el.classList.remove('active'); });
+  applyFilters();
+  $('#details').innerHTML = '<p class="hint">Выберите маршрут в списке, нажмите на линию на карте, станцию или переход.</p>';
+}
+
+/* ================= КАРТОЧКИ ================= */
+function showRoute(id){
+  var r = routeById(id);
+  if (!r) return;
+  activeId = id;
+
+  $$('.route-path').forEach(function(el){
+    el.classList.toggle('active', el.getAttribute('data-rid') === id);
+  });
+  $$('.station-node').forEach(function(el){ el.classList.remove('active'); });
+  $$('.border-node').forEach(function(el){ el.classList.remove('active'); });
+
+  $('#details').innerHTML =
+    '<div class="dhead">' + esc(r.from) + ' → ' + esc(r.to) + '</div>' +
+    '<div class="muted s">' + esc(r.spec || '') + '</div>' +
+    '<div class="kv">' +
+      '<div><b>' + fmtInt(r.km) + '</b><span>км</span></div>' +
+      '<div><b>' + esc(r.days) + '</b><span>сут (ориентир.)</span></div>' +
+      '<div><b>' + esc(r.corridor) + '</b><span>коридор</span></div>' +
+      '<div><b>' + esc(MODE_L[r.mode]) + '</b><span>тип</span></div>' +
+    '</div>' +
+    '<p class="lbl">Через</p><p>' + esc(r.via) + '</p>' +
+    '<p class="lbl">Страна назначения</p><p>' + esc(r.country) + '</p>' +
+    '<p class="lbl">Станции</p><p>' + esc(r.from) + ' → ' + esc(r.to) + '</p>';
+
+  $$('#matchList .mrow').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-rid') === id);
+  });
+}
+
+function showStation(code){
+  var p = byCode[code];
+  if (!p) return;
+  activeId = null;
+  $$('.route-path.active').forEach(function(el){ el.classList.remove('active'); });
+  $$('.border-node.active').forEach(function(el){ el.classList.remove('active'); });
+  $$('.station-node').forEach(function(el){ el.classList.toggle('active', el.getAttribute('data-code') === code); });
+
+  var rs = ROUTES.filter(function(r){ return r.from === p.name || r.to === p.name; });
+  $('#details').innerHTML =
+    '<div class="dhead">' + esc(p.name) + ' <span class="code">' + esc(p.code) + '</span></div>' +
+    '<p class="muted s">' + esc(p.region) + ' · ' + (p.kind === 'origin' ? 'терминал отправления' : 'терминал назначения') + '</p>' +
+    '<p>' + esc(p.desc || '') + '</p>' +
+    '<p>Маршрутов со станцией: <b>' + rs.length + '</b></p>' +
+    '<div>' + rs.map(function(r){
+      return '<button type="button" class="mrow" data-show-route="' + r.id + '">' +
+        '<b>' + esc(r.from) + ' → ' + esc(r.to) + '</b>' +
+        '<span>' + fmtInt(r.km) + ' км · ' + esc(r.days) + ' сут · ' + esc(r.corridor) + '</span>' +
+      '</button>';
+    }).join('') + '</div>';
+}
+
+function showBorder(id){
+  var b = borderById(id);
+  if (!b) return;
+  activeId = null;
+  $$('.route-path.active').forEach(function(el){ el.classList.remove('active'); });
+  $$('.station-node.active').forEach(function(el){ el.classList.remove('active'); });
+  $$('.border-node').forEach(function(el){ el.classList.toggle('active', el.getAttribute('data-bid') === id); });
+
+  $('#details').innerHTML =
+    '<div class="dhead">' + esc(b.name) + '</div>' +
+    '<p class="muted s">Пограничный переход</p>' +
+    '<p>' + esc(b.note) + '</p>';
+}
+
+function clearSelection(){
+  activeId = null;
+  $$('.route-path.active').forEach(function(el){ el.classList.remove('active'); });
+  $('#details').innerHTML = '<p class="hint">Выберите маршрут в списке, нажмите на линию на карте, станцию или переход.</p>';
+}
+
+/* ================= ЗУМ / ПАН ================= */
+var VB = {x:0, y:0, w:1200, h:600};
+function setVB(){
+  $('#map').setAttribute('viewBox', VB.x.toFixed(1) + ' ' + VB.y.toFixed(1) + ' ' + VB.w.toFixed(1) + ' ' + VB.h.toFixed(1));
+}
+function zoomAt(cx, cy, f){
+  var nw = VB.w * f, nh = VB.h * f;
+  if (nw < 150 || nw > 1700) return;
+  VB.x = cx - (cx - VB.x) * f;
+  VB.y = cy - (cy - VB.y) * f;
+  VB.w = nw; VB.h = nh;
+  setVB();
+}
+function zoomBy(f){ zoomAt(VB.x + VB.w / 2, VB.y + VB.h / 2, f); }
+function resetZoom(){ VB = {x:0, y:0, w:1200, h:600}; setVB(); }
+
+function wireZoom(){
+  $('#zIn').addEventListener('click', function(){ zoomBy(0.75); });
+  $('#zOut').addEventListener('click', function(){ zoomBy(1.3333); });
+  $('#zReset').addEventListener('click', resetZoom);
+  var svg = $('#map');
+  svg.addEventListener('wheel', function(e){
+    e.preventDefault();
+    var pt = svg.createSVGPoint();
+    pt.x = e.clientX; pt.y = e.clientY;
+    var ctm = svg.getScreenCTM();
+    if (!ctm) return;
+    var loc = pt.matrixTransform(ctm.inverse());
+    zoomAt(loc.x, loc.y, e.deltaY < 0 ? 0.82 : 1.22);
+  }, {passive:false});
+}
+
+/* ================= ПОДСКАЗКИ И КЛИКИ ================= */
+function showTip(html, x, y){
+  var t = $('#tip');
+  t.innerHTML = html;
+  t.style.display = 'block';
+  var left = Math.min(x + 14, window.innerWidth - 350);
+  t.style.left = left + 'px';
+  t.style.top = (y + 14) + 'px';
+}
+function hideTip(){ $('#tip').style.display = 'none'; }
+
+function wireMap(){
+  var svg = $('#map');
+
+  svg.addEventListener('mousemove', function(e){
+    var p = e.target.closest ? e.target.closest('.route-path') : null;
+    if (p){
+      var r = routeById(p.getAttribute('data-rid'));
+      if (r){
+        showTip('<b>' + esc(r.from) + ' → ' + esc(r.to) + '</b><br>' +
+          fmtInt(r.km) + ' км · ' + esc(r.days) + ' сут<br>' +
+          esc(MODE_L[r.mode]) + ' · ' + esc(r.corridor) + '<br>' + esc(r.via), e.clientX, e.clientY);
+        return;
+      }
+    }
+    var g = e.target.closest ? e.target.closest('.station-node') : null;
+    if (g){
+      var st = byCode[g.getAttribute('data-code')];
+      if (st){
+        var cnt = 0;
+        ROUTES.forEach(function(rr){ if (rr.from === st.name || rr.to === st.name) cnt++; });
+        showTip('<b>' + esc(st.name) + '</b> (' + esc(st.code) + ')<br>' + esc(st.region) + ' · маршрутов: ' + cnt, e.clientX, e.clientY);
+        return;
+      }
+    }
+    var bn = e.target.closest ? e.target.closest('.border-node') : null;
+    if (bn){
+      var b = borderById(bn.getAttribute('data-bid'));
+      if (b){
+        showTip('<b>' + esc(b.name) + '</b><br>Пограничный переход', e.clientX, e.clientY);
+        return;
+      }
+    }
+    hideTip();
+  });
+  svg.addEventListener('mouseleave', hideTip);
+
+  svg.addEventListener('click', function(e){
+    var p = e.target.closest ? e.target.closest('.route-path') : null;
+    if (p){ showRoute(p.getAttribute('data-rid')); return; }
+    var g = e.target.closest ? e.target.closest('.station-node') : null;
+    if (g){ showStation(g.getAttribute('data-code')); return; }
+    var bn = e.target.closest ? e.target.closest('.border-node') : null;
+    if (bn){ showBorder(bn.getAttribute('data-bid')); }
+  });
+
+  $('#matchList').addEventListener('click', function(e){
+    var b = e.target.closest('.mrow');
+    if (!b) return;
+    showRoute(b.getAttribute('data-rid'));
+  });
+
+  $('#details').addEventListener('click', function(e){
+    var b = e.target.closest('[data-show-route]');
+    if (b) showRoute(b.getAttribute('data-show-route'));
+  });
+
+  $('#btnReset').addEventListener('click', resetFilters);
+  ['fFrom','fTo','fCountry','fCorridor','fMode'].forEach(function(id){
+    $('#' + id).addEventListener('change', applyFilters);
+  });
+  $('#fQ').addEventListener('input', applyFilters);
+}
+
+/* ================= СТАРТ ================= */
+function init(){
+  buildLand();
+  buildGeoLabels();
+  buildRoutes();
+  buildBorders();
+  buildStations();
+  fillSelects();
+  wireMap();
+  wireZoom();
+  applyFilters();
+}
+init();
+</script>
+</body>
+</html>

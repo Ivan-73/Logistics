@@ -1,0 +1,1022 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Железнодорожная логистика КНР → ЕАЭС → Европа</title>
+<style>
+:root{--bg:#eef2f6;--panel:#fff;--ink:#0f2130;--muted:#5b6b7b;--line:#d6e0e9;--accent:#0b6a86;--accent2:#0e8aa8;--soft:#e4f2f8;--ok:#1a7f4b;--warn:#a15c07;--bad:#b42318;--info:#1d4ed8;--r:14px;--sh:0 6px 24px rgba(15,33,48,.07)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+h1,h2,h3,h4{margin:0 0 .4em;line-height:1.25}
+h2{font-size:22px;letter-spacing:-.01em}
+h3{font-size:17px}
+p{margin:.4em 0}
+a{color:var(--accent)}
+.muted{color:var(--muted)}
+.s{font-size:12px}
+code{background:#eef4f8;padding:1px 5px;border-radius:5px;font-size:12.5px}
+[data-sid]{scroll-margin-top:170px}
+.flash{outline:3px solid var(--accent2);outline-offset:2px;border-radius:10px;transition:outline .3s}
+.top{position:sticky;top:0;z-index:60;background:linear-gradient(180deg,#082b3b,#0a3a4f);color:#dff1f8;box-shadow:0 2px 14px rgba(0,0,0,.18)}
+.top-in{max-width:1500px;margin:0 auto;padding:10px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.brand{display:flex;gap:10px;align-items:center;flex:1 1 320px;min-width:260px}
+.brand .ico{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.1);display:grid;place-items:center;font-size:20px}
+.brand h1{font-size:17px;font-weight:650;margin:0}
+.brand .sub{font-size:11.5px;color:#9fc6d6;margin:0}
+.search{position:relative;flex:1 1 260px;max-width:430px}
+.search input{width:100%;padding:9px 12px 9px 34px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:14px;outline:none}
+.search input::placeholder{color:#9fc6d6}
+.search .mag{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.7}
+.spanel{position:absolute;top:44px;left:0;right:0;background:#fff;color:var(--ink);border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.3);max-height:430px;overflow:auto;display:none;z-index:70}
+.spanel.on{display:block}
+.sres{display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;border:0;background:#fff;border-bottom:1px solid var(--line);padding:8px 12px;cursor:pointer}
+.sres:hover{background:#eef7fb}
+.sres-t{font-weight:600;font-size:13.5px}
+.sres-s{font-size:11.5px;color:var(--muted)}
+.sr-empty{padding:12px;color:var(--muted)}
+.btn{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:9px;padding:7px 12px;cursor:pointer;font-size:13px;font-family:inherit}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:#fff;color:var(--accent)}
+.tabs{max-width:1500px;margin:0 auto;padding:0 12px 8px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabbtn{white-space:nowrap;border:0;background:transparent;color:#b9d9e6;padding:8px 12px;border-radius:10px;cursor:pointer;font-size:13.5px;font-family:inherit}
+.tabbtn:hover{background:rgba(255,255,255,.08);color:#fff}
+.tabbtn.on{background:#e4f2f8;color:#0a3a4f;font-weight:650}
+main{max-width:1500px;margin:0 auto;padding:20px 16px 90px}
+.tab{display:none}
+.tab.on{display:block;animation:fade .2s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sec-head{margin:6px 0 14px}
+.sec-head p{max-width:950px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--sh);margin:14px 0}
+.grid{display:grid;gap:14px}
+.cards{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent2);border-radius:12px;padding:14px;box-shadow:var(--sh)}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card h3{font-size:15.5px;margin-top:6px}
+p.lbl{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:10px 0 2px;font-weight:700}
+p.note{font-size:12.5px;background:#fff7e0;border-left:3px solid var(--warn);padding:6px 8px;border-radius:6px}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;cursor:pointer;font-size:12.5px;font-family:inherit}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.searchbox{border:1px solid var(--line);border-radius:9px;padding:6px 10px;font:inherit;font-size:13.5px;min-width:220px}
+.tw{overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+th{position:sticky;top:0;background:#f2f7fa;font-weight:650;font-size:12px;color:#3d5566;z-index:1;white-space:nowrap}
+th[data-sort]{cursor:pointer;user-select:none}
+th.asc::after{content:" ↑"}th.desc::after{content:" ↓"}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f7fbfd}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.wide{min-width:1080px}
+.code{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;color:var(--accent);letter-spacing:.02em}
+details summary{cursor:pointer;font-size:12px;color:var(--accent)}
+details p{margin:.3em 0}
+.badge{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:650;white-space:nowrap}
+.b-block{background:#e3f5ec;color:var(--ok)}
+.b-cons{background:#e7effd;color:var(--info)}
+.b-multi{background:#fdf0dc;color:var(--warn)}
+.b-base{background:#eef2f6;color:#425a6b}
+.b-est{background:#fff7e0;color:var(--warn)}
+.st-ok{background:#e3f5ec;color:var(--ok)}
+.st-upd{background:#e3eefc;color:var(--info)}
+.st-no{background:#fdecea;color:var(--bad)}
+.st-chk{background:#fdf0dc;color:var(--warn)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin:12px 0}
+.filters label{display:flex;flex-direction:column;font-size:11.5px;color:var(--muted);gap:3px}
+.filters select,.filters input{border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;font-size:13px}
+.filters .grow{flex:1 1 220px}
+.filters .grow input{width:100%}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+.fact{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--sh)}
+.fact .fv{font-size:19px;font-weight:700;line-height:1.2}
+.fact .fl{font-size:11.5px;color:var(--muted)}
+.qs{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.qs-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;gap:10px;align-items:flex-start;box-shadow:var(--sh)}
+.qs-n{flex:0 0 26px;height:26px;border-radius:8px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}
+.qs-card p{margin:0;font-size:13.5px;flex:1}
+.cheat{background:linear-gradient(180deg,#f6fbfd,#fff)}
+.cheat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px;font-size:13.5px}
+.formula{font-family:ui-monospace,Consolas,monospace;font-size:13px;background:#eef7fb;padding:5px 8px;border-radius:7px;display:inline-block;margin:4px 0}
+.gl-grid{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
+.gl{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.gl-term{font-weight:700;margin-bottom:2px}
+.formulas{margin:.4em 0 .4em 1.1em;padding:0}
+.formulas li{margin:.3em 0}
+.const-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:8px 0}
+.cf{display:flex;flex-direction:column;font-size:11.5px;color:var(--muted);gap:3px}
+.cf b{font-size:15px;color:var(--ink)}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:14px;align-items:start}
+.crow{display:flex;flex-wrap:wrap;gap:10px}
+.crow label{display:flex;flex-direction:column;font-size:11.5px;color:var(--muted);gap:3px;flex:1 1 130px;min-width:120px}
+.crow input,.crow select{border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;font-size:13.5px;width:100%}
+.calc-out{font-size:13.5px;background:#eef8fb;border-left:4px solid var(--accent2);padding:8px 10px;border-radius:8px}
+.conv{display:grid;gap:8px}
+.cline{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px}
+.cline input{flex:1 1 70px;min-width:70px;border:1px solid var(--line);border-radius:8px;padding:5px 6px;font:inherit;font-size:13px}
+table.mini-table{width:100%;font-size:12.5px;margin-top:8px}
+table.mini-table th,table.mini-table td{padding:4px 6px}
+table.mini-table tr.tot{font-weight:700;background:#f2f9fc}
+.srcs{margin:.4em 0 .4em 1.1em;padding:0;font-size:13px}
+.srcs li{margin:.25em 0}
+.port-list{display:grid;gap:10px}
+.port{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh)}
+.port summary{padding:12px 14px;cursor:pointer;font-size:15px;font-weight:650;list-style-position:inside}
+.port summary .pname{font-weight:700}
+.port[open] summary{border-bottom:1px solid var(--line);background:#f4fafc;border-radius:12px 12px 0 0}
+.port-body{padding:12px 14px}
+@media (max-width:760px){.calc-grid{grid-template-columns:1fr}.top-in{padding:8px 12px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <div class="ico">🚆</div>
+      <div>
+        <h1>Железнодорожная логистика КНР → ЕАЭС → Европа</h1>
+        <p class="sub">Интерактивная памятка · контейнерные и вагонные отправки</p>
+      </div>
+    </div>
+    <div class="search">
+      <span class="mag">🔍</span>
+      <input id="gsInput" type="search" autocomplete="off" placeholder="Поиск по всей памятке: переход, терминал, маршрут, термин...">
+      <div class="spanel" id="gsPanel"></div>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button class="tabbtn on" data-tab="quick">Быстрый старт</button>
+    <button class="tabbtn" data-tab="stock">Подвижной состав</button>
+    <button class="tabbtn" data-tab="hubs">Погранпереходы и терминалы</button>
+    <button class="tabbtn" data-tab="routes">Маршруты</button>
+    <button class="tabbtn" data-tab="nav">Навигация и расчёты</button>
+    <button class="tabbtn" data-tab="glossary">Глоссарий</button>
+    <button class="tabbtn" data-tab="checks">Достоверность</button>
+    <button class="tabbtn" data-tab="tocheck">Требует проверки</button>
+  </nav>
+</header>
+
+<main>
+
+<section class="tab on" id="tab-quick">
+  <div class="sec-head">
+    <h2>Быстрый старт</h2>
+    <p class="muted">Ключевые правила для новичка + шпаргалка по единицам. Памятка собрана из информации по открытым источникам.</p>
+  </div>
+  <div class="grid qs" id="qsGrid"></div>
+  <div class="panel cheat">
+    <h3>Шпаргалка: железнодорожные единицы и формулы</h3>
+    <div class="cheat-grid">
+      <div><b>1520 мм</b> — колея ЕАЭС</div>
+      <div><b>1435 мм</b> — колея КНР и ЕС</div>
+      <div><b>1 платформа</b> = 1×40′ или 2×20′</div>
+      <div><b>1 TEU</b> ≤ 24 т; <b>1 FEU</b> ≤ 30,48 т брутто</div>
+      <div><b>800–1000 км/сут</b> — маршрутная скорость</div>
+      <div><b>1 фут</b> = 0,3048 м; <b>1 миля</b> = 1,609 км</div>
+    </div>
+    <p class="formula">Время хода (сут) = Расстояние (км) ÷ Скорость (км/сут)</p>
+    <p class="formula">Срок = ход + граница + перегруз + таможня + резерв</p>
+    <p><button class="btn ghost" id="goNav">Открыть «Навигация и расчёты» →</button></p>
+    <p class="muted s">Расчётные значения — ориентировочно, без учёта очередей, погоды и простоев.</p>
+  </div>
+</section>
+
+<section class="tab" id="tab-stock">
+  <div class="sec-head">
+    <h2>Подвижной состав и типы отправок</h2>
+    <p class="muted">Вагоны, контейнеры и типы отправок, которые встречаются в ж/д логистике КНР → ЕАЭС → Европа.</p>
+  </div>
+  <div class="toolbar">
+    <div class="chips" id="stChips">
+      <button class="chip on" data-cat="all">Все</button>
+      <button class="chip" data-cat="Подвижной состав">Подвижной состав</button>
+      <button class="chip" data-cat="Контейнеры">Контейнеры</button>
+      <button class="chip" data-cat="Типы отправок">Типы отправок</button>
+    </div>
+    <input id="stSearch" class="searchbox" placeholder="Поиск по типам...">
+    <span class="muted s" id="stCount"></span>
+  </div>
+  <div class="grid cards" id="stGrid"></div>
+</section>
+
+<section class="tab" id="tab-hubs">
+  <div class="sec-head">
+    <h2>Погранпереходы и терминалы</h2>
+    <p class="muted">Стыки КНР — ЕАЭС — ЕС и терминалы, через которые идут маршруты. Нажмите на карточку, чтобы раскрыть подробности.</p>
+  </div>
+  <h3>ПОГРАНИЧНЫЕ ПЕРЕХОДЫ</h3>
+  <div class="port-list" id="bordersList"></div>
+  <h3 style="margin-top:22px">ТЕРМИНАЛЫ КНР</h3>
+  <div class="port-list" id="cnTermList"></div>
+  <h3 style="margin-top:22px">ТЕРМИНАЛЫ ЕАЭС</h3>
+  <div class="port-list" id="eaeuTermList"></div>
+  <h3 style="margin-top:22px">ТЕРМИНАЛЫ ЕВРОПЫ</h3>
+  <div class="port-list" id="euTermList"></div>
+</section>
+
+<section class="tab" id="tab-routes">
+  <div class="sec-head">
+    <h2>Маршруты КНР → ЕАЭС → Европа</h2>
+    <p class="muted">Контейнерные поезда, сборные отправки и мультимодальные схемы. Расстояния и сроки — ориентировочные оценки по открытым данным.</p>
+  </div>
+
+  <div class="filters">
+    <label>Откуда <select id="fFrom"><option value="">Все</option></select></label>
+    <label>Страна назначения <select id="fCountry"><option value="">Все</option></select></label>
+    <label>Коридор <select id="fCorridor"><option value="">Все</option></select></label>
+    <label>Тип <select id="fMode">
+      <option value="">Все</option>
+      <option value="block">Контейнерный поезд</option>
+      <option value="cons">Сборный</option>
+      <option value="multi">Мультимодально</option>
+    </select></label>
+    <label class="grow">Поиск <input id="fQ" placeholder="город, переход, специализация..."></label>
+    <button class="btn ghost" id="fReset">Сбросить</button>
+    <span class="muted s" id="fCount"></span>
+  </div>
+
+  <div class="tw">
+    <table class="wide" id="routesTable">
+      <thead><tr>
+        <th data-sort="from">Откуда</th>
+        <th data-sort="to">Куда</th>
+        <th>Через</th>
+        <th data-sort="km" class="num">Км</th>
+        <th data-sort="days" class="num">Срок, сут</th>
+        <th>Тип</th>
+        <th>Подробнее</th>
+      </tr></thead>
+      <tbody id="rtBody"></tbody>
+    </table>
+  </div>
+  <p class="muted s">Срок — ориентировочный (терминал–терминал), включает границу и перегруз; зависит от загрузки и очередей. Расстояния — оценка по ж/д трассам (±10%).</p>
+</section>
+
+<section class="tab" id="tab-nav">
+  <div class="sec-head">
+    <h2>Навигация и расчёты</h2>
+    <p class="muted">Единицы, формулы и калькуляторы. Все значения — ориентировочные: без учёта простоев, очередей и таможни.</p>
+  </div>
+
+  <div class="panel">
+    <h3>Единицы измерения</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Величина</th><th>Значение</th><th>Примечание</th></tr></thead>
+        <tbody>
+          <tr><td>1 фут</td><td>0,3048 м</td><td>Длина контейнера: 20′ ≈ 6,06 м; 40′ ≈ 12,19 м</td></tr>
+          <tr><td>1 миля</td><td>1,609 км</td><td>Перевод в километры</td></tr>
+          <tr><td>1 сутки</td><td>24 часа</td><td></td></tr>
+          <tr><td>Колея 1520 мм</td><td>Россия, Казахстан, Беларусь, Кыргызстан</td><td>Широкая колея ЕАЭС</td></tr>
+          <tr><td>Колея 1435 мм</td><td>КНР, Европа</td><td>Стандартная колея; на стыке — перегруз или смена колёсных пар</td></tr>
+          <tr><td>1 фитинговая платформа</td><td>1×40′ или 2×20′</td><td>45′ — отдельная платформа</td></tr>
+          <tr><td>Маршрутная скорость</td><td>800–1000 км/сут</td><td>Контейнерный поезд по выделенной нитке</td></tr>
+          <tr><td>1 TEU</td><td>до 24 т брутто</td><td>20-футовый контейнер (ISO)</td></tr>
+          <tr><td>1 FEU</td><td>до 30,48 т брутто</td><td>40-футовый контейнер (ISO)</td></tr>
+          <tr><td>Пример</td><td>7 200 км ÷ 900 км/сут = 8 сут хода</td><td>Без учёта стоянок и границы</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Формулы</h3>
+    <ul class="formulas">
+      <li><code>Время хода (сут) = Расстояние (км) / Скорость (км/сут)</code></li>
+      <li><code>Расстояние (км) = Скорость (км/сут) × Время (сут)</code></li>
+      <li><code>Скорость (км/сут) = Расстояние (км) / Время (сут)</code></li>
+      <li><code>Оборот = время хода туда + время хода обратно + стоянки (погрузка/выгрузка) + резерв</code></li>
+      <li><code>Срок доставки = ход + граница + перегруз + таможня + резерв</code></li>
+    </ul>
+    <p>Пересчёт: мили → км (× 1,609); футы → метры (× 0,3048); часы → сутки (÷ 24); TEU → FEU (÷ 2).</p>
+  </div>
+
+  <div class="panel">
+    <h3>Константы расчётов</h3>
+    <div class="const-grid" id="constGrid"></div>
+    <p class="muted s">Значения констант используются во всех калькуляторах.</p>
+  </div>
+
+  <div class="calc-grid">
+
+    <div class="panel calc">
+      <h3>1. Расстояние / Скорость / Время</h3>
+      <div class="crow">
+        <label>Расстояние <input id="c1d" inputmode="decimal" placeholder="напр. 7200"><select id="c1du"><option value="km">км</option><option value="mile">мили</option></select></label>
+        <label>Скорость <input id="c1s" inputmode="decimal" placeholder="напр. 900"><select id="c1su"><option value="kmd">км/сутки</option><option value="kmh">км/ч</option></select></label>
+        <label>Время <input id="c1t" inputmode="decimal" placeholder="напр. 8"><select id="c1tu"><option value="d">сутки</option><option value="h">часы</option></select></label>
+      </div>
+      <p class="calc-out" id="c1out">Заполните любые два поля — третье рассчитается.</p>
+      <p class="muted s">Ориентировочно, без учёта стоянок и границы.</p>
+    </div>
+
+    <div class="panel calc">
+      <h3>2. Оборот рейса</h3>
+      <div class="crow">
+        <label>Расстояние в одну сторону, км <input id="c2d" inputmode="decimal" value="7200"></label>
+        <label>Скорость, км/сутки <input id="c2s" inputmode="decimal" value="900"></label>
+        <label>Погрузка, сут <input id="c2load" inputmode="decimal" value="1"></label>
+        <label>Выгрузка, сут <input id="c2dis" inputmode="decimal" value="1"></label>
+        <label>Обратное плечо, км <input id="c2back" inputmode="decimal" value="7200"></label>
+        <label>Резерв, % от ходового времени <input id="c2pct" inputmode="decimal" value="5"></label>
+        <label>Доп. буфер, сут <input id="c2buf" inputmode="decimal" value="0"></label>
+      </div>
+      <div id="c2out"></div>
+      <p class="muted s">Рейс (доставка) = ход туда + стоянки + резерв. Оборот = ход туда + ход обратно + стоянки + резерв.</p>
+    </div>
+
+    <div class="panel calc">
+      <h3>3. Пересчёт единиц</h3>
+      <div class="conv">
+        <div class="cline"><span>км</span><input id="cvKm" inputmode="decimal"><span>⇄</span><span>мили</span><input id="cvMile" inputmode="decimal"></div>
+        <div class="cline"><span>метры</span><input id="cvM" inputmode="decimal"><span>⇄</span><span>футы</span><input id="cvFt" inputmode="decimal"></div>
+        <div class="cline"><span>кг</span><input id="cvKg" inputmode="decimal"><span>⇄</span><span>тонны</span><input id="cvT" inputmode="decimal"></div>
+        <div class="cline"><span>TEU</span><input id="cvTeu" inputmode="decimal"><span>⇄</span><span>FEU</span><input id="cvFeu" inputmode="decimal"></div>
+      </div>
+      <p class="muted s">Введите значение в любом поле — остальные пересчитаются.</p>
+    </div>
+
+    <div class="panel calc">
+      <h3>4. Контейнеры ↔ платформы <span class="muted s">ориентировочно</span></h3>
+      <div class="crow">
+        <label>40′ (FEU) <input id="plF" inputmode="decimal" value="0"></label>
+        <label>20′ (TEU) <input id="plT" inputmode="decimal" value="0"></label>
+      </div>
+      <p class="calc-out" id="plOut"></p>
+      <p class="muted s">1 фитинговая платформа = 1×40′ или 2×20′. 45′ — отдельная платформа.</p>
+    </div>
+
+    <div class="panel calc">
+      <h3>5. Масса контейнеров (TEU/FEU → т) <span class="muted s">ориентировочно</span></h3>
+      <div class="crow">
+        <label>20′ (TEU), шт <input id="cwT" inputmode="decimal" value="0"></label>
+        <label>40′ (FEU), шт <input id="cwF" inputmode="decimal" value="0"></label>
+      </div>
+      <p class="calc-out" id="cwOut"></p>
+      <p class="muted s">Брутто: 1 TEU ≤ 24 т; 1 FEU ≤ 30,48 т. Фактическая загрузка зависит от груза и линии.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="tab" id="tab-glossary">
+  <div class="sec-head">
+    <h2>Глоссарий</h2>
+    <p class="muted">Базовые термины железнодорожной логистики. Поиск — по названию и определению.</p>
+  </div>
+  <div class="toolbar">
+    <input id="glSearch" class="searchbox" placeholder="Поиск по глоссарию...">
+    <span class="muted s" id="glCount"></span>
+  </div>
+  <div class="grid gl-grid" id="glGrid"></div>
+</section>
+
+<section class="tab" id="tab-checks">
+  <div class="sec-head">
+    <h2>Проверка достоверности</h2>
+    <p class="muted">Сверка ключевых фактов по открытым источникам. Уровень уверенности: высокая / средняя / низкая.</p>
+  </div>
+  <p id="chkSummary" class="muted"></p>
+  <div class="tw">
+    <table class="wide">
+      <thead><tr>
+        <th>Позиция</th><th>Значение</th><th>Уточнение / комментарий</th><th>Статус</th>
+        <th>Источник</th><th>Уверенность</th>
+      </tr></thead>
+      <tbody id="chkBody"></tbody>
+    </table>
+  </div>
+  <div class="panel">
+    <h3>Источники</h3>
+    <ul class="srcs">
+      <li>China State Railway Group — статистика China–Europe freight trains.</li>
+      <li>Kearney, «Cross-border rail as strategic infrastructure».</li>
+      <li>SABR — грузооборот Достыка; Gov.kz / KTZ — сухой порт Хоргос.</li>
+      <li>Interfax, 1520international — развитие Забайкальска.</li>
+      <li>UTLC ERA — годовой отчёт; belzhd.info — объёмы транзита.</li>
+      <li>SeaNews — перевозки через ж/д переходы РФ—КНР.</li>
+      <li>Bahnoperator, railfreight.com, DTF Logistics — сроки доставки.</li>
+      <li>ArsLog — средняя маршрутная скорость контейнерных поездов.</li>
+      <li>ЕЭК — стыковые пункты и колея; Росморпорт не используется.</li>
+    </ul>
+    <p class="muted s">Неофициальные источники (блоги, справочники-агрегаторы) помечены как «оценка».</p>
+  </div>
+</section>
+
+<section class="tab" id="tab-tocheck">
+  <div class="sec-head">
+    <h2>Требует проверки</h2>
+    <p class="muted">Пункты, где нет достаточных оснований считать данные подтверждёнными. Перед сделкой — проверить по первоисточнику.</p>
+  </div>
+  <div class="grid cards" id="tvGrid"></div>
+</section>
+
+</main>
+
+<script>
+/* ================= ДАННЫЕ ================= */
+var DEFAULT_DATA = {
+meta: {title:"Железнодорожная логистика КНР → ЕАЭС → Европа", edition:"Интерактивная памятка"},
+constants: {km_per_mile:1.60934, ft_m:0.3048, kg_t:1000, hours_day:24, speed_lo:800, speed_hi:1000, teu_gross:24, feu_gross:30.48, plat_teu:2, plat_feu:1},
+
+stockTypes: [
+ {cat:"Подвижной состав", type:"Фитинговая платформа (80′)", cargo:"Контейнеры 20′, 40′, 45′", feat:"1×40′ или 2×20′ на платформу; крепление фитингами; основной вагон контейнерных поездов.", note:""},
+ {cat:"Подвижной состав", type:"Универсальная платформа", cargo:"Длинномерные и тяжеловесные грузы, спецтехника", feat:"Открытый подвижной состав; крепление груза по схеме.", note:""},
+ {cat:"Подвижной состав", type:"Крытый вагон", cargo:"Тарно-штучные грузы, оборудование, сборные грузы", feat:"Защита от осадков; объём 120–138 м³; двери 2–3 м.", note:""},
+ {cat:"Подвижной состав", type:"Полувагон", cargo:"Уголь, руда, металл, стройматериалы", feat:"Открытый кузов; 60–75 т груза.", note:""},
+ {cat:"Подвижной состав", type:"Хоппер", cargo:"Зерно, цемент, минеральные удобрения", feat:"Разгрузка самотёком через люки.", note:""},
+ {cat:"Подвижной состав", type:"Цистерна", cargo:"Наливные грузы: нефтепродукты, химия, СПГ", feat:"Специализированные котлы; спецразрешения на опасные грузы.", note:""},
+ {cat:"Подвижной состав", type:"Рефрижераторная секция", cargo:"Скоропортящиеся грузы: рыба, мясо, фрукты", feat:"Холодильная установка; диапазон от +12 до −25 °C.", note:""},
+ {cat:"Подвижной состав", type:"Контейнерный поезд", cargo:"Контейнеры 20′, 40′, 45′", feat:"Постоянная «нитка» графика; скорость выше сборного; отправка при наборе партии.", note:"Ориентир партии: 41–50 контейнеров."},
+ {cat:"Контейнеры", type:"20′ (TEU)", cargo:"Любые грузы; до 24 т брутто", feat:"Масса брутто — до 24 т; объём ≈ 33 м³.", note:""},
+ {cat:"Контейнеры", type:"40′ (FEU)", cargo:"Любые грузы; до 30,48 т брутто", feat:"Масса брутто — до 30,48 т; объём ≈ 67 м³; 1 FEU = 2 TEU.", note:""},
+ {cat:"Контейнеры", type:"45′", cargo:"Лёгкие объёмные грузы", feat:"Требует отдельной платформы; ограничения по сети.", note:""},
+ {cat:"Контейнеры", type:"Рефконтейнер", cargo:"Скоропортящиеся грузы", feat:"Холодильная установка; питание от вагона/сети.", note:""},
+ {cat:"Контейнеры", type:"Танк-контейнер", cargo:"Наливные химические и пищевые грузы", feat:"ISO-рама + цистерна; особые требования к креплению.", note:""},
+ {cat:"Типы отправок", type:"Контейнерный поезд (block train)", cargo:"Контейнеры одного/нескольких отправителей", feat:"Фиксированная нитка; срок минимальный; отправка при комплекте.", note:""},
+ {cat:"Типы отправок", type:"Сборный вагон / LCL", cargo:"Сборные грузы нескольких отправителей", feat:"Консолидация на терминале; срок больше; плата за объём/вес.", note:""},
+ {cat:"Типы отправок", type:"Повагонная отправка", cargo:"Один отправитель, один вагон", feat:"Тариф по вагону; нужна заявка на перевозку.", note:""},
+ {cat:"Типы отправок", type:"Групповая отправка", cargo:"Несколько вагонов одного отправителя", feat:"Объединённая заявка; маршрут по графику.", note:""},
+ {cat:"Типы отправок", type:"Мультимодальная отправка", cargo:"Ж/д + паром / авто", feat:"Применяется для Армении, Ирана, Средней Азии; добавляет перевалку.", note:""}
+],
+
+borders: [
+ {name:"Достык — Алашанькоу", sub:"Казахстан — КНР",
+  spec:"Основной переход Казахстан — КНР: контейнеры, уголь, руда, зерно, металл.",
+  detail:"Станции Достык (КЗХ) и Алашанькоу (КНР). Колея 1520 / 1435 мм: перегруз контейнеров или смена колёсных пар. Крупнейший по грузообороту переход КНР—ЕАЭС; ведётся модернизация участка Достык — Мойынты.",
+  facts:[["18,3 млн т","грузооборот Достыка, 2024 (+14,6%)"],["1520 / 1435 мм","колея"],["перегруз","тип стыковки"]],
+  rows:[["Пропускная способность","Ограничена инфраструктурой; идёт модернизация участка Достык — Мойынты","Очереди на границе"],["Колея","1520 мм (Казахстан) / 1435 мм (КНР)","Перегруз или смена колёсных пар"],["Основные грузы","Контейнеры, уголь, руда, зерно, металл","Транзит КНР → ЕАЭС → ЕС"],["Маршруты","Китай — Казахстан — Россия — Беларусь — Европа","Основной коридор Китай — Европа"]]},
+ {name:"Хоргос — Алтынколь", sub:"Казахстан — КНР",
+  spec:"Переход Хоргос (КНР) — Алтынколь (Казахстан); сухой порт Khorgos Gateway.",
+  detail:"Крупный сухой порт KTZE Khorgos Gateway у станции Алтынколь: мощность ~800 тыс. ДФЭ в год, 16 путей. Альтернатива Достыку.",
+  facts:[["~800 тыс. ДФЭ","мощность сухого порта"],["16 путей","KTZE Khorgos Gateway"],["1520 / 1435 мм","колея"]],
+  rows:[["Терминал","KTZE Khorgos Gateway у станции Алтынколь","Сухой порт"],["Пропускная способность","~800 тыс. ДФЭ/год","После расширения"],["Колея","1520 / 1435 мм","Перегруз"],["Роль","Альтернатива Достыку","Транзит КНР → Казахстан"]]},
+ {name:"Забайкальск — Маньчжурия", sub:"Россия — КНР",
+  spec:"Железнодорожный переход Россия — КНР; восточное направление (Сибирь, Урал, Москва).",
+  detail:"Станции Забайкальск (РЖД) и Маньчжурия (КНР). Второй путь по колее 1435 мм; к 2030 г. провозная способность +11 млн т, после запуска — до 26 грузовых поездов в сутки.",
+  facts:[["+11 млн т","прирост провозной способности к 2030 г."],["26 поездов/сут","после второго пути (проект)"],["1435 мм","второй путь — колея КНР"]],
+  rows:[["Проект","Второй главный путь 1435 мм","Ратифицировано соглашение"],["Пропускная способность","рост на 11 млн т к 2030 г.","Проектные данные"],["Колея","1435 / 1520 мм","Перегруз"],["Роль","Восточное направление: Сибирь, Урал, Москва","Основной переход для ДВ"]]},
+ {name:"Гродеково — Суйфэньхэ", sub:"Россия — КНР",
+  spec:"Переход Дальнего Востока: станция Гродеково (РФ) — Суйфэньхэ (КНР).",
+  detail:"Небольшой по объёму переход; используется для грузов во Владивосток и обратно. Колея 1520 / 1435 мм.",
+  facts:[["1520 / 1435 мм","колея"],["Дальний Восток","регион"]],
+  rows:[["Расположение","Приморский край, станция Гродеково","Юг ДВ"],["Колея","1520 / 1435 мм","Перегруз"],["Роль","Грузы Владивостока и Приморья","Вспомогательный переход"]]},
+ {name:"Монгольский коридор: Эрлянь — Наушки", sub:"КНР — Монголия — Россия",
+  spec:"Транзит КНР → Монголия → РФ: Эрлянь (Замын-Ууд) — Улан-Батор — Наушки (Сухэ-Батор).",
+  detail:"Погранпереход КНР — Монголия (Эрлянь / Замын-Ууд) и Россия — Монголия (Наушки / Сухэ-Батор). Колея 1435 / 1520 мм.",
+  facts:[["1520 мм","колея"],["транзит","КНР — Монголия — РФ"]],
+  rows:[["Переходы","Эрлянь — Замын-Ууд; Наушки — Сухэ-Батор","Монгольский коридор"],["Колея","1435 / 1520 мм","Перегруз"],["Роль","Альтернатива казахстанскому коридору","Меньше загрузки"]]},
+ {name:"Брест — Тересполь (Брест — Малашевиче)", sub:"Беларусь — Польша (ЕАЭС — ЕС)",
+  spec:"Погранпереход ЕАЭС — ЕС: смена колеи 1520 → 1435 мм и перегруз в Малашевиче.",
+  detail:"Пограничная станция Брест (Беларусь) — Тересполь (Польша), далее терминал Малашевиче. Смена колеи и перегруз контейнеров; узкое место для восточного коридора Китай — Европа.",
+  facts:[["1520 → 1435 мм","смена колеи"],["перегруз","в Малашевиче"]],
+  rows:[["Колея","1520 мм (Беларусь) → 1435 мм (Польша)","Смена колеи"],["Терминал","Малашевиче (Польша)","Крупнейший сухопутный терминал ЕС"],["Роль","Ворота в ЕС","Узкое место"]]}
+],
+
+cnTerminals: [
+ {name:"Сиань", sub:"КНР · Шэньси", spec:"Крупнейший хаб Китай—Европа: 5 300+ поездов (Шэньси, 2024).", detail:"Терминал Xi'an International Port; казахстанский терминал в Сиане. Направления: Достык/Алашанькоу, Центральная Азия, Россия, Европа.", facts:[["5 300+ поездов","Шэньси, 2024"],["№1 в КНР","по числу поездов Китай—Европа"],["Xi'an International Port","терминал"]], rows:[["Расположение","Шэньси, Центральный Китай","Ст. Сиань"],["Направления","Китай—Европа, Центральная Азия","Через Достык"],["Терминал","Xi'an International Port","Казахстанский терминал в Сиане"]]},
+ {name:"Чунцин", sub:"КНР · Чунцин", spec:"Первый маршрут Китай—Европа (Чунцин — Дуйсбург), терминал Tuanjiecun.", detail:"Отправная точка первого поезда Китай—Европа. Основной коридор — через Достык/Алашанькоу.", facts:[["Чунцин — Дуйсбург","первый маршрут Китай—Европа"],["Tuanjiecun","терминал"],["Через Достык","погранпереход"]], rows:[["Расположение","Чунцин, Юго-Запад Китай","Ст. Чунцин"],["Направления","Европа, Россия, Казахстан","Через Достык"]]},
+ {name:"Чэнду", sub:"КНР · Сычуань", spec:"Хаб Китай—Европа; Чэнду — Малашевиче — 18,7 сут (средняя по 214 поездам).", detail:"Контейнерные поезда в Малашевиче и Дуйсбург; через Достык.", facts:[["18,7 сут","средний срок Чэнду — Малашевиче"],["214 поездов","выборка"],["Чэнду","терминал"]], rows:[["Расположение","Сычуань, Юго-Запад Китай","Ст. Чэнду"],["Направления","Европа, Россия","Через Достык"]]},
+ {name:"Чжэнчжоу", sub:"КНР · Хэнань", spec:"Контейнерный хаб; маршруты в Гамбург и Москву; терминал Чжэнчжоу.", detail:"Один из крупных центральных хабов China-Europe Express.", facts:[["Чжэнчжоу","терминал"],["Гамбург","направление"]], rows:[["Расположение","Хэнань, Центральный Китай","Ст. Чжэнчжоу"],["Направления","Германия, Россия","Через Достык"]]},
+ {name:"Урумчи", sub:"КНР · Синьцзян", spec:"Ближайший к границе хаб: Хоргос и Достык; короткое плечо до Казахстана.", detail:"Синьцзянский узел; отправка контейнеров в Казахстан и Среднюю Азию.", facts:[["Хоргос","погранпереход"],["Достык","погранпереход"]], rows:[["Расположение","Синьцзян, Северо-Запад Китай","Ст. Урумчи"],["Направления","Казахстан, Средняя Азия","Короткое плечо"]]},
+ {name:"Харбин", sub:"КНР · Хэйлунцзян", spec:"Восточный хаб; переход Забайкальск — Маньчжурия; маршруты в РФ.", detail:"Хаб Северо-Востока Китая; контейнерные поезда в Россию и Беларусь.", facts:[["Забайкальск","погранпереход"],["Харбин","терминал"]], rows:[["Расположение","Хэйлунцзян, Северо-Восток Китай","Ст. Харбин"],["Направления","Россия, Беларусь","Через Забайкальск"]]},
+ {name:"Шэньян", sub:"КНР · Ляонин", spec:"Хаб Северо-Востока КНР; переход Забайкальск — Маньчжурия.", detail:"Контейнерные поезда в Россию.", facts:[["Шэньян","терминал"],["Забайкальск","погранпереход"]], rows:[["Расположение","Ляонин, Северо-Восток Китай","Ст. Шэньян"],["Направления","Россия","Через Забайкальск"]]},
+ {name:"Иу", sub:"КНР · Чжэцзян", spec:"Хаб экспортных грузов Чжэцзяна; маршруты в Малашевиче и Дуйсбург.", detail:"Крупный центр мелкооптовой торговли; сборные и контейнерные поезда в Европу.", facts:[["Иу","терминал"],["Малашевиче","направление"]], rows:[["Расположение","Чжэцзян, Восточный Китай","Ст. Иу"],["Направления","Европа","Через Достык"]]},
+ {name:"Чанша", sub:"КНР · Хунань", spec:"Хаб Южного Китая; контейнерные поезда в Россию и Европу.", detail:"Отправки через Достык; сборные и контейнерные поезда.", facts:[["Чанша","терминал"],["Достык","погранпереход"]], rows:[["Расположение","Хунань, Южный Китай","Ст. Чанша"],["Направления","Россия, Европа","Через Достык"]]},
+ {name:"Гуанчжоу", sub:"КНР · Гуандун", spec:"Хаб дельты Жемчужной реки; контейнерные поезда в РФ.", detail:"Отправки из дельты Жемчужной реки; основной маршрут — через Достык.", facts:[["Гуанчжоу","терминал"]], rows:[["Расположение","Гуандун, Южный Китай","Ст. Гуанчжоу"],["Направления","Россия","Через Достык"]]}
+],
+
+eaeuTerminals: [
+ {name:"Ворсино", sub:"РФ · Калужская область", spec:"Крупный ТЛЦ под Москвой; основной терминал приёма поездов из Китая.", detail:"ТЛЦ «Ворсино» (40 га): приём контейнерных поездов из КНР, таможенное оформление, подмосковный узел.", facts:[["40 га","площадь ТЛЦ"],["Москва","направление"]], rows:[["Тип","ТЛЦ (транспортно-логистический центр)","Приём контейнерных поездов"],["Расположение","Калужская область, граница Новой Москвы","Подмосковный узел"]]},
+ {name:"Белый Раст", sub:"РФ · Московская область", spec:"ТЛЦ на севере Подмосковья; один из основных терминалов Китай — Москва.", detail:"Приём контейнерных поездов из КНР; таможенное оформление.", facts:[["Белый Раст","ТЛЦ"]], rows:[["Тип","ТЛЦ","Приём контейнерных поездов"],["Расположение","Московская область","Север Подмосковья"]]},
+ {name:"Электроугли", sub:"РФ · Московская область", spec:"Контейнерный терминал; принимает поезда из Китая.", detail:"Терминал в восточном Подмосковье.", facts:[["Электроугли","терминал"]], rows:[["Расположение","Московская область","Восток Подмосковья"]]},
+ {name:"Шушары", sub:"РФ · Санкт-Петербург", spec:"Контейнерный терминал на юге Санкт-Петербурга; выход на Балтику.", detail:"Приём контейнерных поездов, таможенный пост.", facts:[["Санкт-Петербург","направление"]], rows:[["Расположение","Санкт-Петербург","Юг города"],["Роль","Контейнерный терминал","Выход на Балтику"]]},
+ {name:"Екатеринбург-Товарный", sub:"РФ · Свердловская область", spec:"Терминал Урала; распределение на Урал и Сибирь.", detail:"Крупный грузовой узел; приём контейнерных поездов из Китая.", facts:[["Екатеринбург","узел"]], rows:[["Расположение","Свердловская область","Урал"]]},
+ {name:"Клещиха", sub:"РФ · Новосибирск", spec:"Крупный терминал Западной Сибири.", detail:"Приём контейнерных поездов из КНР; распределение по Сибири.", facts:[["Новосибирск","узел"]], rows:[["Расположение","Новосибирск","Западная Сибирь"]]},
+ {name:"Алматы", sub:"Казахстан", spec:"Южная столица; распределительный центр Казахстана.", detail:"Терминал для контейнеров из КНР; через Хоргос и Достык.", facts:[["Казахстан","страна"]], rows:[["Расположение","Алматы","Юг Казахстана"]]},
+ {name:"Астана", sub:"Казахстан", spec:"Столица; терминал и распределительный центр.", detail:"Приём контейнерных поездов через Достык/Хоргос.", facts:[["Казахстан","страна"]], rows:[["Расположение","Астана","Север Казахстана"]]},
+ {name:"Колядичи", sub:"Беларусь · Минск", spec:"Контейнерный терминал под Минском.", detail:"Приём контейнерных поездов из КНР и России.", facts:[["Минск","узел"]], rows:[["Расположение","Минск","Беларусь"]]},
+ {name:"Брест-Северный", sub:"Беларусь · Брест", spec:"Перегрузочный узел на границе с Польшей.", detail:"Смена колеи 1520 → 1435 мм, перегруз контейнеров.", facts:[["1520 → 1435 мм","смена колеи"]], rows:[["Расположение","Брест","Граница ЕАЭС — ЕС"]]},
+ {name:"Бишкек", sub:"Кыргызстан", spec:"Ж/д ветка из Казахстана; основной терминал Кыргызстана.", detail:"Железнодорожное сообщение через Казахстан.", facts:[["Кыргызстан","страна"]], rows:[["Расположение","Бишкек","Север Кыргызстана"]]},
+ {name:"Ереван", sub:"Армения", spec:"Ж/д связь с ЕАЭС ограничена: прямой сети нет, нужен мультимодальный маршрут.", detail:"Сеть Армении изолирована (через Грузию); контейнеры идут мультимодально.", facts:[["мультимодально","схема доставки"]], rows:[["Расположение","Ереван","Армения"]]}
+],
+
+euTerminals: [
+ {name:"Малашевиче", sub:"Польша · Люблинское воеводство", spec:"Крупнейший терминал на границе ЕС; смена колеи 1520 → 1435 мм.", detail:"Терминал у Тересполя: перегруз контейнеров, таможня ЕС, далее — Польша и Германия. Узкое место восточного коридора.", facts:[["1520 → 1435 мм","смена колеи"],["перегруз","контейнеров"]], rows:[["Расположение","Малашевиче, Польша","Граница ЕС"],["Роль","Крупнейший сухопутный терминал ЕС","Узкое место"]]},
+ {name:"Дуйсбург", sub:"Германия", spec:"Хаб западной Европы; конечная точка маршрута Чунцин — Дуйсбург.", detail:"Терминал Дуйсбург; распределение по Германии и Западной Европе.", facts:[["Германия","страна"]], rows:[["Расположение","Дуйсбург","Западная Европа"]]},
+ {name:"Гамбург", sub:"Германия", spec:"Крупный портовый и ж/д терминал; маршруты Китай — Гамбург.", detail:"Контейнерные терминалы Гамбурга; выход на морские линии.", facts:[["Германия","страна"]], rows:[["Расположение","Гамбург","Север Германии"]]}
+],
+
+routes: [
+ {from:"Сиань", to:"Алматы", country:"Казахстан", via:"Достык — Алашанькоу", corridor:"Казахстан", km:3300, days:"8–12", mode:"block", spec:"Короткое плечо до Казахстана; контейнерные поезда."},
+ {from:"Сиань", to:"Астана", country:"Казахстан", via:"Достык — Алашанькоу", corridor:"Казахстан", km:4500, days:"10–14", mode:"block", spec:"Контейнерные поезда в столицу Казахстана."},
+ {from:"Сиань", to:"Бишкек", country:"Кыргызстан", via:"Достык — Алашанькоу", corridor:"Казахстан", km:3600, days:"10–15", mode:"block", spec:"Через Казахстан; ж/д ветка в Кыргызстан."},
+ {from:"Сиань", to:"Ереван", country:"Армения", via:"Актау — Баку (паром)", corridor:"Мультимодально", km:6000, days:"20–30", mode:"multi", spec:"Мультимодально: ж/д + паром через Каспий; прямого ж/д сообщения нет."},
+ {from:"Сиань", to:"Москва", country:"РФ", via:"Достык — Алашанькоу", corridor:"Казахстан", km:7200, days:"14–18", mode:"block", spec:"Основной маршрут; терминалы Ворсино, Белый Раст, Электроугли."},
+ {from:"Сиань", to:"Санкт-Петербург", country:"РФ", via:"Достык — Алашанькоу", corridor:"Казахстан", km:8000, days:"18–22", mode:"block", spec:"Через Достык; терминал Шушары."},
+ {from:"Сиань", to:"Минск", country:"Беларусь", via:"Достык — Алашанькоу", corridor:"Казахстан", km:9000, days:"19–24", mode:"block", spec:"Через Достык; терминал Колядичи."},
+ {from:"Сиань", to:"Брест", country:"Беларусь", via:"Достык — Алашанькоу", corridor:"Казахстан", km:9800, days:"21–26", mode:"block", spec:"До границы ЕС; далее — перегруз в Малашевиче."},
+ {from:"Сиань", to:"Малашевиче", country:"Европа", via:"Достык → Брест → Малашевиче", corridor:"Казахстан", km:10200, days:"22–28", mode:"block", spec:"Вход в ЕС; смена колеи 1520 → 1435 мм."},
+ {from:"Сиань", to:"Дуйсбург", country:"Европа", via:"Достык → Брест → Малашевиче", corridor:"Казахстан", km:10800, days:"25–30", mode:"block", spec:"Западная Европа; конечный терминал Дуйсбург."},
+ {from:"Сиань", to:"Гамбург", country:"Европа", via:"Достык → Брест → Малашевиче", corridor:"Казахстан", km:11000, days:"26–32", mode:"block", spec:"Север Германии; выход на порты."},
+ {from:"Чунцин", to:"Москва", country:"РФ", via:"Достык — Алашанькоу", corridor:"Казахстан", km:7800, days:"16–20", mode:"block", spec:"Терминал Tuanjiecun; контейнерные поезда."},
+ {from:"Чунцин", to:"Брест", country:"Беларусь", via:"Достык — Алашанькоу", corridor:"Казахстан", km:10000, days:"23–27", mode:"block", spec:"До границы ЕС."},
+ {from:"Чунцин", to:"Дуйсбург", country:"Европа", via:"Достык → Брест → Малашевиче", corridor:"Казахстан", km:11000, days:"25–30", mode:"block", spec:"Исторический маршрут Чунцин — Дуйсбург."},
+ {from:"Чэнду", to:"Москва", country:"РФ", via:"Достык — Алашанькоу", corridor:"Казахстан", km:8000, days:"16–20", mode:"block", spec:"Контейнерные поезда в Москву."},
+ {from:"Чэнду", to:"Малашевиче", country:"Европа", via:"Достык → Брест → Малашевиче", corridor:"Казахстан", km:10000, days:"20–26", mode:"block", spec:"Средний срок 18,7 сут по выборке 214 поездов."},
+ {from:"Чэнду", to:"Дуйсбург", country:"Европа", via:"Достык → Брест → Малашевиче", corridor:"Казахстан", km:10500, days:"24–29", mode:"block", spec:"Западная Европа."},
+ {from:"Чжэнчжоу", to:"Москва", country:"РФ", via:"Достык — Алашанькоу", corridor:"Казахстан", km:7000, days:"14–18", mode:"block", spec:"Контейнерные поезда в Москву."},
+ {from:"Чжэнчжоу", to:"Гамбург", country:"Европа", via:"Достык → Брест → Малашевиче", corridor:"Казахстан", km:10200, days:"22–28", mode:"block", spec:"Контейнерный хаб Чжэнчжоу — Гамбург."},
+ {from:"Иу", to:"Малашевиче", country:"Европа", via:"Достык → Брест → Малашевиче", corridor:"Казахстан", km:10800, days:"24–30", mode:"block", spec:"Экспортные грузы Чжэцзяна."},
+ {from:"Иу", to:"Дуйсбург", country:"Европа", via:"Достык → Брест → Малашевиче", corridor:"Казахстан", km:11000, days:"25–32", mode:"block", spec:"Западная Европа."},
+ {from:"Харбин", to:"Москва", country:"РФ", via:"Забайкальск — Маньчжурия", corridor:"Забайкальск", km:6800, days:"14–18", mode:"block", spec:"Восточное направление; короткое плечо."},
+ {from:"Харбин", to:"Минск", country:"Беларусь", via:"Забайкальск — Маньчжурия", corridor:"Забайкальск", km:8600, days:"18–23", mode:"block", spec:"Через Забайкальск."},
+ {from:"Шэньян", to:"Москва", country:"РФ", via:"Забайкальск — Маньчжурия", corridor:"Забайкальск", km:8000, days:"16–20", mode:"block", spec:"Северо-Восток КНР — Россия."},
+ {from:"Чанша", to:"Москва", country:"РФ", via:"Достык — Алашанькоу", corridor:"Казахстан", km:7500, days:"15–20", mode:"block", spec:"Южный Китай — Москва."},
+ {from:"Урумчи", to:"Алматы", country:"Казахстан", via:"Хоргос — Алтынколь", corridor:"Казахстан", km:1500, days:"4–7", mode:"block", spec:"Короткое плечо; сухой порт Хоргос."},
+ {from:"Урумчи", to:"Астана", country:"Казахстан", via:"Хоргос — Алтынколь", corridor:"Казахстан", km:2500, days:"6–9", mode:"block", spec:"Через Хоргос."},
+ {from:"Суйфэньхэ", to:"Москва", country:"РФ", via:"Гродеково — Суйфэньхэ", corridor:"Суйфэньхэ", km:8500, days:"18–24", mode:"block", spec:"Дальневосточный переход."},
+ {from:"Гуанчжоу", to:"Москва", country:"РФ", via:"Достык — Алашанькоу", corridor:"Казахстан", km:9000, days:"18–25", mode:"block", spec:"Дельта Жемчужной реки — Москва."},
+ {from:"Сиань", to:"Москва", country:"РФ", via:"Эрлянь — Замын-Ууд — Наушки", corridor:"Монголия", km:7500, days:"18–24", mode:"block", spec:"Монгольский коридор; альтернатива Казахстану."},
+ {from:"Сиань", to:"Москва", country:"РФ", via:"Достык — Алашанькоу", corridor:"Казахстан", km:7200, days:"20–28", mode:"cons", spec:"Сборные грузы (LCL); консолидация на терминале."},
+ {from:"Чжэнчжоу", to:"Москва", country:"РФ", via:"Достык — Алашанькоу", corridor:"Казахстан", km:7000, days:"20–28", mode:"cons", spec:"Сборные грузы (LCL)."}
+],
+
+glossary: [
+ {term:"ЕАЭС", def:"Евразийский экономический союз: Россия, Казахстан, Беларусь, Кыргызстан, Армения."},
+ {term:"ТЛЦ", def:"Транспортно-логистический центр: терминал с приёмкой, сортировкой, таможней и хранением контейнеров."},
+ {term:"Китай—Европа (China–Europe Railway Express)", def:"Система регулярных контейнерных поездов между КНР и Европой."},
+ {term:"Контейнерный поезд", def:"Состав из контейнеров, идущий по фиксированной «нитке» графика."},
+ {term:"Блок-поезд", def:"Поезд из однородных вагонов/контейнеров одного отправителя по одному маршруту."},
+ {term:"Сборный вагон (LCL)", def:"Консолидированная отправка нескольких отправителей; срок больше, плата за объём/вес."},
+ {term:"Фитинговая платформа", def:"Платформа с узлами крепления контейнеров: 1×40′ или 2×20′."},
+ {term:"Колея 1435 мм", def:"Стандартная европейская колея: КНР, ЕС."},
+ {term:"Колея 1520 мм", def:"Широкая колея ЕАЭС: Россия, Казахстан, Беларусь, Кыргызстан."},
+ {term:"Перегруз", def:"Перегрузка контейнеров из вагонов одной колеи в другую на пограничной станции."},
+ {term:"Смена колёсных пар", def:"Перестановка вагона на тележки другой колеи без выгрузки груза."},
+ {term:"Погранпереход", def:"Стыковая станция на границе (Достык — Алашанькоу, Забайкальск — Маньчжурия и др.)."},
+ {term:"Нитка графика", def:"Закреплённое в графике время и маршрут следования поезда."},
+ {term:"СМГС", def:"Соглашение о международном железнодорожном грузовом сообщении (страны СНГ и др.)."},
+ {term:"CIM", def:"Единые правовые нормы договора перевозки грузов по железным дорогам (ЕС)."},
+ {term:"Накладная СМГС", def:"Основной перевозочный документ для ж/д отправок в рамках СМГС."},
+ {term:"Транзитная декларация", def:"Документ для перевозки груза через третьи страны под таможенным контролем."},
+ {term:"TEU (ДФЭ)", def:"20-футовый эквивалент: условная единица контейнера. 1 FEU = 2 TEU."},
+ {term:"FEU", def:"Forty-foot Equivalent Unit — 40-футовый контейнер."},
+ {term:"Брутто", def:"Масса груза с тарой контейнера."},
+ {term:"Нетто", def:"Масса груза без тары."},
+ {term:"Габарит", def:"Предельные размеры груза/контейнера для прохождения по сети."},
+ {term:"Транзит", def:"Перевозка груза через территорию третьей страны."},
+ {term:"Оборот вагона", def:"Полный цикл: погрузка — путь — выгрузка — возврат."},
+ {term:"Сухой порт", def:"Терминал внутри страны с функциями порта: приём, перегруз, таможня."}
+],
+
+checks: [
+ {obj:"China–Europe freight trains, 2024", val:"19 000 поездов; 2,08 млн TEU", fix:"Подтверждается: ~19 000 рейсов, 2,08 млн TEU (+10–11% к 2023); оценка Kearney — 19 400 поездов.", st:"ok", source:"China State Railway; Kearney", conf:"высокая"},
+ {obj:"Объём China–Europe (другая методика)", val:"~430 тыс. TEU (2024)", fix:"Другая методика подсчёта (загруженные контейнеры между Китаем и ЕС); не путать с 2,08 млн TEU.", st:"upd", source:"railfreight.com", conf:"средняя"},
+ {obj:"Достык, грузооборот 2024", val:"—", fix:"18,3 млн т (+14,6%). Переходы: Достык — Алашанькоу и Алтынколь — Хоргос.", st:"ok", source:"SABR", conf:"средняя"},
+ {obj:"Хоргос, сухой порт", val:"—", fix:"KTZE Khorgos Gateway: ~800 тыс. ДФЭ/год, 16 путей; станция Алтынколь.", st:"ok", source:"Gov.kz; KTZ", conf:"средняя"},
+ {obj:"Забайкальск, развитие", val:"—", fix:"Второй путь 1435 мм; к 2030 г. +11 млн т; после запуска — до 26 грузовых поездов/сут.", st:"ok", source:"Interfax; 1520international", conf:"средняя"},
+ {obj:"Брест — Малашевиче", val:"—", fix:"Смена колеи 1520 → 1435 мм; перегруз контейнеров в Малашевиче.", st:"ok", source:"ЕЭК; Bahnoperator", conf:"высокая"},
+ {obj:"UTLC ERA, транзит Китай — ЕС — Китай", val:"—", fix:"380,4 тыс. TEU (2024); 310,6 тыс. TEU (2025, −18%).", st:"upd", source:"UTLC ERA; belzhd.info", conf:"средняя"},
+ {obj:"Срок Китай — Европа", val:"14–16 сут", fix:"14–16 сут — отдельные сервисы «терминал–терминал»; в среднем 18–25 сут, зависит от маршрута и очередей.", st:"upd", source:"Bahnoperator; отраслевые обзоры", conf:"средняя"},
+ {obj:"Маршрутная скорость контейнерного поезда", val:"—", fix:"800–1000 км/сут по выделенной нитке (без учёта простоев).", st:"ok", source:"ArsLog", conf:"средняя"},
+ {obj:"Время перегруза на границе", val:"—", fix:"24–36 ч при нормальной загрузке.", st:"ok", source:"FreytWorld", conf:"средняя"},
+ {obj:"Чэнду — Малашевиче", val:"—", fix:"Средний срок 18,7 сут (выборка 214 поездов, станция–станция).", st:"upd", source:"DTF Logistics", conf:"средняя"},
+ {obj:"Колея", val:"—", fix:"КНР и ЕС — 1435 мм; ЕАЭС (РФ, КЗ, БР, КГ) — 1520 мм. На стыке — перегруз или смена колёсных пар.", st:"ok", source:"ОАО РЖД; ЕЭК", conf:"высокая"},
+ {obj:"1 платформа", val:"—", fix:"1×40′ или 2×20′ (фитинговая платформа 80 футов); 45′ — отдельная платформа.", st:"ok", source:"отраслевые справочники", conf:"средняя"},
+ {obj:"Китай — Москва, срок", val:"15–20 сут", fix:"Зависит от маршрута и терминала: обычно 14–25 сут (терминал–терминал).", st:"upd", source:"отраслевые обзоры", conf:"средняя"},
+ {obj:"Транзит через ж/д переходы РФ — КНР", val:"—", fix:"33,6 млн т за январь–октябрь 2025 (в обоих направлениях).", st:"ok", source:"SeaNews", conf:"средняя"},
+ {obj:"Армения — ж/д связь с ЕАЭС", val:"—", fix:"Прямого ж/д сообщения нет: сеть Армении изолирована (через Грузию). Нужен мультимодальный маршрут.", st:"no", source:"оценка", conf:"низкая"},
+ {obj:"Проект КНР — Кыргызстан — Узбекистан", val:"—", fix:"Строительство железной дороги обсуждается; действующего маршрута нет.", st:"chk", source:"открытые публикации", conf:"низкая"}
+],
+
+toVerify: [
+ {q:"Расстояния (км) по маршрутам", why:"Оценка по железнодорожным трассам, ±10%.", how:"Сверить по ж/д тарифным справочникам и калькуляторам.", prio:"высокий"},
+ {q:"Сроки доставки", why:"Зависят от оператора, сезона, очередей и загрузки.", how:"Запрашивать у оператора конкретную нитку.", prio:"высокий"},
+ {q:"Пропускная способность Достыка и Хоргоса", why:"Меняется после модернизации.", how:"КЗХ / КТЖ, портовые публикации.", prio:"средний"},
+ {q:"Пропускная способность Забайкальска", why:"Данные проектные (второй путь).", how:"РЖД, Минтранс РФ.", prio:"средний"},
+ {q:"Объёмы China–Europe", why:"Методики различаются (рейсы vs TEU).", how:"Смотреть сноску к цифре.", prio:"средний"},
+ {q:"Транзит через Монголию", why:"Реальные сроки и тарифы не подтверждены.", how:"Операторы монгольского коридора.", prio:"средний"},
+ {q:"Армения", why:"Прямого ж/д сообщения нет.", how:"Уточнить схему доставки у оператора.", prio:"средний"},
+ {q:"Проект КНР — Кыргызстан — Узбекистан", why:"Статус проекта меняется.", how:"Официальные сообщения правительств.", prio:"низкий"},
+ {q:"Тарифы и индекс ERAI", why:"Значения меняются.", how:"index1520.com / ERAI.", prio:"высокий"},
+ {q:"Санкционные ограничения ЕС", why:"Регуляторика меняется.", how:"Проверять перед сделкой.", prio:"высокий"},
+ {q:"Загрузка терминалов Ворсино / Белый Раст / Электроугли", why:"Меняется сезонно.", how:"Уточнять у терминала.", prio:"средний"},
+ {q:"Очередь на Малашевиче", why:"Узкое место.", how:"Оператор, польская сторона.", prio:"средний"}
+],
+
+quickStart: [
+ "Считай «дверь–дверь»: подвоз, терминал, граница, перегруз, таможня и последняя миля.",
+ "Ключ маршрута — погранпереход: Достык/Алашанькоу, Хоргос/Алтынколь, Забайкальск/Маньчжурия, Наушки.",
+ "Колея: КНР и ЕС — 1435 мм, ЕАЭС — 1520 мм; на стыке — перегруз или смена колёсных пар.",
+ "Контейнерный поезд ≠ сборный вагон: у поезда своя нитка и скорость, сборный идёт дольше.",
+ "Срок = ход + граница (1–3 сут) + перегруз (1–2 сут) + таможня + резерв.",
+ "Поезд уходит, когда собрана партия (ориентир 41–50 контейнеров) — проверяй загрузку.",
+ "Сравнивай станцию и терминал: у них разные коды и тарифы.",
+ "Сезон и очереди: на границе можно простоять 3–7 суток и больше.",
+ "1 платформа = 1×40′ или 2×20′; 45′ — отдельная платформа.",
+ "Лимиты: 20′ — до 24 т брутто, 40′ — до 30,48 т брутто (ISO).",
+ "Документы: накладная СМГС (ЕАЭС) и CIM (ЕС); на стыке — СМГС/CIM.",
+ "Закладывай таможню (3–7 сут) и склад временного хранения.",
+ "Проверяй оператора и владельца вагона: кто отвечает на границе.",
+ "Учитывай обратный порожний пробег и неравномерность потоков.",
+ "Держи «план Б»: альтернативный переход или мультимодальный маршрут."
+]
+};
+
+/* ================= УТИЛИТЫ ================= */
+var state, sortKey = "km", sortDir = 1, stCat = "all", SIDX = [];
+
+function $(s, r){ return (r || document).querySelector(s); }
+function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+function esc(s){ return String(s === undefined || s === null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function norm(s){ return String(s === undefined || s === null ? "" : s).toLowerCase().replace(/ё/g, "е"); }
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+function nf(x, d){
+  if (x === null || x === undefined || x === "" || !isFinite(Number(x))) return "—";
+  return Number(x).toLocaleString("ru-RU", {minimumFractionDigits: d || 0, maximumFractionDigits: d || 0});
+}
+function numv(sel){ var el = $(sel); if (!el) return NaN; var s = String(el.value).replace(",", ".").trim(); return s === "" ? NaN : Number(s); }
+function daysNum(s){ var v = String(s).split("–")[0].replace(",", "."); var n = parseFloat(v); return isFinite(n) ? n : 0; }
+
+var MODE = {block: "Контейнерный поезд", cons: "Сборный", multi: "Мультимодально"};
+var STN = {ok: "подтверждено", upd: "уточнено", no: "не подтверждено", chk: "требует проверки"};
+var CONST_LABELS = {km_per_mile: "1 миля, км", ft_m: "1 фут, м", kg_t: "кг в тонне", hours_day: "часов в сутках", speed_lo: "скорость расчёта мин., км/сут", speed_hi: "скорость расчёта макс., км/сут", teu_gross: "1 TEU брутто, т", feu_gross: "1 FEU брутто, т", plat_teu: "TEU на платформу", plat_feu: "FEU на платформу"};
+
+/* ================= РЕНДЕР ================= */
+function renderQuick(){
+  $("#qsGrid").innerHTML = state.quickStart.map(function(t, i){
+    return '<div class="qs-card"><span class="qs-n">' + (i + 1) + '</span><p>' + esc(t) + '</p></div>';
+  }).join("");
+}
+
+function renderStock(){
+  var q = norm(($("#stSearch").value || "").trim());
+  var rows = state.stockTypes.map(function(v, i){ return {v: v, i: i}; }).filter(function(x){
+    return (stCat === "all" || x.v.cat === stCat) && (!q || norm([x.v.cat, x.v.type, x.v.cargo, x.v.feat, x.v.note].join(" ")).indexOf(q) >= 0);
+  });
+  $("#stCount").textContent = rows.length + " из " + state.stockTypes.length;
+  $("#stGrid").innerHTML = rows.map(function(x){
+    return '<article class="card" data-sid="st-' + x.i + '"><div class="card-top"><span class="badge b-base">' + esc(x.v.cat) + '</span></div><h3>' + esc(x.v.type) + '</h3><p class="lbl">Что перевозит</p><p>' + esc(x.v.cargo) + '</p><p class="lbl">Особенности</p><p>' + esc(x.v.feat) + '</p>' + (x.v.note ? '<p class="note">' + esc(x.v.note) + '</p>' : '') + '</article>';
+  }).join("");
+}
+
+function hubExtra(h){
+  var f = h.facts || [], r = h.rows || [];
+  var html = "";
+  if (f.length) html += '<div class="facts">' + f.map(function(x){
+    return '<div class="fact"><div class="fv">' + esc(x[0]) + '</div><div class="fl">' + esc(x[1]) + '</div></div>';
+  }).join("") + '</div>';
+  if (r.length){
+    html += '<table class="mini-table"><thead><tr><th>Направление</th><th>Характеристики и специализация</th><th>Примечания</th></tr></thead><tbody>' +
+      r.map(function(x){ return '<tr><td>' + esc(x[0]) + '</td><td>' + esc(x[1]) + '</td><td>' + esc(x[2]) + '</td></tr>'; }).join("") +
+      '</tbody></table>';
+  }
+  return html;
+}
+
+function hubCard(h, i, prefix){
+  return '<details class="port" data-sid="' + prefix + i + '">' +
+    '<summary><span class="pname">' + esc(h.name) + '</span> <span class="muted s">' + esc(h.sub || "") + '</span></summary>' +
+    '<div class="port-body">' +
+      '<p class="lbl">Кратко</p><p>' + esc(h.spec) + '</p>' +
+      (h.detail ? '<p class="lbl">Детали</p><p>' + esc(h.detail) + '</p>' : '') +
+      hubExtra(h) +
+    '</div></details>';
+}
+
+function renderHubs(){
+  $("#bordersList").innerHTML = state.borders.map(function(h, i){ return hubCard(h, i, "brd-"); }).join("");
+  $("#cnTermList").innerHTML = state.cnTerminals.map(function(h, i){ return hubCard(h, i, "cnt-"); }).join("");
+  $("#eaeuTermList").innerHTML = state.eaeuTerminals.map(function(h, i){ return hubCard(h, i, "eat-"); }).join("");
+  $("#euTermList").innerHTML = state.euTerminals.map(function(h, i){ return hubCard(h, i, "eut-"); }).join("");
+}
+
+function rowHtml(r, i){
+  return '<tr data-sid="rt-' + i + '">' +
+    '<td><b>' + esc(r.from) + '</b></td>' +
+    '<td><b>' + esc(r.to) + '</b><div class="muted s">' + esc(r.country) + '</div></td>' +
+    '<td>' + esc(r.via) + '<div class="muted s">' + esc(r.corridor) + '</div></td>' +
+    '<td class="num">' + nf(r.km, 0) + '</td>' +
+    '<td class="num">' + esc(r.days) + '</td>' +
+    '<td><span class="badge b-' + r.mode + '">' + (MODE[r.mode] || r.mode) + '</span></td>' +
+    '<td><details><summary>подробнее</summary><p class="s">' + esc(r.spec) + '</p><p class="s muted">Оценка по открытым данным</p></details></td>' +
+  '</tr>';
+}
+
+function renderRoutes(){
+  var from = $("#fFrom").value, country = $("#fCountry").value, corridor = $("#fCorridor").value, mode = $("#fMode").value;
+  var q = norm(($("#fQ").value || "").trim());
+  var rows = state.routes.map(function(r, i){ return {r: r, i: i}; }).filter(function(x){
+    var r = x.r;
+    return (!from || r.from === from) && (!country || r.country === country) && (!corridor || r.corridor === corridor) && (!mode || r.mode === mode) &&
+      (!q || norm([r.from, r.to, r.country, r.via, r.corridor, r.spec].join(" ")).indexOf(q) >= 0);
+  });
+  rows.sort(function(a, b){
+    var va, vb;
+    if (sortKey === "from"){ va = a.r.from; vb = b.r.from; }
+    else if (sortKey === "to"){ va = a.r.to; vb = b.r.to; }
+    else if (sortKey === "days"){ va = daysNum(a.r.days); vb = daysNum(b.r.days); }
+    else { va = Number(a.r.km); vb = Number(b.r.km); }
+    if (va > vb) return sortDir;
+    if (va < vb) return -sortDir;
+    return 0;
+  });
+  $("#fCount").textContent = "Показано: " + rows.length + " из " + state.routes.length + " маршрутов";
+  $("#rtBody").innerHTML = rows.map(function(x){ return rowHtml(x.r, x.i); }).join("");
+  $$("#routesTable thead th[data-sort]").forEach(function(th){
+    th.classList.toggle("asc", th.dataset.sort === sortKey && sortDir === 1);
+    th.classList.toggle("desc", th.dataset.sort === sortKey && sortDir === -1);
+  });
+}
+
+function renderGlossary(){
+  var q = norm(($("#glSearch").value || "").trim());
+  var rows = state.glossary.map(function(g, i){ return {g: g, i: i}; }).filter(function(x){
+    return !q || norm(x.g.term + " " + x.g.def).indexOf(q) >= 0;
+  });
+  $("#glCount").textContent = rows.length + " из " + state.glossary.length;
+  $("#glGrid").innerHTML = rows.map(function(x){
+    return '<div class="gl" data-sid="gl-' + x.i + '"><div class="gl-term">' + esc(x.g.term) + '</div><div>' + esc(x.g.def) + '</div></div>';
+  }).join("");
+}
+
+function renderChecks(){
+  var cnt = {ok: 0, upd: 0, no: 0, chk: 0};
+  state.checks.forEach(function(c){ cnt[c.st] = (cnt[c.st] || 0) + 1; });
+  $("#chkSummary").textContent = "Позиций: " + state.checks.length + " · подтверждено: " + (cnt.ok || 0) + " · уточнено: " + (cnt.upd || 0) + " · не подтверждено: " + (cnt.no || 0) + " · требует проверки: " + (cnt.chk || 0);
+  $("#chkBody").innerHTML = state.checks.map(function(c, i){
+    return '<tr data-sid="chk-' + i + '"><td><b>' + esc(c.obj) + '</b></td><td>' + esc(c.val) + '</td><td>' + esc(c.fix) + '</td><td><span class="badge st-' + c.st + '">' + (STN[c.st] || c.st) + '</span></td><td class="s">' + esc(c.source) + '</td><td>' + esc(c.conf) + '</td></tr>';
+  }).join("");
+}
+
+function renderToVerify(){
+  $("#tvGrid").innerHTML = state.toVerify.map(function(t, i){
+    return '<div class="card" data-sid="tv-' + i + '"><div class="card-top"><span class="badge b-est">приоритет: ' + esc(t.prio) + '</span></div><h3>' + esc(t.q) + '</h3><p class="s">' + esc(t.why) + '</p><p class="lbl">Как проверить</p><p>' + esc(t.how) + '</p></div>';
+  }).join("");
+}
+
+function renderConsts(){
+  $("#constGrid").innerHTML = Object.keys(state.constants).map(function(k){
+    return '<div class="cf"><span>' + esc(CONST_LABELS[k] || k) + '</span><b>' + state.constants[k] + '</b></div>';
+  }).join("");
+}
+
+function renderAll(){
+  renderQuick(); renderStock(); renderHubs(); renderRoutes();
+  renderGlossary(); renderChecks(); renderToVerify(); renderConsts();
+  rebuildIndex();
+}
+
+/* ================= ГЛОБАЛЬНЫЙ ПОИСК ================= */
+function hubText(h){
+  var t = h.name + " " + (h.sub || "") + " " + (h.spec || "") + " " + (h.detail || "");
+  (h.facts || []).forEach(function(x){ t += " " + x[0] + " " + x[1]; });
+  (h.rows || []).forEach(function(x){ t += " " + x[0] + " " + x[1] + " " + x[2]; });
+  return t;
+}
+
+function rebuildIndex(){
+  SIDX = [];
+  state.quickStart.forEach(function(t, i){ SIDX.push({tab: "quick", sid: "qs-" + i, title: t.slice(0, 80), sub: "Быстрый старт", text: t}); });
+  state.stockTypes.forEach(function(v, i){ SIDX.push({tab: "stock", sid: "st-" + i, title: v.type, sub: v.cat, text: v.cargo + " " + v.feat + " " + v.note}); });
+  state.borders.forEach(function(h, i){ SIDX.push({tab: "hubs", sid: "brd-" + i, title: h.name, sub: h.sub, text: hubText(h)}); });
+  state.cnTerminals.forEach(function(h, i){ SIDX.push({tab: "hubs", sid: "cnt-" + i, title: h.name, sub: "Терминал КНР", text: hubText(h)}); });
+  state.eaeuTerminals.forEach(function(h, i){ SIDX.push({tab: "hubs", sid: "eat-" + i, title: h.name, sub: "Терминал ЕАЭС", text: hubText(h)}); });
+  state.euTerminals.forEach(function(h, i){ SIDX.push({tab: "hubs", sid: "eut-" + i, title: h.name, sub: "Терминал Европы", text: hubText(h)}); });
+  state.routes.forEach(function(r, i){ SIDX.push({tab: "routes", sid: "rt-" + i, title: r.from + " → " + r.to, sub: r.country + " · " + r.via, text: [r.via, r.corridor, r.spec, r.from, r.to].join(" ")}); });
+  state.glossary.forEach(function(g, i){ SIDX.push({tab: "glossary", sid: "gl-" + i, title: g.term, sub: "Глоссарий", text: g.def}); });
+  state.checks.forEach(function(c, i){ SIDX.push({tab: "checks", sid: "chk-" + i, title: c.obj, sub: "Достоверность", text: c.val + " " + c.fix + " " + c.source}); });
+  state.toVerify.forEach(function(t, i){ SIDX.push({tab: "tocheck", sid: "tv-" + i, title: t.q, sub: "Требует проверки", text: t.why + " " + t.how}); });
+}
+
+function focusSid(sid){
+  var el = document.querySelector('[data-sid="' + sid + '"]');
+  if (!el) return;
+  setTimeout(function(){
+    el.scrollIntoView({behavior: "smooth", block: "center"});
+    el.classList.add("flash");
+    setTimeout(function(){ el.classList.remove("flash"); }, 1600);
+  }, 60);
+}
+
+/* ================= ВКЛАДКИ ================= */
+function goTab(name){
+  $$(".tab").forEach(function(s){ s.classList.toggle("on", s.id === "tab-" + name); });
+  $$(".tabbtn").forEach(function(b){ b.classList.toggle("on", b.dataset.tab === name); });
+  try{ history.replaceState(null, "", "#" + name); }catch(e){}
+}
+
+/* ================= ФИЛЬТРЫ МАРШРУТОВ ================= */
+function buildFilterOptions(){
+  var f1 = $("#fFrom"), f2 = $("#fCountry"), f3 = $("#fCorridor");
+  var cur1 = f1.value, cur2 = f2.value, cur3 = f3.value;
+  var froms = [], countries = [], corridors = [];
+  state.routes.forEach(function(r){
+    if (froms.indexOf(r.from) < 0) froms.push(r.from);
+    if (countries.indexOf(r.country) < 0) countries.push(r.country);
+    if (corridors.indexOf(r.corridor) < 0) corridors.push(r.corridor);
+  });
+  froms.sort(); countries.sort(); corridors.sort();
+  f1.innerHTML = '<option value="">Все</option>' + froms.map(function(x){ return '<option value="' + esc(x) + '">' + esc(x) + '</option>'; }).join("");
+  f2.innerHTML = '<option value="">Все</option>' + countries.map(function(x){ return '<option value="' + esc(x) + '">' + esc(x) + '</option>'; }).join("");
+  f3.innerHTML = '<option value="">Все</option>' + corridors.map(function(x){ return '<option value="' + esc(x) + '">' + esc(x) + '</option>'; }).join("");
+  f1.value = froms.indexOf(cur1) >= 0 ? cur1 : "";
+  f2.value = countries.indexOf(cur2) >= 0 ? cur2 : "";
+  f3.value = corridors.indexOf(cur3) >= 0 ? cur3 : "";
+}
+
+/* ================= КАЛЬКУЛЯТОР 1 ================= */
+var c1v = {d: null, s: null, t: null};
+
+function c1Read(f){
+  var c = state.constants;
+  var raw = String($("#c1" + f).value).replace(",", ".").trim();
+  if (raw === ""){ c1v[f] = null; return; }
+  var val = Number(raw);
+  if (!isFinite(val)){ c1v[f] = null; return; }
+  var u = $("#c1" + f + "u").value;
+  if (f === "d") c1v.d = (u === "km") ? val : val * c.km_per_mile;
+  if (f === "s") c1v.s = (u === "kmd") ? val : val * c.hours_day;
+  if (f === "t") c1v.t = (u === "d") ? val : val / c.hours_day;
+}
+function c1Set(f){
+  var c = state.constants, v = c1v[f];
+  if (v === null || v === undefined) return;
+  var u = $("#c1" + f + "u").value, shown;
+  if (f === "d") shown = (u === "km") ? v : v / c.km_per_mile;
+  else if (f === "s") shown = (u === "kmd") ? v : v / c.hours_day;
+  else shown = (u === "d") ? v : v * c.hours_day;
+  $("#c1" + f).value = Math.round(shown * 100) / 100;
+}
+function c1Out(){
+  var c = state.constants, v = c1v, out = $("#c1out");
+  if (v.d === null || v.s === null || v.t === null){ out.textContent = "Заполните любые два поля — третье рассчитается."; return; }
+  out.innerHTML = "Время в пути: <b>" + nf(v.t, 1) + " сут</b> = <b>" + nf(v.t * c.hours_day, 0) + " ч</b> · Расстояние: " + nf(v.d, 0) + " км = " + nf(v.d / c.km_per_mile, 0) + " миль · Скорость: " + nf(v.s, 0) + " км/сут = " + nf(v.s / c.hours_day, 1) + " км/ч";
+}
+function c1Solve(f){
+  c1Read(f);
+  var v = c1v;
+  if (f === "d"){
+    if (v.d !== null && v.s){ v.t = v.d / v.s; c1Set("t"); }
+    else if (v.d !== null && v.t){ v.s = v.d / v.t; c1Set("s"); }
+  } else if (f === "s"){
+    if (v.s !== null && v.d !== null){ v.t = v.d / v.s; c1Set("t"); }
+    else if (v.s !== null && v.t !== null){ v.d = v.s * v.t; c1Set("d"); }
+  } else if (f === "t"){
+    if (v.t !== null && v.d !== null){ v.s = v.d / v.t; c1Set("s"); }
+    else if (v.t !== null && v.s !== null){ v.d = v.s * v.t; c1Set("d"); }
+  }
+  c1Out();
+}
+
+/* ================= КАЛЬКУЛЯТОР 2 ================= */
+function c2Calc(){
+  var c = state.constants;
+  var d = numv("#c2d"), sp = numv("#c2s"), load = numv("#c2load") || 0, dis = numv("#c2dis") || 0;
+  var back = numv("#c2back"), pct = numv("#c2pct") || 0, buf = numv("#c2buf") || 0;
+  var out = $("#c2out");
+  if (!isFinite(d) || !isFinite(sp) || sp <= 0){ out.innerHTML = '<span class="muted">Укажите расстояние и скорость.</span>'; return; }
+  var sea = d / sp;
+  var seaBack = (isFinite(back) ? back : d) / sp;
+  var stops = load + dis;
+  var res = (sea + seaBack) * pct / 100 + buf;
+  var trip = sea + stops + res;
+  var turn = sea + seaBack + stops + res;
+  out.innerHTML = '<table class="mini-table"><thead><tr><th>Этап</th><th>Сутки</th><th>Часы</th></tr></thead><tbody>' +
+    '<tr><td>Ход туда</td><td>' + nf(sea, 1) + '</td><td>' + nf(sea * c.hours_day, 0) + '</td></tr>' +
+    '<tr><td>Ход обратно</td><td>' + nf(seaBack, 1) + '</td><td>' + nf(seaBack * c.hours_day, 0) + '</td></tr>' +
+    '<tr><td>Стоянки (погрузка + выгрузка)</td><td>' + nf(stops, 1) + '</td><td>' + nf(stops * c.hours_day, 0) + '</td></tr>' +
+    '<tr><td>Резерв (' + nf(pct, 0) + '% + ' + nf(buf, 0) + ' сут)</td><td>' + nf(res, 1) + '</td><td>' + nf(res * c.hours_day, 0) + '</td></tr>' +
+    '<tr class="tot"><td>Рейс (доставка)</td><td>' + nf(trip, 1) + '</td><td>' + nf(trip * c.hours_day, 0) + '</td></tr>' +
+    '<tr class="tot"><td>Оборот (туда + обратно)</td><td>' + nf(turn, 1) + '</td><td>' + nf(turn * c.hours_day, 0) + '</td></tr>' +
+    '</tbody></table>';
+}
+
+/* ================= КАЛЬКУЛЯТОР 3: ПЕРЕСЧЁТ ЕДИНИЦ ================= */
+function linkFields(defs){
+  defs.forEach(function(d){
+    d.el.addEventListener("input", function(){
+      var raw = String(d.el.value).replace(",", ".").trim();
+      if (raw === ""){ defs.forEach(function(o){ if (o !== d) o.el.value = ""; }); return; }
+      var v = Number(raw);
+      if (!isFinite(v)) return;
+      var base = v * d.k();
+      defs.forEach(function(o){
+        if (o === d) return;
+        o.el.value = Math.round((base / o.k()) * 10000) / 10000;
+      });
+    });
+  });
+}
+function initConv(){
+  linkFields([{el: $("#cvKm"), k: function(){ return 1; }}, {el: $("#cvMile"), k: function(){ return state.constants.km_per_mile; }}]);
+  linkFields([{el: $("#cvM"), k: function(){ return 1; }}, {el: $("#cvFt"), k: function(){ return state.constants.ft_m; }}]);
+  linkFields([{el: $("#cvKg"), k: function(){ return 1; }}, {el: $("#cvT"), k: function(){ return state.constants.kg_t; }}]);
+  linkFields([{el: $("#cvTeu"), k: function(){ return 1; }}, {el: $("#cvFeu"), k: function(){ return state.constants.plat_teu; }}]);
+}
+
+/* ================= КАЛЬКУЛЯТОР 4: КОНТЕЙНЕРЫ ↔ ПЛАТФОРМЫ ================= */
+function plCalc(){
+  var c = state.constants;
+  var f = numv("#plF"), t = numv("#plT"), out = $("#plOut");
+  if (!isFinite(f)) f = 0;
+  if (!isFinite(t)) t = 0;
+  if (!f && !t){ out.textContent = "Введите количество контейнеров (40′ или 20′)."; return; }
+  var plat = f * c.plat_feu + Math.ceil(t / c.plat_teu);
+  out.innerHTML = "Платформ: <b>" + nf(plat, 0) + "</b> · 40′ (FEU): " + nf(f, 0) + " · 20′ (TEU): " + nf(t, 0) +
+    "<br><span class=\"muted s\">1 платформа = 1×40′ или 2×20′; 45′ — отдельная платформа.</span>";
+}
+
+/* ================= КАЛЬКУЛЯТОР 5: МАССА КОНТЕЙНЕРОВ ================= */
+function cwCalc(){
+  var c = state.constants;
+  var t = numv("#cwT"), f = numv("#cwF"), out = $("#cwOut");
+  if (!isFinite(t)) t = 0;
+  if (!isFinite(f)) f = 0;
+  if (!t && !f){ out.textContent = "Введите количество контейнеров (20′ или 40′)."; return; }
+  var w = t * c.teu_gross + f * c.feu_gross;
+  out.innerHTML = "Максимальная масса брутто: <b>" + nf(w, 1) + " т</b> · 20′: " + nf(t, 0) + " шт · 40′: " + nf(f, 0) + " шт<br><span class=\"muted s\">Ориентировочно: 1 TEU ≤ 24 т, 1 FEU ≤ 30,48 т брутто.</span>";
+}
+
+/* ================= СОБЫТИЯ ================= */
+function wireEvents(){
+  $$(".tabbtn").forEach(function(b){
+    b.addEventListener("click", function(){ goTab(b.dataset.tab); window.scrollTo({top: 0, behavior: "smooth"}); });
+  });
+  $("#goNav").addEventListener("click", function(){ goTab("nav"); window.scrollTo({top: 0, behavior: "smooth"}); });
+
+  ["fFrom", "fCountry", "fCorridor", "fMode"].forEach(function(id){ $("#" + id).addEventListener("change", renderRoutes); });
+  $("#fQ").addEventListener("input", renderRoutes);
+  $("#fReset").addEventListener("click", function(){
+    ["fFrom", "fCountry", "fCorridor", "fMode"].forEach(function(id){ $("#" + id).value = ""; });
+    $("#fQ").value = ""; renderRoutes();
+  });
+
+  $("#routesTable").querySelector("thead").addEventListener("click", function(e){
+    var th = e.target.closest("th[data-sort]"); if (!th) return;
+    var k = th.dataset.sort;
+    if (sortKey === k) sortDir = -sortDir; else { sortKey = k; sortDir = 1; }
+    renderRoutes();
+  });
+
+  $("#stChips").addEventListener("click", function(e){
+    var b = e.target.closest(".chip"); if (!b) return;
+    stCat = b.dataset.cat;
+    $$("#stChips .chip").forEach(function(c){ c.classList.toggle("on", c === b); });
+    renderStock();
+  });
+  $("#stSearch").addEventListener("input", renderStock);
+  $("#glSearch").addEventListener("input", renderGlossary);
+
+  $("#gsInput").addEventListener("input", function(){
+    var q = this.value.trim(), panel = $("#gsPanel");
+    if (q.length < 2){ panel.classList.remove("on"); panel.innerHTML = ""; return; }
+    var nq = norm(q);
+    var hits = SIDX.filter(function(x){ return norm(x.title + " " + x.sub + " " + x.text).indexOf(nq) >= 0; }).slice(0, 40);
+    if (!hits.length){ panel.innerHTML = '<div class="sr-empty">Ничего не найдено</div>'; panel.classList.add("on"); return; }
+    panel.innerHTML = hits.map(function(h){
+      return '<button class="sres" data-gtab="' + h.tab + '" data-gsid="' + h.sid + '"><span class="sres-t">' + esc(h.title) + '</span><span class="sres-s">' + esc(h.sub) + '</span></button>';
+    }).join("");
+    panel.classList.add("on");
+  });
+  $("#gsPanel").addEventListener("click", function(e){
+    var b = e.target.closest(".sres"); if (!b) return;
+    goTab(b.dataset.gtab); focusSid(b.dataset.gsid);
+    this.classList.remove("on");
+  });
+  document.addEventListener("click", function(e){
+    if (!e.target.closest(".search")) $("#gsPanel").classList.remove("on");
+  });
+
+  ["d", "s", "t"].forEach(function(f){
+    $("#c1" + f).addEventListener("input", function(){ c1Solve(f); });
+    $("#c1" + f + "u").addEventListener("change", function(){ c1Set(f); c1Out(); });
+  });
+  ["c2d", "c2s", "c2load", "c2dis", "c2back", "c2pct", "c2buf"].forEach(function(id){
+    $("#" + id).addEventListener("input", c2Calc);
+  });
+  ["plF", "plT"].forEach(function(id){ $("#" + id).addEventListener("input", plCalc); });
+  ["cwT", "cwF"].forEach(function(id){ $("#" + id).addEventListener("input", cwCalc); });
+}
+
+/* ================= ИНИЦИАЛИЗАЦИЯ ================= */
+function init(){
+  state = clone(DEFAULT_DATA);
+  buildFilterOptions();
+  renderAll();
+  initConv();
+  wireEvents();
+  c1Out(); c2Calc(); plCalc(); cwCalc();
+  var h = location.hash.replace("#", "");
+  if (h && document.getElementById("tab-" + h)) goTab(h);
+}
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,1053 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Морская логистика Китай → Россия с упором на сухогрузы</title>
+<style>
+:root{--bg:#eef2f6;--panel:#fff;--ink:#0f2130;--muted:#5b6b7b;--line:#d6e0e9;--accent:#0b6a86;--accent2:#0e8aa8;--soft:#e4f2f8;--ok:#1a7f4b;--warn:#a15c07;--bad:#b42318;--info:#1d4ed8;--r:14px;--sh:0 6px 24px rgba(15,33,48,.07)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+h1,h2,h3,h4{margin:0 0 .4em;line-height:1.25}
+h2{font-size:22px;letter-spacing:-.01em}
+h3{font-size:17px}
+p{margin:.4em 0}
+a{color:var(--accent)}
+.muted{color:var(--muted)}
+.s{font-size:12px}
+code{background:#eef4f8;padding:1px 5px;border-radius:5px;font-size:12.5px}
+[data-sid]{scroll-margin-top:170px}
+.flash{outline:3px solid var(--accent2);outline-offset:2px;border-radius:10px;transition:outline .3s}
+.top{position:sticky;top:0;z-index:60;background:linear-gradient(180deg,#082b3b,#0a3a4f);color:#dff1f8;box-shadow:0 2px 14px rgba(0,0,0,.18)}
+.top-in{max-width:1500px;margin:0 auto;padding:10px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.brand{display:flex;gap:10px;align-items:center;flex:1 1 320px;min-width:260px}
+.brand .ico{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.1);display:grid;place-items:center;font-size:20px}
+.brand h1{font-size:17px;font-weight:650;margin:0}
+.brand .sub{font-size:11.5px;color:#9fc6d6;margin:0}
+.search{position:relative;flex:1 1 260px;max-width:430px}
+.search input{width:100%;padding:9px 12px 9px 34px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:14px;outline:none}
+.search input::placeholder{color:#9fc6d6}
+.search .mag{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.7}
+.spanel{position:absolute;top:44px;left:0;right:0;background:#fff;color:var(--ink);border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.3);max-height:430px;overflow:auto;display:none;z-index:70}
+.spanel.on{display:block}
+.sres{display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;border:0;background:#fff;border-bottom:1px solid var(--line);padding:8px 12px;cursor:pointer}
+.sres:hover{background:#eef7fb}
+.sres-t{font-weight:600;font-size:13.5px}
+.sres-s{font-size:11.5px;color:var(--muted)}
+.sr-empty{padding:12px;color:var(--muted)}
+.btn{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:9px;padding:7px 12px;cursor:pointer;font-size:13px;font-family:inherit}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:#fff;color:var(--accent)}
+.tabs{max-width:1500px;margin:0 auto;padding:0 12px 8px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabbtn{white-space:nowrap;border:0;background:transparent;color:#b9d9e6;padding:8px 12px;border-radius:10px;cursor:pointer;font-size:13.5px;font-family:inherit}
+.tabbtn:hover{background:rgba(255,255,255,.08);color:#fff}
+.tabbtn.on{background:#e4f2f8;color:#0a3a4f;font-weight:650}
+main{max-width:1500px;margin:0 auto;padding:20px 16px 90px}
+.tab{display:none}
+.tab.on{display:block;animation:fade .2s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sec-head{margin:6px 0 14px}
+.sec-head p{max-width:950px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--sh);margin:14px 0}
+.grid{display:grid;gap:14px}
+.cards{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent2);border-radius:12px;padding:14px;box-shadow:var(--sh)}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card h3{font-size:15.5px;margin-top:6px}
+p.lbl{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:10px 0 2px;font-weight:700}
+p.note{font-size:12.5px;background:#fff7e0;border-left:3px solid var(--warn);padding:6px 8px;border-radius:6px}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;cursor:pointer;font-size:12.5px;font-family:inherit}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.searchbox{border:1px solid var(--line);border-radius:9px;padding:6px 10px;font:inherit;font-size:13.5px;min-width:220px}
+.tw{overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+th{position:sticky;top:0;background:#f2f7fa;font-weight:650;font-size:12px;color:#3d5566;z-index:1;white-space:nowrap}
+th[data-sort]{cursor:pointer;user-select:none}
+th.asc::after{content:" ↑"}th.desc::after{content:" ↓"}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f7fbfd}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.wide{min-width:1080px}
+.code{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;color:var(--accent);letter-spacing:.02em}
+details summary{cursor:pointer;font-size:12px;color:var(--accent)}
+details p{margin:.3em 0}
+.badge{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:650;white-space:nowrap}
+.b-direct{background:#e3f5ec;color:var(--ok)}
+.b-feeder{background:#e7effd;color:var(--info)}
+.b-transship{background:#fdf0dc;color:var(--warn)}
+.b-base{background:#eef2f6;color:#425a6b}
+.b-suez{background:#fdecea;color:var(--bad)}
+.b-nsr{background:#e0f2f8;color:var(--accent)}
+.b-est{background:#fff7e0;color:var(--warn)}
+.st-ok{background:#e3f5ec;color:var(--ok)}
+.st-upd{background:#e3eefc;color:var(--info)}
+.st-no{background:#fdecea;color:var(--bad)}
+.st-chk{background:#fdf0dc;color:var(--warn)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin:12px 0}
+.filters label{display:flex;flex-direction:column;font-size:11.5px;color:var(--muted);gap:3px}
+.filters select,.filters input{border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;font-size:13px}
+.filters .grow{flex:1 1 220px}
+.filters .grow input{width:100%}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+.fact{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--sh)}
+.fact .fv{font-size:19px;font-weight:700;line-height:1.2}
+.fact .fl{font-size:11.5px;color:var(--muted)}
+.qs{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.qs-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;gap:10px;align-items:flex-start;box-shadow:var(--sh)}
+.qs-n{flex:0 0 26px;height:26px;border-radius:8px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}
+.qs-card p{margin:0;font-size:13.5px;flex:1}
+.cheat{background:linear-gradient(180deg,#f6fbfd,#fff)}
+.cheat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px;font-size:13.5px}
+.formula{font-family:ui-monospace,Consolas,monospace;font-size:13px;background:#eef7fb;padding:5px 8px;border-radius:7px;display:inline-block;margin:4px 0}
+.gl-grid{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
+.gl{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.gl-term{font-weight:700;margin-bottom:2px}
+.formulas{margin:.4em 0 .4em 1.1em;padding:0}
+.formulas li{margin:.3em 0}
+.const-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:8px 0}
+.cf{display:flex;flex-direction:column;font-size:11.5px;color:var(--muted);gap:3px}
+.cf b{font-size:15px;color:var(--ink)}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:14px;align-items:start}
+.crow{display:flex;flex-wrap:wrap;gap:10px}
+.crow label{display:flex;flex-direction:column;font-size:11.5px;color:var(--muted);gap:3px;flex:1 1 130px;min-width:120px}
+.crow input,.crow select{border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;font-size:13.5px;width:100%}
+.calc-out{font-size:13.5px;background:#eef8fb;border-left:4px solid var(--accent2);padding:8px 10px;border-radius:8px}
+.conv{display:grid;gap:8px}
+.cline{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px}
+.cline input{flex:1 1 70px;min-width:70px;border:1px solid var(--line);border-radius:8px;padding:5px 6px;font:inherit;font-size:13px}
+table.mini-table{width:100%;font-size:12.5px;margin-top:8px}
+table.mini-table th,table.mini-table td{padding:4px 6px}
+table.mini-table tr.tot{font-weight:700;background:#f2f9fc}
+.srcs{margin:.4em 0 .4em 1.1em;padding:0;font-size:13px}
+.srcs li{margin:.25em 0}
+.port-list{display:grid;gap:10px}
+.port{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh)}
+.port summary{padding:12px 14px;cursor:pointer;font-size:15px;font-weight:650;list-style-position:inside}
+.port summary .pname{font-weight:700}
+.port[open] summary{border-bottom:1px solid var(--line);background:#f4fafc;border-radius:12px 12px 0 0}
+.port-body{padding:12px 14px}
+@media (max-width:760px){.calc-grid{grid-template-columns:1fr}.top-in{padding:8px 12px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <div class="ico">⚓</div>
+      <div>
+        <h1>Морская логистика Китай → Россия с упором на сухогрузы</h1>
+        <p class="sub">Интерактивная памятка · сухогрузы</p>
+      </div>
+    </div>
+    <div class="search">
+      <span class="mag">🔍</span>
+      <input id="gsInput" type="search" autocomplete="off" placeholder="Поиск по всей памятке: порт, код, тип судна, термин...">
+      <div class="spanel" id="gsPanel"></div>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button class="tabbtn on" data-tab="quick">Быстрый старт</button>
+    <button class="tabbtn" data-tab="vessels">Типы сухогрузов</button>
+    <button class="tabbtn" data-tab="ports">Порты РФ/КНР</button>
+    <button class="tabbtn" data-tab="routes">Маршруты</button>
+    <button class="tabbtn" data-tab="nav">Навигация и расчёты</button>
+    <button class="tabbtn" data-tab="glossary">Глоссарий</button>
+    <button class="tabbtn" data-tab="checks">Достоверность</button>
+    <button class="tabbtn" data-tab="tocheck">Требует проверки</button>
+  </nav>
+</header>
+
+<main>
+
+<section class="tab on" id="tab-quick">
+  <div class="sec-head">
+    <h2>Быстрый старт</h2>
+    <p class="muted">Ключевые правила для новичка + шпаргалка по единицам. Памятка собрана из информации по открытым источникам.</p>
+  </div>
+  <div class="grid qs" id="qsGrid"></div>
+  <div class="panel cheat">
+    <h3>Шпаргалка: единицы и формулы</h3>
+    <div class="cheat-grid">
+      <div><b>1 узел</b> = 1 морская миля/ч</div>
+      <div><b>1 мор. миля</b> = 1 852 м = 1,852 км</div>
+      <div><b>1 кабельтов</b> = 1/10 мили = 185,2 м</div>
+      <div><b>1° широты</b> = 60′ = 60 мор. миль</div>
+      <div><b>1 сутки</b> = 24 ч; 2 суток = 48 ч</div>
+      <div><b>Пример:</b> 12 уз = 12 миль в час</div>
+    </div>
+    <p class="formula">Время хода (ч) = Расстояние (мор. мили) ÷ Скорость (узлы)</p>
+    <p class="formula">Оборот = ход туда + ход обратно + стоянки + резерв</p>
+    <p><button class="btn ghost" id="goNav">Открыть «Навигация и расчёты» →</button></p>
+    <p class="muted s">Расчётные значения — ориентировочно, без учёта течений, погоды и простоев.</p>
+  </div>
+</section>
+
+<section class="tab" id="tab-vessels">
+  <div class="sec-head">
+    <h2>Типы сухогрузов</h2>
+    <p class="muted">Классификация сухогрузов с ориентировочными диапазонами дедвейта.</p>
+  </div>
+  <div class="toolbar">
+    <div class="chips" id="vtChips">
+      <button class="chip on" data-cat="all">Все</button>
+      <button class="chip" data-cat="Основные типы">Основные типы</button>
+      <button class="chip" data-cat="Комбинированные">Комбинированные</button>
+      <button class="chip" data-cat="Размерные классы">Размерные классы</button>
+    </div>
+    <input id="vtSearch" class="searchbox" placeholder="Поиск по типам судов...">
+    <span class="muted s" id="vtCount"></span>
+  </div>
+  <div class="grid cards" id="vtGrid"></div>
+</section>
+
+<section class="tab" id="tab-ports">
+  <div class="sec-head">
+    <h2>Порты РФ/КНР</h2>
+    <p class="muted">Все порты, задействованные в маршрутах. Нажмите на карточку порта, чтобы раскрыть подробности.</p>
+  </div>
+  <h3>РОССИЯ</h3>
+  <div class="port-list" id="ruPortsList"></div>
+  <h3 style="margin-top:22px">КИТАЙ</h3>
+  <div class="port-list" id="cnPortsList"></div>
+</section>
+
+<section class="tab" id="tab-routes">
+  <div class="sec-head">
+    <h2>Маршруты Китай → Россия</h2>
+    <p class="muted">Базовые плечи Тяньцзинь → ДВ РФ, добавленные порты КНР, фидеры, перевалка и сценарии Суэц / СМП для Санкт-Петербурга и Новороссийска.</p>
+  </div>
+
+  <div class="filters">
+    <label>Откуда <select id="fFrom"><option value="">Все порты</option></select></label>
+    <label>Куда <select id="fTo"><option value="">Все порты</option></select></label>
+    <label>Тип сообщения <select id="fMode">
+      <option value="">Все</option><option value="direct">Прямой рейс</option>
+      <option value="feeder">Фидер</option><option value="transship">Перевалка</option>
+    </select></label>
+    <label>Сценарий <select id="fScen">
+      <option value="">Все</option><option value="base">ДВ / базовый</option>
+      <option value="suez">Через Суэц</option><option value="nsr">Через СМП</option>
+    </select></label>
+    <label class="grow">Поиск <input id="fQ" placeholder="порт, специализация, код..."></label>
+    <button class="btn ghost" id="fReset">Сбросить</button>
+    <span class="muted s" id="fCount"></span>
+  </div>
+
+  <div class="tw">
+    <table class="wide" id="routesTable">
+      <thead><tr>
+        <th data-sort="from">Откуда</th>
+        <th data-sort="to">Куда</th>
+        <th data-sort="nm" class="num">Мили</th>
+        <th class="num">Км</th>
+        <th data-sort="nm" class="num">Ход. время, сут (12–14 уз)</th>
+        <th>Тип / сценарий</th>
+        <th>Подробнее</th>
+      </tr></thead>
+      <tbody id="rtBody"></tbody>
+    </table>
+  </div>
+  <p class="muted s">Ходовое время рассчитано как расстояние ÷ скорость (12–14 узлов) ÷ 24. Км = мили × 1,852. Значения «оценка» — расчёт по генеральным трассам (±10%).</p>
+</section>
+
+<section class="tab" id="tab-nav">
+  <div class="sec-head">
+    <h2>Навигация и расчёты</h2>
+    <p class="muted">Единицы, формулы хода и оборота, калькуляторы. Все значения — ориентировочные: без учёта течений, погоды и простоев.</p>
+  </div>
+
+  <div class="panel">
+    <h3>Единицы измерения</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Величина</th><th>Значение</th><th>Примечание</th></tr></thead>
+        <tbody>
+          <tr><td>1 узел (уз)</td><td>1 морская миля в час (мор. миля/ч)</td><td>Единица скорости судна</td></tr>
+          <tr><td>1 морская миля</td><td>1 852 м = 1,852 км</td><td>Международная морская миля</td></tr>
+          <tr><td>1 кабельтов</td><td>1/10 морской мили = 185,2 м</td><td>Кабельтов = 0,1 мили</td></tr>
+          <tr><td>1 минута широты</td><td>≈ 1 морская миля</td><td>Практическое правило навигации. Строго: 1′ широты = 1843–1862 м (зависит от широты)</td></tr>
+          <tr><td>1 градус широты</td><td>60 минут = 60 морских миль</td><td>Следствие практического правила</td></tr>
+          <tr><td>1 час</td><td>60 минут = 3 600 секунд</td><td></td></tr>
+          <tr><td>1 сутки</td><td>24 часа; 2 суток = 48 часов</td><td></td></tr>
+          <tr><td>Пример</td><td>12 узлов = 12 морских миль в час</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Формулы</h3>
+    <ul class="formulas">
+      <li><code>Время хода (ч) = Расстояние (мор. мили) / Скорость (узлы)</code></li>
+      <li><code>Расстояние (мор. мили) = Скорость (узлы) × Время (ч)</code></li>
+      <li><code>Скорость (узлы) = Расстояние (мор. мили) / Время (ч)</code></li>
+      <li><code>Оборот рейса = время хода туда + время хода обратно + стоянки (погрузка/выгрузка) + резерв (каналы, погода, бункеровка)</code></li>
+    </ul>
+    <p>Пересчёт: узлы → км/ч (× 1,852); мор. мили → км (× 1,852); часы → сутки (÷ 24).</p>
+  </div>
+
+  <div class="panel">
+    <h3>Константы расчётов</h3>
+    <div class="const-grid" id="constGrid"></div>
+    <p class="muted s">Значения констант используются во всех калькуляторах и в расчёте ходового времени.</p>
+  </div>
+
+  <div class="calc-grid">
+
+    <div class="panel calc">
+      <h3>1. Расстояние / Скорость / Время</h3>
+      <div class="crow">
+        <label>Расстояние <input id="c1d" inputmode="decimal" placeholder="напр. 1280"><select id="c1du"><option value="nm">мор. мили</option><option value="km">км</option></select></label>
+        <label>Скорость <input id="c1s" inputmode="decimal" placeholder="напр. 13"><select id="c1su"><option value="kn">узлы</option><option value="kmh">км/ч</option></select></label>
+        <label>Время <input id="c1t" inputmode="decimal" placeholder="напр. 96"><select id="c1tu"><option value="h">часы</option><option value="d">сутки</option></select></label>
+      </div>
+      <p class="calc-out" id="c1out">Заполните любые два поля — третье рассчитается.</p>
+      <p class="muted s">Ориентировочно, без учёта течений, погоды и простоев.</p>
+    </div>
+
+    <div class="panel calc">
+      <h3>2. Оборот рейса</h3>
+      <div class="crow">
+        <label>Расстояние в одну сторону, мор. мили <input id="c2d" inputmode="decimal" value="1280"></label>
+        <label>Скорость, узлы <input id="c2s" inputmode="decimal" value="13"></label>
+        <label>Погрузка, ч <input id="c2load" inputmode="decimal" value="24"></label>
+        <label>Выгрузка, ч <input id="c2dis" inputmode="decimal" value="36"></label>
+        <label>Обратное плечо, мор. мили <input id="c2back" inputmode="decimal" value="1280"></label>
+        <label>Резерв, % от ходового времени <input id="c2pct" inputmode="decimal" value="5"></label>
+        <label>Доп. буфер, ч <input id="c2buf" inputmode="decimal" value="0"></label>
+      </div>
+      <div id="c2out"></div>
+      <p class="muted s">Рейс (доставка) = ход туда + стоянки + резерв. Оборот = ход туда + ход обратно + стоянки + резерв.</p>
+    </div>
+
+    <div class="panel calc">
+      <h3>3. Пересчёт единиц</h3>
+      <div class="conv">
+        <div class="cline"><span>Узлы</span><input id="cvKn" inputmode="decimal"><span>⇄</span><span>км/ч</span><input id="cvKmh" inputmode="decimal"></div>
+        <div class="cline"><span>Мор. мили</span><input id="cvNm" inputmode="decimal"><span>⇄</span><span>км</span><input id="cvKm" inputmode="decimal"><span>⇄</span><span>м</span><input id="cvM" inputmode="decimal"></div>
+        <div class="cline"><span>Кабельтовы</span><input id="cvCab" inputmode="decimal"><span>⇄</span><span>метры</span><input id="cvCabM" inputmode="decimal"></div>
+        <div class="cline"><span>Градусы широты</span><input id="cvDeg" inputmode="decimal"><span>минуты</span><input id="cvMin" inputmode="decimal"><span>мор. мили</span><input id="cvLatNm" inputmode="decimal"></div>
+      </div>
+      <p class="muted s">Введите значение в любом поле — остальные пересчитаются. 1 кабельтов = 0,1 морской мили.</p>
+    </div>
+
+    <div class="panel calc">
+      <h3>4. TEU ↔ DWT <span class="muted s">ориентировочно</span></h3>
+      <div class="crow">
+        <label>Вместимость, TEU <input id="tdT" inputmode="decimal" value="5000"></label>
+        <label>Дедвейт, т <input id="tdD" inputmode="decimal" value="65000"></label>
+      </div>
+      <p class="calc-out" id="tdOut"></p>
+      <p class="muted s">Ориентир: 1 TEU вместимости ≈ 10–14 т дедвейта. Реальные суда сильно различаются.</p>
+      <table class="mini-table">
+        <thead><tr><th>Класс</th><th>Дедвейт, тыс. т</th><th>TEU (ориентир)</th></tr></thead>
+        <tbody>
+          <tr><td>Feeder</td><td>15–40</td><td>1 000–3 000</td></tr>
+          <tr><td>Panamax</td><td>50–65</td><td>4 000–5 000</td></tr>
+          <tr><td>Post-Panamax</td><td>100–120</td><td>8 000–10 000</td></tr>
+          <tr><td>ULCS</td><td>200–240</td><td>18 000–24 000</td></tr>
+          <tr><td>Handysize (балкер)</td><td>10–35</td><td>—</td></tr>
+          <tr><td>Handymax / Supramax</td><td>35–60</td><td>—</td></tr>
+          <tr><td>Capesize</td><td>100–200</td><td>—</td></tr>
+          <tr><td>VLOC</td><td>200–400</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="panel calc">
+      <h3>5. FEU ↔ DWT <span class="muted s">ориентировочно</span></h3>
+      <div class="crow">
+        <label>Вместимость, FEU <input id="fdF" inputmode="decimal" value="2500"></label>
+        <label>Дедвейт, т <input id="fdD" inputmode="decimal" value="65000"></label>
+      </div>
+      <p class="calc-out" id="fdOut"></p>
+      <p class="muted s">1 FEU = 2 TEU (40-футовый контейнер). 1 TEU вместимости ≈ 10–14 т DWT → 1 FEU ≈ 20–28 т DWT.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="tab" id="tab-glossary">
+  <div class="sec-head">
+    <h2>Глоссарий</h2>
+    <p class="muted">Базовые термины морской логистики. Поиск — по названию и определению.</p>
+  </div>
+  <div class="toolbar">
+    <input id="glSearch" class="searchbox" placeholder="Поиск по глоссарию...">
+    <span class="muted s" id="glCount"></span>
+  </div>
+  <div class="grid gl-grid" id="glGrid"></div>
+</section>
+
+<section class="tab" id="tab-checks">
+  <div class="sec-head">
+    <h2>Проверка достоверности</h2>
+    <p class="muted">Сверка ключевых фактов по открытым источникам. Уровень уверенности: высокая / средняя / низкая.</p>
+  </div>
+  <p id="chkSummary" class="muted"></p>
+  <div class="tw">
+    <table class="wide">
+      <thead><tr>
+        <th>Позиция</th><th>Исходное значение</th><th>Уточнение / комментарий</th><th>Статус</th>
+        <th>Источник</th><th>Уверенность</th>
+      </tr></thead>
+      <tbody id="chkBody"></tbody>
+    </table>
+  </div>
+  <div class="panel">
+    <h3>Источники</h3>
+    <ul class="srcs">
+      <li>UNECE UN/LOCODE — коды портов (unece.org, сервис UN/LOCODE).</li>
+      <li>Lloyd’s List — «One Hundred Container Ports»; World Shipping Council — Top 50 Container Ports.</li>
+      <li>Tianjin Port Group / открытые публикации: 23,29 млн TEU (2024), 24,03 млн TEU (2025, +3,2%).</li>
+      <li>Xinde Marine News — рекордная осадка 22,18 м у причала Тяньцзиня.</li>
+      <li>Wikipedia, «Layout of the Port of Tianjin» — портовые районы (Nanjiang, Dongjiang, Beijiang).</li>
+      <li>Searoutes (app.searoutes.com) — RUVVO → RULED: 12 487 мор. миль (через Суэц).</li>
+      <li>«Коммерсантъ» — сравнение СМП и Суэца; goarctic.ru — сроки Шанхай — Архангельск: Суэц 53–58 дней, СМП 20–22 дня.</li>
+      <li>Росморпорт — порты РФ, портовые правила.</li>
+    </ul>
+    <p class="muted s">Неофициальные источники (блоги, справочники-агрегаторы) помечены как «оценка»; официальные — названы по имени.</p>
+  </div>
+</section>
+
+<section class="tab" id="tab-tocheck">
+  <div class="sec-head">
+    <h2>Требует проверки</h2>
+    <p class="muted">Пункты, где нет достаточных оснований считать данные подтверждёнными. Перед сделкой — проверить по первоисточнику.</p>
+  </div>
+  <div class="grid cards" id="tvGrid"></div>
+</section>
+
+</main>
+
+<script>
+/* ================= ДАННЫЕ ================= */
+var W_DV = "Бохайский залив → Жёлтое море → Корейский пролив → Японское море";
+var W_DV_LAP = "Бохайский залив → Жёлтое море → Корейский пролив → Японское море → пролив Лаперуза";
+var W_DV_OC = "Бохайский залив → Жёлтое море → Корейский пролив → Японское море → Тихий океан";
+var W_EC = "Восточно-Китайское море → Корейский пролив → Японское море";
+var W_YS = "Жёлтое море → Корейский пролив → Японское море";
+var W_SC = "Южно-Китайское море → Тайваньский пролив → Восточно-Китайское море → Корейский пролив → Японское море";
+var W_LAP = "Японское море → пролив Лаперуза";
+var W_OC = "Японское море → Тихий океан";
+var W_SUEZ = "Бохайский залив → Жёлтое море → Южно-Китайское море → Малаккский пролив → Индийский океан → Красное море → Суэцкий канал → Средиземное море → Атлантика → Балтика";
+var W_SUEZ2 = "→ Южно-Китайское море → Малаккский пролив → Индийский океан → Суэц → Средиземное море → Атлантика → Балтика";
+var W_NSR = "Бохайский залив → Японское море → Татарский пролив → Восточно-Сибирское море → море Лаптевых → Карское море → Баренцево море → Балтика";
+var W_NSR2 = "→ Японское море → Татарский пролив → Восточно-Сибирское море → море Лаптевых → Карское море → Баренцево море → Балтика";
+var W_NS = "→ Суэцкий канал → Средиземное море → Эгейское море → Дарданеллы → Мраморное море → Босфор → Чёрное море";
+var W_NSRN = "→ СМП до Мурманска → Атлантика → Гибралтар → Средиземное море → Чёрное море";
+
+var DEFAULT_DATA = {
+meta: {title:"Морская логистика Китай → Россия с упором на сухогрузы", edition:"Интерактивная памятка"},
+constants: {nm_m:1852, nm_km:1.852, cable_m:185.2, cable_nm:0.1, min_lat_m:1852, deg_lat_nm:60, hours_day:24, sec_hour:3600, speed_lo:12, speed_hi:14},
+vesselTypes: [
+ {cat:"Основные типы", type:"Универсальные сухогрузы", cargo:"Генеральные грузы (ящики, мешки, металлоконструкции, оборудование), часть контейнеров и колёсной техники", feat:"Объёмные трюмы (часто две палубы), собственные краны или стрелы; подходят для портов с разной инфраструктурой.", note:""},
+ {cat:"Основные типы", type:"Балкеры (навалочники)", cargo:"Навалочные и сыпучие грузы: зерно, уголь, руда, удобрения, цемент, щепа", feat:"Наклонные стенки трюмов для самораспределения груза; бывают без кранов, с бортовыми кранами/конвейерами и BIBO (упаковка в мешки при выгрузке).", note:""},
+ {cat:"Основные типы", type:"Контейнеровозы", cargo:"Стандартные ISO-контейнеры (20', 40', 45', рефконтейнеры)", feat:"Большое раскрытие палубы, высокая скорость; крупные суда обычно без собственных кранов, работают на специализированных терминалах.", note:""},
+ {cat:"Основные типы", type:"Ролкеры (Ro-Ro)", cargo:"Колёсная техника: легковые и грузовые автомобили, тягачи, трейлеры, ж/д вагоны", feat:"Горизонтальная погрузка/выгрузка через аппарели и лацпорты; сюда же относят автомобилевозы и паромы.", note:""},
+ {cat:"Основные типы", type:"Лесовозы", cargo:"Круглый лес, пиломатериалы в пакетах, щепа", feat:"Прочная палуба со стойками для перевозки части груза сверху, часто усиленный ледовый класс.", note:""},
+ {cat:"Основные типы", type:"Рефрижераторные суда", cargo:"Скоропортящиеся грузы: фрукты, мясо, рыба, морепродукты", feat:"Теплоизоляция и холодильные установки (обычно от +5 до −25 °C), компактные люки для сохранения холода.", note:"Уточнено: типичный диапазон +12…−25 °C, blast freezer до −30…−35 °C."},
+ {cat:"Основные типы", type:"Лихтеровозы", cargo:"Грузы в несамоходных баржах-лихтерах", feat:"Удобны для доставки на мелководье и в необорудованные порты, где крупному судну не подойти к причалу.", note:""},
+ {cat:"Комбинированные", type:"Комбинированные суда (ОО, ОБ, ОБО)", cargo:"Совмещение навалочных грузов (руда, уголь) и нефти/нефтепродуктов", feat:"Позволяют минимизировать балластные переходы за счёт смены номенклатуры грузов в разных отсеках.", note:""},
+ {cat:"Размерные классы", type:"Река-море, Handysize, Handymax/Supramax, Capesize", cargo:"Преимущественно навалочные и генеральные грузы в зависимости от тоннажа", feat:"Деление по габаритам, осадке и дедвейту: от малых судов для речных путей до Capesize (ограничения по проходу каналов).", note:"Ориентировочный дедвейт: Handysize 10–35 тыс. т; Handymax 35–50 тыс. т; Supramax 45–60 тыс. т; Capesize 100–200+ тыс. т; VLOC 200–400 тыс. т."}
+],
+tianjin: [
+ {cat:"Общие данные порта", sub:"Расположение и акватория", chars:"Бохайский залив Жёлтого моря, устье р. Хайхэ (Северный Китай)", notes:"Крупнейший искусственный глубоководный порт Северного Китая, главные морские ворота Пекина."},
+ {cat:"Общие данные порта", sub:"Глубины и дедвейт", chars:"Глубина фарватера и причальных стенок: 18,8–22 м", notes:"Позволяет принимать океанские суда дедвейтом до 300 000 тонн."},
+ {cat:"Инфраструктура по типам судов", sub:"Контейнеровозы", chars:"Крупные глубоководные контейнерные терминалы (в т.ч. автоматизированный с беспилотными кранами и 5G)", notes:"Все типы контейнеров (включая рефконтейнеры). Оборот порта превышает 20 млн TEU в год (топ-10 мира)."},
+ {cat:"Инфраструктура по типам судов", sub:"Балкеры (навалочники)", chars:"Специализированные навалочные районы (Nanjiang) с закрытыми конвейерами и вагоноопрокидывателями", notes:"Железная руда, уголь, кокс, зерно, минеральные удобрения. Принимает суда до класса Capesize/VLOC."},
+ {cat:"Инфраструктура по типам судов", sub:"Универсальные сухогрузы", chars:"Многоцелевые причалы с портальными кранами высокой грузоподъёмности и крытыми складами", notes:"Металлопрокат, трубы, промышленное оборудование, спецтехника, негабаритные и проектные грузы."},
+ {cat:"Инфраструктура по типам судов", sub:"Ролкеры (Ro-Ro)", chars:"Выделенные автотерминалы (крупнейший хаб экспорта/импорта авто в Северном Китае)", notes:"Легковые и грузовые автомобили, строительная и дорожная техника."},
+ {cat:"Инфраструктура по типам судов", sub:"Рефрижераторные суда", chars:"Холодильно-складские комплексы в районе Дунцзян (Dongjiang)", notes:"Замороженная рыба, морепродукты, мясо, фрукты и скоропортящиеся продукты."},
+ {cat:"Инфраструктура по типам судов", sub:"Танкеры и газовозы", chars:"Нефтеналивные и СПГ-терминалы, вынесенные в отдельные безопасные акватории", notes:"Сырая нефть, нефтепродукты, сжиженный природный газ (СПГ), наливная химия."}
+],
+tianjinFacts: [
+ {v:"23,29 млн TEU", l:"контейнерный оборот, 2024 (8-е место в мире)"},
+ {v:"24,03 млн TEU", l:"контейнерный оборот, 2025 (+3,2%)"},
+ {v:"579 млн т", l:"грузооборот, 2024"},
+ {v:"22 м", l:"глубина основного канала; рекордная осадка 22,18 м"},
+ {v:"300 000 DWT", l:"максимальный дедвейт (причалы 300-тысячного класса)"},
+ {v:"≈140", l:"причалов (94 общего пользования)"}
+],
+cnPorts: [
+ {name:"Шанхай", code:"CNSHA", region:"Шанхай (Восточный Китай)", spec:"Крупнейший контейнерный порт мира; терминалы Yangshan (глубоководный) и Waigaoqiao; все типы контейнеров, рефы, опасные грузы.", teu:"51,5 млн TEU (2024)", detail:"Терминалы Yangshan, Waigaoqiao, Wusongkou. Глубина у причалов Yangshan — до 15–17 м. Крупнейший контейнерный порт мира.",
+  facts:[["51,5 млн TEU","контейнерооборот, 2024"],["№1 в мире","контейнерный порт"],["до 15–17 м","глубины Yangshan (оценка)"],["Yangshan · Waigaoqiao · Wusongkou","терминалы"]],
+  rows:[["Расположение и акватория","Устье Янцзы, Восточно-Китайское море; глубоководный Yangshan","Крупнейший контейнерный порт мира"],["Глубины и дедвейт","До 15–17 м у причалов Yangshan (оценка)","Принимает крупные контейнеровозы"],["Контейнеровозы","Все типы контейнеров; 51,5 млн TEU (2024)","Главный контейнерный хаб КНР"],["Рефрижераторные суда","Рефконтейнеры","Скоропортящиеся грузы"],["Опасные грузы","Терминалы для опасных грузов","Специализированные площадки"],["Универсальные сухогрузы","Сборные грузы, оборудование","Многоцелевые причалы"]]},
+ {name:"Нинбо-Чжоушань", code:"CNNGB", region:"Чжэцзян", spec:"Крупнейший в мире по тоннажу; глубоководные причалы; контейнеры, железная руда, уголь, нефть.", teu:"39,3 млн TEU (2024)", detail:"Терминалы Beilun, Meishan, Ningbo. Глубоководные причалы (до 20 м и более). Крупнейший порт мира по грузообороту (тоннаж).",
+  facts:[["39,3 млн TEU","контейнерооборот, 2024"],["№1 в мире по тоннажу","грузооборот"],["до 20+ м","глубины (оценка)"],["Beilun · Meishan · Ningbo","терминалы"]],
+  rows:[["Расположение и акватория","Залив Ханчжоу, Восточно-Китайское море","Восточное побережье КНР"],["Глубины и дедвейт","До 20 м и более (оценка)","Принимает крупные балкеры и контейнеровозы"],["Контейнеровозы","39,3 млн TEU (2024)","Второй контейнерный порт мира"],["Балкеры (навалочники)","Железная руда, уголь","Крупнейший порт мира по тоннажу"],["Танкеры","Нефть и нефтепродукты","Наливные терминалы"],["Универсальные сухогрузы","Сборные грузы, оборудование","Многоцелевые причалы"]]},
+ {name:"Шэньчжэнь (Яньтянь)", code:"CNYTN", region:"Гуандун", spec:"Глубоководный контейнерный хаб Южного Китая (Yantian); Шэкоу — второй район (CNSHK). Экспорт электроники, сборные грузы.", teu:"33,4 млн TEU (2024, город)", detail:"Терминалы Yantian (глубоководный), Shekou (CNSHK), Chiwan, Da Chan Bay.",
+  facts:[["33,4 млн TEU","контейнерооборот города, 2024"],["Yantian · Shekou · Chiwan","терминалы"],["до 16–17 м","глубины Yantian (оценка)"]],
+  rows:[["Расположение и акватория","Побережье Гуандуна, Южно-Китайское море","Дельта Жемчужной реки"],["Глубины и дедвейт","До 16–17 м у Yantian (оценка)","Крупные контейнеровозы"],["Контейнеровозы","33,4 млн TEU (2024, город)","Экспортный хаб Южного Китая"],["Универсальные сухогрузы","Сборные грузы, электроника","Многоцелевые причалы"],["Рефрижераторные суда","Рефконтейнеры","Скоропортящиеся грузы"]]},
+ {name:"Гуанчжоу (Наньша)", code:"CNNSA", region:"Гуандун", spec:"Контейнерный хаб дельты Жемчужной реки; глубоководный Nansha, много фидеров; сборные грузы, стройматериалы.", teu:"≈26 млн TEU (2024, оценка)", detail:"Терминалы Nansha (глубоководный), Huangpu. Хаб дельты Жемчужной реки; много фидеров.",
+  facts:[["≈26 млн TEU","контейнерооборот, 2024 (оценка)"],["Nansha · Huangpu","терминалы"],["до 17 м","глубины Nansha (оценка)"]],
+  rows:[["Расположение и акватория","Устье Жемчужной реки, Южно-Китайское море","Дельта Жемчужной реки"],["Глубины и дедвейт","До 17 м у Nansha (оценка)","Крупные контейнеровозы"],["Контейнеровозы","≈26 млн TEU (2024, оценка)","Много фидерных линий"],["Универсальные сухогрузы","Сборные грузы, стройматериалы","Многоцелевые причалы"]]},
+ {name:"Циндао", code:"CNQDG", region:"Шаньдун", spec:"Северный Китай: контейнеры, рефы, нефть, руда; глубоководный Dagang.", teu:"30,87 млн TEU (2024)", detail:"Терминалы Qianwan, Dagang, Huangdao. Контейнеры, рефы, нефть, руда.",
+  facts:[["30,87 млн TEU","контейнерооборот, 2024"],["Qianwan · Dagang · Huangdao","терминалы"],["до 20 м","глубины (оценка)"]],
+  rows:[["Расположение и акватория","Жёлтое море, Шаньдунский полуостров","Северный Китай"],["Глубины и дедвейт","До 20 м (оценка)","Крупные контейнеровозы и балкеры"],["Контейнеровозы","30,87 млн TEU (2024)","5-й контейнерный порт мира"],["Балкеры (навалочники)","Железная руда, уголь","Импорт сырья"],["Танкеры","Нефть","Наливные терминалы"],["Рефрижераторные суда","Рефконтейнеры","Скоропортящиеся грузы"]]},
+ {name:"Тяньцзинь (Синган)", code:"CNTXG", region:"Тяньцзинь (Северный Китай)", spec:"Главный порт Северного Китая; контейнеры, Ro-Ro (авто), балкеры, рефы; 8-е место в мире.", teu:"23,29 млн TEU (2024)", detail:"Районы: Beijiang (контейнеры), Nanjiang (навал), Dongjiang (холодная логистика), Nangang. Глубина основного канала — 22 м; причалы 300-тысячного класса (VLOC)."},
+ {name:"Сямынь", code:"CNXMN", region:"Фуцзянь", spec:"Юго-восток Китая; контейнеры, фидеры на Тайвань и в ЮВА.", teu:"≈12,5 млн TEU (2024, оценка)", detail:"Терминалы Haicang, Xiangyu. Фидеры на Тайвань и в ЮВА.",
+  facts:[["≈12,5 млн TEU","контейнерооборот, 2024 (оценка)"],["Haicang · Xiangyu","терминалы"],["до 16 м","глубины (оценка)"]],
+  rows:[["Расположение и акватория","Тайваньский пролив, Фуцзянь","Юго-восток Китая"],["Глубины и дедвейт","До 16 м (оценка)","Контейнеровозы, балкеры"],["Контейнеровозы","≈12,5 млн TEU (2024, оценка)","Фидеры на Тайвань и в ЮВА"],["Универсальные сухогрузы","Сборные грузы","Многоцелевые причалы"]]},
+ {name:"Далянь", code:"CNDLC", region:"Ляонин", spec:"Северо-восток; контейнеры, наливные, автопаромы; глубоководный Dayao Bay.", teu:"≈5 млн TEU (2024, оценка)", detail:"Терминал Dayao Bay (глубоководный), Dalian Container Terminal. Контейнеры, наливные, автопаромы.",
+  facts:[["≈5 млн TEU","контейнерооборот, 2024 (оценка)"],["Dayao Bay · Dalian Container Terminal","терминалы"],["до 27 м","глубина канала Dayao Bay"]],
+  rows:[["Расположение и акватория","Жёлтое море, Ляодунский полуостров","Северо-восток Китая"],["Глубины и дедвейт","До 27 м в Dayao Bay","Крупные балкеры и контейнеровозы"],["Контейнеровозы","≈5 млн TEU (2024, оценка)","Дальневосточное направление"],["Танкеры","Нефть и нефтепродукты","Наливные терминалы"],["Ролкеры (Ro-Ro)","Автопаромы","Колёсная техника"]]},
+ {name:"Ляньюньган", code:"CNLYG", region:"Цзянсу", spec:"Новый «Шёлковый путь»; контейнеры, руда, зерно; ж/д-хаб Китай–Европа.", teu:"≈6 млн TEU (2024, оценка)", detail:"Терминалы Lianyungang, Xuwei. Ж/д-хаб Китай–Европа.",
+  facts:[["≈6 млн TEU","контейнерооборот, 2024 (оценка)"],["Lianyungang · Xuwei","терминалы"],["15–17 м","глубины (оценка)"]],
+  rows:[["Расположение и акватория","Жёлтое море, Цзянсу","Новый «Шёлковый путь»"],["Глубины и дедвейт","15–17 м (оценка)","Контейнеровозы, балкеры"],["Контейнеровозы","≈6 млн TEU (2024, оценка)","Ж/д-хаб Китай–Европа"],["Балкеры (навалочники)","Руда, зерно","Импорт сырья"]]},
+ {name:"Инкоу", code:"CNYIK", region:"Ляонин", spec:"Бохайский залив; контейнеры, навалочные; короткое плечо до ДВ.", teu:"≈5,5 млн TEU (2024, оценка)", detail:"Терминалы Bayuquan, Yingkou. Бохайский залив — короткое плечо до ДВ.",
+  facts:[["≈5,5 млн TEU","контейнерооборот, 2024 (оценка)"],["Bayuquan · Yingkou","терминалы"],["до 15 м","глубины (оценка)"]],
+  rows:[["Расположение и акватория","Бохайский залив, Ляонин","Северный Китай"],["Глубины и дедвейт","До 15 м (оценка)","Контейнеровозы, балкеры"],["Контейнеровозы","≈5,5 млн TEU (2024, оценка)","Короткое плечо до ДВ"],["Балкеры (навалочники)","Навалочные грузы","Экспорт"]]},
+ {name:"Гонконг", code:"HKHKG", region:"Гонконг", spec:"Свободный порт, глубокие воды; трансшипмент, контейнеры, рефы.", teu:"≈13,7 млн TEU (2024, оценка)", detail:"Терминалы Kwai Tsing. Свободный порт; трансшипмент.",
+  facts:[["≈13,7 млн TEU","контейнерооборот, 2024 (оценка)"],["Kwai Tsing","терминал"],["до 15 м","глубины (оценка)"]],
+  rows:[["Расположение и акватория","Южно-Китайское море, Гонконг","Свободный порт"],["Глубины и дедвейт","До 15 м (оценка)","Крупные контейнеровозы"],["Контейнеровозы","≈13,7 млн TEU (2024, оценка)","Трансшипмент"],["Рефрижераторные суда","Рефконтейнеры","Скоропортящиеся грузы"]]}
+],
+ruPorts: [
+ {name:"Владивосток", code:"RUVVO", region:"Приморский край", spec:"Главный контейнерный и Ro-Ro хаб ДВ (ВМТП, ВМРП); максимум прямых рейсов; круглогодичный.", detail:"Терминалы: ВМТП, ВМРП. Круглогодичный; прямой ж/д доступ. Основной контейнерный и Ro-Ro хаб ДВ.",
+  facts:[["41,6 млн т","грузооборот порта, 2025 (+11,1% к 2024)"],["879 тыс. TEU","контейнерооборот ВМТП, 2024"],["5,2 млн т","Владморрыбпорт, 2024"],["≈37,5 млн т","грузооборот, 2024 (расчётно)"],["круглогодичный","незамерзающий порт"]],
+  rows:[["Расположение и акватория","Залив Петра Великого, Японское море; бухта Золотой Рог","Круглогодичный; главный порт Приморья"],["Глубины и дедвейт","Глубины у причалов — до ~13 м (уточнять по портовым правилам)","Принимает суда среднего тоннажа"],["Контейнеровозы","ВМТП, ВМРП; 879 тыс. TEU (2024)","Главный контейнерный хаб ДВ"],["Ролкеры (Ro-Ro)","Терминалы для колёсной техники; автопаромы","Япония, Корея, Китай"],["Универсальные сухогрузы","Металл, лес, оборудование","Универсальные причалы"],["Рефрижераторные суда","Владивостокский морской рыбный порт — 5,2 млн т (2024)","Рыба и морепродукты"],["Балкеры (навалочники)","Уголь, минеральные грузы","Каботаж и экспорт"]]},
+ {name:"Восточный (Врангель)", code:"RUVYP", region:"Приморский край", spec:"Глубоководный: контейнерный терминал ВСК, уголь; крупные контейнеровозы.", detail:"Контейнерный терминал ВСК (4 причала, >1,2 млн TEU/год), угольный терминал. Глубина у причалов — до 18 м.",
+  facts:[["87,7 млн т","грузооборот, 2024 (+1,4%)"],[">1,2 млн TEU","пропускная способность ВСК"],["до 18 м","глубина у причалов"],["4 причала","ВСК, 1 284 м"]],
+  rows:[["Расположение и акватория","Залив Находка (бухта Врангель), Японское море","Крупнейший угольный порт России"],["Глубины и дедвейт","До 18 м у причалов","Крупные контейнеровозы и балкеры"],["Контейнеровозы","ВСК — 4 причала (1 284 м), >1,2 млн TEU/год","Контейнеры, в т.ч. крупные суда"],["Балкеры (навалочники)","Угольный терминал («Восточный Порт»)","Экспорт угля"],["Танкеры","Нефтеналивной терминал Козьмино","Сырая нефть (трубопровод)"],["Универсальные сухогрузы","Металл, оборудование","Смешанная перевалка"]]},
+ {name:"Находка", code:"RUNJK", region:"Приморский край", spec:"Универсальные сухогрузы (металл, лес, оборудование), балкеры.", detail:"Универсальные причалы; металл, лес, оборудование; балкеры.",
+  facts:[["9 причалов","порт Находка"],["4,8–11,5 м","глубины у причалов"],["≈1 300 м","длина причальной линии"]],
+  rows:[["Расположение и акватория","Залив Находка, Японское море","Юг Приморья"],["Глубины и дедвейт","4,8–11,5 м у причалов","Суда среднего тоннажа"],["Универсальные сухогрузы","Металл, лес, оборудование","Основная номенклатура"],["Балкеры (навалочники)","Уголь, руда","Навалочные грузы"],["Контейнеры","Небольшой контейнерный поток","Вспомогательные линии"]]},
+ {name:"Зарубино", code:"RUZAR", region:"Приморский край", spec:"Генеральные грузы; мелководный; проект автопарома (не подтверждено).", detail:"Генеральные грузы; мелководный; проект автопарома (не подтверждено).",
+  facts:[["мелководный","глубины ограничены"],["генеральные грузы","основная номенклатура"],["автопаром — проект","не подтверждено"]],
+  rows:[["Расположение и акватория","Бухта Троицы, залив Посьета, Японское море","Юг Приморья"],["Глубины и дедвейт","Небольшие глубины; уточнять по портовым правилам","Ограничение по осадке"],["Универсальные сухогрузы","Генеральные грузы","Основная номенклатура"],["Ролкеры (Ro-Ro)","Проект автопарома (не подтверждено)","Перспектива"],["Контейнеры","Незначительно","Вспомогательно"]]},
+ {name:"Посьет", code:"RUPOS", region:"Приморский край", spec:"Уголь, балкеры; мелководный (ограничение по осадке).", detail:"Угольный терминал; мелководный — ограничение по осадке.",
+  facts:[["8–9 м","глубины у причалов (оценка)"],["уголь","основной груз"]],
+  rows:[["Расположение и акватория","Залив Посьета, Японское море","Юг Приморья"],["Глубины и дедвейт","8–9 м у причалов (оценка)","Ограничение по осадке"],["Балкеры (навалочники)","Угольный терминал","Основной груз — уголь"],["Универсальные сухогрузы","Каботаж, генеральные грузы","Вспомогательно"],["Контейнеры","Незначительно","Вспомогательно"]]},
+ {name:"Корсаков", code:"RUKOR", region:"Сахалинская область", spec:"Стройматериалы, техника, контейнеры; фидер через Владивосток.", detail:"Стройматериалы, техника, контейнеры; фидер через Владивосток.",
+  facts:[["11,4 м","проектная глубина после дноуглубления"],["до 7 м","глубина у причалов сейчас"],["4,6 млн т","целевой грузооборот"],["5 причалов","Рыбный порт, реконструкция"]],
+  rows:[["Расположение и акватория","Залив Анива, Сахалин","Юг Сахалина"],["Глубины и дедвейт","До 7 м у причалов; проектная — 11,4 м","После дноуглубления — суда с осадкой до 10 м"],["Универсальные сухогрузы","Стройматериалы, техника","Снабжение Сахалина"],["Рефрижераторные суда","Рыба и морепродукты","Рыбный порт"],["Контейнеры","Фидер через Владивосток","Регулярные фидеры"],["Ролкеры (Ro-Ro)","Колёсная техника","Снабжение"]]},
+ {name:"Петропавловск-Камчатский", code:"RUPKC", region:"Камчатский край", spec:"Снабжение Камчатки: контейнеры, техника, стройматериалы; часто с перевалкой.", detail:"Снабжение Камчатки: контейнеры, техника, стройматериалы; часто с перевалкой.",
+  facts:[["10,8 м","Петровский канал"],["10,5 м","подходной канал"],["10 м","внутренняя акватория"]],
+  rows:[["Расположение и акватория","Авачинская бухта, Тихий океан","Камчатка"],["Глубины и дедвейт","Петровский канал — 10,8 м; подходной — 10,5 м; акватория — 10 м","Суда среднего тоннажа"],["Универсальные сухогрузы","Снабжение Камчатки: техника, стройматериалы","Основной грузопоток"],["Контейнеры","С перевалкой во Владивостоке","Регулярные линии"],["Рефрижераторные суда","Рыба и морепродукты","Рыбопромышленность"],["Балкеры (навалочники)","Уголь","Снабжение"]]},
+ {name:"Санкт-Петербург", code:"RULED", region:"Санкт-Петербург", spec:"Балтийский хаб; контейнеры; маршруты через Суэц или СМП.", detail:"Максимальная глубина у причалов — 11 м (кроме ММПК «Бронка»); подходной канал — до 11,6 м. Балтийский хаб; контейнеры.",
+  facts:[["1,375 млн TEU","контейнерооборот, 2024"],["1,4 млн TEU","контейнерооборот, 2025"],["11 м","глубины у причалов"],["11,6 м","подходной канал"]],
+  rows:[["Расположение и акватория","Невская губа, устье Невы, Балтийское море","Балтийский хаб"],["Глубины и дедвейт","11 м у причалов (кроме ММПК «Бронка»); канал — 11,6 м","Суда среднего тоннажа"],["Контейнеровозы","Контейнерные терминалы; 1,375 млн TEU (2024)","Главный контейнерный хаб Балтики"],["Универсальные сухогрузы","Металл, оборудование, сборные","Многоцелевые причалы"],["Рефрижераторные суда","Рефконтейнеры, рефгрузы","Скоропортящиеся грузы"],["Ролкеры (Ro-Ro)","Колёсная техника","Автомобильные грузы"]]},
+ {name:"Новороссийск", code:"RUNVS", region:"Краснодарский край", spec:"Чёрное море; наливные, зерно, контейнеры; через Суэц (СМП — сравнительный сценарий).", detail:"Чёрное море; наливные, зерно, контейнеры; через Суэц (СМП — сравнительный сценарий).",
+  facts:[["до 19 м","осадка судов в бухте"],["12,5 м","внутренняя акватория"],["15 м","причал НУТЭП"],["крупнейший порт РФ","по грузообороту"]],
+  rows:[["Расположение и акватория","Цемесская бухта, Чёрное море","Крупнейший порт России"],["Глубины и дедвейт","Осадка в бухте — до 19 м; внутренняя акватория — 12,5 м","Крупнотоннажные суда"],["Балкеры (навалочники)","Зерно, уголь, руда","Основной грузопоток"],["Танкеры","Нефть и нефтепродукты","Наливные терминалы"],["Контейнеровозы","Терминал НУТЭП (причал 15 м)","Контейнерные линии"],["Универсальные сухогрузы","Металл, оборудование","Многоцелевые причалы"]]}
+],
+routes: [
+ {from:"Тяньцзинь", fc:"CNTXG", to:"Посьет", tc:"RUPOS", region:"Приморский край", ww:W_DV, nm:1160, mode:"direct", scen:"base", spec:"Самое короткое плечо; мелководный порт, в основном балкеры (уголь, зерно) и каботаж.", src:"file"},
+ {from:"Тяньцзинь", fc:"CNTXG", to:"Зарубино", tc:"RUZAR", region:"Приморский край", ww:W_DV, nm:1180, mode:"direct", scen:"base", spec:"Минимальное плечо на юге Приморья; навалочные, генеральные грузы и ролкеры.", src:"file"},
+ {from:"Тяньцзинь", fc:"CNTXG", to:"Владивосток", tc:"RUVVO", region:"Приморский край", ww:W_DV, nm:1280, mode:"direct", scen:"base", spec:"Самое короткое плечо для крупных контейнерных и Ro-Ro линий; главный хаб (ВМТП, ВМРП и др.), максимум прямых рейсов.", src:"file"},
+ {from:"Тяньцзинь", fc:"CNTXG", to:"Находка", tc:"RUNJK", region:"Приморский край", ww:W_DV, nm:1300, mode:"direct", scen:"base", spec:"Залив Находка; универсальные сухогрузы (металл, лес, оборудование) и балкеры.", src:"file"},
+ {from:"Тяньцзинь", fc:"CNTXG", to:"Восточный (Врангель)", tc:"RUVYP", region:"Приморский край", ww:W_DV, nm:1305, mode:"direct", scen:"base", spec:"Глубоководный порт рядом с Находкой; крупные контейнеровозы (ВСК) и угольные терминалы.", src:"file"},
+ {from:"Тяньцзинь", fc:"CNTXG", to:"Корсаков", tc:"RUKOR", region:"Сахалинская область", ww:W_DV_LAP, nm:1679, mode:"direct", scen:"base", spec:"Стройматериалы, техника, контейнеры; прямые рейсы универсальных судов или фидер через Владивосток.", src:"file"},
+ {from:"Тяньцзинь", fc:"CNTXG", to:"Петропавловск-Камчатский", tc:"RUPKC", region:"Камчатский край", ww:W_DV_OC, nm:2520, mode:"direct", scen:"base", spec:"Самое длинное плечо; линейные и трамповые заходы (техника, стройматериалы, контейнеры), часто с перевалкой.", src:"file"},
+ {from:"Шанхай", fc:"CNSHA", to:"Владивосток", tc:"RUVVO", region:"Приморский край", ww:W_EC, nm:1050, mode:"direct", scen:"base", spec:"Контейнеры всех типов, рефы, сборные грузы; основной объём прямых контейнерных линий.", src:"est"},
+ {from:"Нинбо", fc:"CNNGB", to:"Владивосток", tc:"RUVVO", region:"Приморский край", ww:W_EC, nm:1050, mode:"direct", scen:"base", spec:"Контейнеры, опасные грузы; много фидеров через Шанхай.", src:"est"},
+ {from:"Циндао", fc:"CNQDG", to:"Владивосток", tc:"RUVVO", region:"Приморский край", ww:W_YS, nm:800, mode:"direct", scen:"base", spec:"Контейнеры, рефы; регулярные линии, короткое плечо.", src:"est"},
+ {from:"Далянь", fc:"CNDLC", to:"Владивосток", tc:"RUVVO", region:"Приморский край", ww:W_YS, nm:620, mode:"direct", scen:"base", spec:"Контейнеры, генеральные грузы; самое короткое плечо из крупных портов КНР.", src:"est"},
+ {from:"Инкоу", fc:"CNYIK", to:"Владивосток", tc:"RUVVO", region:"Приморский край", ww:W_DV, nm:560, mode:"direct", scen:"base", spec:"Контейнеры, навалочные грузы; короткое плечо.", src:"est"},
+ {from:"Ляньюньган", fc:"CNLYG", to:"Владивосток", tc:"RUVVO", region:"Приморский край", ww:W_YS, nm:950, mode:"direct", scen:"base", spec:"Контейнеры, сборные; ж/д-хаб Китай–Европа.", src:"est"},
+ {from:"Сямынь", fc:"CNXMN", to:"Владивосток", tc:"RUVVO", region:"Приморский край", ww:W_SC, nm:1450, mode:"direct", scen:"base", spec:"Контейнеры, фидерные поставки; плечо длиннее, чем из Шанхая.", src:"est"},
+ {from:"Шэньчжэнь (Яньтянь)", fc:"CNYTN", to:"Владивосток", tc:"RUVVO", region:"Приморский край", ww:W_SC, nm:1900, mode:"direct", scen:"base", spec:"Контейнеры, электроника, сборные; южный хаб.", src:"est"},
+ {from:"Гуанчжоу (Наньша)", fc:"CNNSA", to:"Владивосток", tc:"RUVVO", region:"Приморский край", ww:W_SC, nm:1950, mode:"direct", scen:"base", spec:"Контейнеры, стройматериалы; дельта Жемчужной реки.", src:"est"},
+ {from:"Гонконг", fc:"HKHKG", to:"Владивосток", tc:"RUVVO", region:"Приморский край", ww:W_SC, nm:1900, mode:"direct", scen:"base", spec:"Контейнеры, рефы; свободный порт.", src:"est"},
+ {from:"Шанхай", fc:"CNSHA", to:"Восточный (Врангель)", tc:"RUVYP", region:"Приморский край", ww:W_EC, nm:1070, mode:"direct", scen:"base", spec:"Контейнеры; терминал ВСК, глубоководный.", src:"est"},
+ {from:"Нинбо", fc:"CNNGB", to:"Восточный (Врангель)", tc:"RUVYP", region:"Приморский край", ww:W_EC, nm:1070, mode:"direct", scen:"base", spec:"Контейнеры; терминал ВСК, глубоководный.", src:"est"},
+ {from:"Циндао", fc:"CNQDG", to:"Восточный (Врангель)", tc:"RUVYP", region:"Приморский край", ww:W_YS, nm:820, mode:"direct", scen:"base", spec:"Контейнеры; терминал ВСК, глубоководный.", src:"est"},
+ {from:"Владивосток", fc:"RUVVO", to:"Корсаков", tc:"RUKOR", region:"Сахалинская область", ww:W_LAP, nm:500, mode:"feeder", scen:"base", spec:"Фидерная линия; 5–7 суток с учётом стоянок.", src:"est"},
+ {from:"Владивосток", fc:"RUVVO", to:"Петропавловск-Камчатский", tc:"RUPKC", region:"Камчатский край", ww:W_OC, nm:1250, mode:"feeder", scen:"base", spec:"Фидерная линия; 7–10 суток.", src:"est"},
+ {from:"Восточный (Врангель)", fc:"RUVYP", to:"Петропавловск-Камчатский", tc:"RUPKC", region:"Камчатский край", ww:W_OC, nm:1250, mode:"feeder", scen:"base", spec:"Фидерная линия из глубоководного терминала.", src:"est"},
+ {from:"Тяньцзинь", fc:"CNTXG", to:"Петропавловск-Камчатский", tc:"RUPKC", region:"Камчатский край", ww:"Тяньцзинь → Владивосток → Петропавловск-Камчатский", nm:2530, mode:"transship", scen:"base", spec:"1 280 + 1 250 миль; плюс 5–7 суток на перевалку в Владивостоке.", src:"est"},
+ {from:"Шанхай", fc:"CNSHA", to:"Корсаков", tc:"RUKOR", region:"Сахалинская область", ww:"Шанхай → Владивосток → Корсаков", nm:1550, mode:"transship", scen:"base", spec:"1 050 + 500 миль; плюс 5–7 суток на перевалку.", src:"est"},
+ {from:"Нинбо", fc:"CNNGB", to:"Петропавловск-Камчатский", tc:"RUPKC", region:"Камчатский край", ww:"Нинбо → Восточный → Петропавловск-Камчатский", nm:2300, mode:"transship", scen:"base", spec:"1 050 + 1 250 миль; плюс 5–7 суток на перевалку.", src:"est"},
+ {from:"Далянь", fc:"CNDLC", to:"Петропавловск-Камчатский", tc:"RUPKC", region:"Камчатский край", ww:"Далянь → Владивосток → Петропавловск-Камчатский", nm:1870, mode:"transship", scen:"base", spec:"620 + 1 250 миль; плюс 5–7 суток на перевалку.", src:"est"},
+ {from:"Тяньцзинь", fc:"CNTXG", to:"Санкт-Петербург", tc:"RULED", region:"Санкт-Петербург", ww:W_SUEZ, nm:12600, mode:"direct", scen:"suez", spec:"Контейнеры, рефы; 35–45 суток с учётом стоянок; Суэцкий канал + 1–2 суток.", src:"est"},
+ {from:"Шанхай", fc:"CNSHA", to:"Санкт-Петербург", tc:"RULED", region:"Санкт-Петербург", ww:W_SUEZ2, nm:11800, mode:"direct", scen:"suez", spec:"Контейнеры, рефы; 33–42 суток.", src:"est"},
+ {from:"Нинбо", fc:"CNNGB", to:"Санкт-Петербург", tc:"RULED", region:"Санкт-Петербург", ww:W_SUEZ2, nm:11900, mode:"direct", scen:"suez", spec:"Контейнеры, рефы; 33–42 суток.", src:"est"},
+ {from:"Тяньцзинь", fc:"CNTXG", to:"Санкт-Петербург", tc:"RULED", region:"Санкт-Петербург", ww:W_NSR, nm:9000, mode:"direct", scen:"nsr", spec:"Сезон: июль–ноябрь; нужен ледовый класс, разрешение и ледокольная проводка.", src:"est"},
+ {from:"Шанхай", fc:"CNSHA", to:"Санкт-Петербург", tc:"RULED", region:"Санкт-Петербург", ww:W_NSR2, nm:8800, mode:"direct", scen:"nsr", spec:"Сезон: июль–ноябрь; ледовый класс, разрешение, ледокольная проводка.", src:"est"},
+ {from:"Тяньцзинь", fc:"CNTXG", to:"Новороссийск", tc:"RUNVS", region:"Краснодарский край", ww:W_NS, nm:9500, mode:"direct", scen:"suez", spec:"Наливные, зерно, контейнеры; 30–38 суток.", src:"est"},
+ {from:"Шанхай", fc:"CNSHA", to:"Новороссийск", tc:"RUNVS", region:"Краснодарский край", ww:W_NS, nm:8800, mode:"direct", scen:"suez", spec:"Наливные, зерно, контейнеры; 28–35 суток.", src:"est"},
+ {from:"Тяньцзинь", fc:"CNTXG", to:"Новороссийск", tc:"RUNVS", region:"Краснодарский край", ww:W_NSRN, nm:13000, mode:"direct", scen:"nsr", spec:"Сравнительный сценарий; по факту не используется — выигрыша нет, сезон ограничен.", src:"est"},
+ {from:"Шанхай", fc:"CNSHA", to:"Новороссийск", tc:"RUNVS", region:"Краснодарский край", ww:W_NSRN, nm:12600, mode:"direct", scen:"nsr", spec:"Сравнительный сценарий; по факту не используется.", src:"est"}
+],
+glossary: [
+ {term:"IMO", def:"Международная морская организация (UN). Также «номер IMO» — постоянный 7-значный идентификатор судна."},
+ {term:"MMSI", def:"9-значный идентификатор судовой радиостанции; используется в AIS."},
+ {term:"AIS", def:"Автоматическая идентификационная система: передаёт позицию, курс, скорость, тип судна, груз."},
+ {term:"TEU", def:"Twenty-foot Equivalent Unit — условная единица 20-футового контейнера. 40' = 2 TEU."},
+ {term:"FEU", def:"Forty-foot Equivalent Unit — условная единица 40-футового контейнера. 1 FEU = 2 TEU."},
+ {term:"DWT (дедвейт)", def:"Полная грузоподъёмность судна в тоннах: груз + топливо + вода + запасы."},
+ {term:"UN/LOCODE", def:"Код ООН для портов и пунктов: 2 буквы страны + 3 буквы порта (CNTXG, RUVVO)."},
+ {term:"BIBO", def:"Bag In Bag Out: балкер упаковывает груз в мешки при выгрузке."},
+ {term:"Ro-Ro", def:"Rolling on / Rolling off: горизонтальная погрузка колёсной техники через аппарели."},
+ {term:"Capesize", def:"Класс балкеров крупнее Panamax (не проходят Панамский канал): ~100–200+ тыс. т DWT."},
+ {term:"VLOC", def:"Very Large Ore Carrier — балкер-рудовоз 200–400 тыс. т DWT."},
+ {term:"Фарватер", def:"Судоходный канал с гарантированной глубиной."},
+ {term:"Аппарель", def:"Наклонный мост/трап для въезда техники на судно."},
+ {term:"Лацпорт", def:"Бортовая вырезка для погрузки техники или барж."},
+ {term:"Рефконтейнер", def:"Контейнер с холодильной установкой (обычно −25…+25 °C)."},
+ {term:"Балкер", def:"Навалочник — судно для сыпучих грузов (уголь, руда, зерно)."},
+ {term:"Генеральный груз", def:"Тарно-штучный груз: ящики, мешки, металл, оборудование."},
+ {term:"Фидер", def:"Небольшое судно/линия, подвозящее контейнеры к порту-хабу."},
+ {term:"Перевалка", def:"Перегрузка груза из одного судна в другое (обычно в хабе)."},
+ {term:"Осадка", def:"Глубина погружения судна; должна быть меньше глубины фарватера."},
+ {term:"Каботаж", def:"Перевозка между портами одной страны."},
+ {term:"Балластный переход", def:"Порожний рейс судна без груза."},
+ {term:"Сталийное время", def:"Время стоянки под погрузкой/выгрузкой по условиям чартера."}
+],
+checks: [
+ {obj:"UN/LOCODE Тяньцзинь — CNTXG", orig:"CNTXG", fix:"Подтверждено: CNTXG — Тяньцзинь-Синган (Xingang). Город/порт Тяньцзинь также кодируется CNTSN; для морских перевозок обычно CNTXG.", st:"ok", source:"UNECE UN/LOCODE; SeaRates", conf:"высокая"},
+ {obj:"Глубина фарватера 18,8–22 м", orig:"18,8–22 м", fix:"Основной канал — 22 м (проектная); зафиксирована осадка 22,18 м. Часть причалов 15–18 м — фактическая глубина у стенки меньше.", st:"upd", source:"Xinde Marine News; Layout of the Port of Tianjin", conf:"средняя"},
+ {obj:"Дедвейт до 300 000 т", orig:"до 300 000 тонн", fix:"Подтверждено: причалы 300-тысячного класса (район Наньцзян, рудный терминал).", st:"ok", source:"Baidu Baike / Wikipedia (Port of Tianjin)", conf:"высокая"},
+ {obj:"Оборот >20 млн TEU, топ-10 мира", orig:"более 20 млн TEU", fix:"2024 — 23,29 млн TEU (8-е место); 2025 — 24,03 млн TEU (+3,2%).", st:"upd", source:"Lloyd’s List; Tianjin Port Group", conf:"высокая"},
+ {obj:"Автоматизированный терминал, 5G", orig:"есть", fix:"Подтверждено: терминал Section C, Бэйцзян (Beijiang) — беспилотные краны, 5G.", st:"ok", source:"Tianjin Port Group", conf:"высокая"},
+ {obj:"«Крупнейший искусственный глубоководный порт Северного Китая»", orig:"формулировка файла", fix:"Распространённое утверждение, подтверждается публикациями.", st:"ok", source:"Baidu Baike / Wikipedia", conf:"средняя"},
+ {obj:"«Главные морские ворота Пекина»", orig:"формулировка файла", fix:"Подтверждено.", st:"ok", source:"Port of Tianjin", conf:"высокая"},
+ {obj:"Тяньцзинь → Владивосток: 1 280 миль", orig:"1280", fix:"Оценка по морским трассам 1 150–1 300 миль; значение в диапазоне — используем как есть.", st:"ok", source:"расчёт; Sea-distances", conf:"средняя"},
+ {obj:"Тяньцзинь → Посьет: 1 160 миль", orig:"1160", fix:"Оценка 1 100–1 200 миль — в диапазоне.", st:"ok", source:"расчёт", conf:"средняя"},
+ {obj:"Тяньцзинь → Петропавловск-Камчатский: 2 520 миль", orig:"2520", fix:"Оценка ≈2 500–2 550 миль — в диапазоне.", st:"ok", source:"расчёт", conf:"средняя"},
+ {obj:"Тяньцзинь → Корсаков: 1 679 миль", orig:"1679", fix:"Оценка ≈1 650–1 750 миль — в диапазоне.", st:"ok", source:"расчёт", conf:"средняя"},
+ {obj:"Посьет: «мелководный, балкеры (уголь, зерно), каботаж»", orig:"уголь, зерно", fix:"Глубина у причалов ограничена (~8–9 м); основной груз — уголь. Зерно не подтверждено.", st:"upd", source:"Росморпорт; Морцентр-ТЭК", conf:"средняя"},
+ {obj:"Зарубино: «ролкеры»", orig:"ролкеры", fix:"Не подтверждено: порт ориентирован на генеральные грузы; автопаром — проект.", st:"no", source:"Росморпорт; МГИМО", conf:"средняя"},
+ {obj:"Восточный: ВСК (контейнеры)", orig:"крупные контейнеровозы (ВСК)", fix:"Подтверждено: контейнерный терминал ВСК, Восточный.", st:"ok", source:"Росморпорт", conf:"высокая"},
+ {obj:"Тяньцзинь — «крупнейший хаб авто Северного Китая»", orig:"формулировка файла", fix:"Не подтверждено в цифрах; порт — крупный автомобильный терминал Северного Китая.", st:"no", source:"оценка", conf:"низкая"},
+ {obj:"Рефтемпература до −25 °C", orig:"от +5 до −25 °C", fix:"Типично +12…−25 °C; blast freezer до −30…−35 °C.", st:"upd", source:"судовые справочники", conf:"средняя"},
+ {obj:"1 минута широты = 1 морская миля", orig:"правило", fix:"Практическое правило; 1 миля = 1 852 м точно, минута широты = 1 843–1 862 м (зависит от широты).", st:"upd", source:"навигационные справочники", conf:"высокая"},
+ {obj:"Классы Handysize / Handymax / Supramax / Capesize", orig:"перечислены", fix:"Подтверждено; ориентировочный дедвейт: Handysize 10–35 тыс. т, Handymax 35–50, Supramax 45–60, Capesize 100–200+ тыс. т.", st:"upd", source:"судовые классификации", conf:"средняя"},
+ {obj:"Тяньцзинь: Nanjiang, закрытые конвейеры, вагоноопрокидыватели", orig:"формулировка файла", fix:"Подтверждено: Nanjiang — навалочные районы.", st:"ok", source:"Layout of the Port of Tianjin", conf:"средняя"},
+ {obj:"Тяньцзинь: холодные склады Dongjiang", orig:"формулировка файла", fix:"Подтверждено: Дунцзян — крупный холодный логистический кластер Северного Китая.", st:"ok", source:"Tianjin Port Group", conf:"средняя"},
+ {obj:"Все типы контейнеров, включая рефконтейнеры", orig:"формулировка файла", fix:"Подтверждено.", st:"ok", source:"Tianjin Port Group", conf:"высокая"}
+],
+toVerify: [
+ {q:"Расстояния по добавленным маршрутам (Шанхай, Нинбо, Циндао и др.)", why:"Расчётная оценка по генеральным морским трассам, допуск ±10%.", how:"Сверить по AtoBviaC / Sea-distances.org / Searoutes.", prio:"высокий"},
+ {q:"Расстояния через Суэц и СМП (СПб, Новороссийск)", why:"Оценочные значения; для RUVVO–RULED Searoutes даёт 12 487 миль (через Суэц).", how:"Уточнить по Searoutes и данным судоходных компаний.", prio:"высокий"},
+ {q:"Глубины причалов: Посьет, Зарубино, Корсаков", why:"В файле глубин нет; «мелководный» — качественная оценка.", how:"Портовые правила и лоция (Росморпорт).", prio:"средний"},
+ {q:"Прямые рейсы Тяньцзинь → Петропавловск-Камчатский", why:"В файле — «часто с перевалкой»; регулярность не подтверждена.", how:"Расписания линий (FESCO, Трансфин-М).", prio:"средний"},
+ {q:"Автопаромный терминал в Зарубино", why:"Утверждение «ролкеры» не подтверждено.", how:"Проверить проект терминала и данные портовых властей.", prio:"средний"},
+ {q:"Тарифы и правила СМП (ледокольная проводка, ледовый класс, сезон)", why:"Условия меняются ежегодно.", how:"ФАУ «ГлавСевморпуть» / Росатом.", prio:"высокий"},
+ {q:"Условия Суэцкого канала и риски Красного моря", why:"Сборы, ожидание и страховки меняются.", how:"Suez Canal Authority; страхование.", prio:"средний"},
+ {q:"TEU-показатели портов КНР за 2025", why:"В отчёте — 2024 и часть оценок.", how:"Lloyd’s List, World Shipping Council.", prio:"низкий"},
+ {q:"Санкционные ограничения и доступность линий", why:"Регуляторика меняется.", how:"Проверять перед сделкой.", prio:"высокий"},
+ {q:"Лимиты массы и объёма контейнеров", why:"ISO 668 и правила линий.", how:"Справочники ISO, тариф линии.", prio:"низкий"}
+],
+quickStart: [
+ "Считай «дверь–дверь»: к морю добавляй перевалку, таможню, авто/ж-д доставку — цена порта не равна цене доставки.",
+ "Проверяй UN/LOCODE: он определяет порт, терминал и юрисдикцию. CNTXG ≠ CNTSN.",
+ "Тип судна = тип груза: контейнер, навал, генгруз, Ro-Ro — разные терминалы и разные ставки.",
+ "«Прямой рейс» ≠ «прямая линия»: уточняй, есть ли перегрузка во Владивостоке / Восточном.",
+ "Ходовое время ≠ срок доставки: добавляй стоянки, перевалку (5–7 сут), таможню (3–7 сут).",
+ "Скорость — «чистая ходовая» 12–14 узлов; фактическая коммерческая скорость ниже.",
+ "Сезонность: СМП — только июль–ноябрь, нужен ледовый класс, разрешение и ледокольная проводка.",
+ "Проверяй глубину: осадка судна не должна превышать глубину фарватера.",
+ "Контейнер: 20' ≈ 1 TEU; 40' = 2 TEU; 45' = 2,25 TEU. Уточняй допустимую массу и объём по ISO 668 и правилам линии.",
+ "Ставки и тарифы — всегда «на дату»; проверяй, включены ли терминальные сборы и THC.",
+ "Фиксируй в контракте Incoterm (FOB / CIF / CIP), точку перехода риска и дату отгрузки.",
+ "Проверяй санкции, ограничения и страховку — это отдельный риск, а не формальность.",
+ "Держи «план Б»: при недоступности прямого рейса — фидер или перевалка через Владивосток / Восточный.",
+ "Все расстояния здесь — по морским трассам, а не по прямой: допускай ±10%.",
+ "Актуальность важна: перепроверяй фрахт и расписания не реже раза в месяц."
+]
+};
+
+/* ================= УТИЛИТЫ ================= */
+var state, sortKey = "nm", sortDir = 1, vtCat = "all", SIDX = [];
+
+function $(s, r){ return (r || document).querySelector(s); }
+function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+function esc(s){ return String(s === undefined || s === null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function norm(s){ return String(s === undefined || s === null ? "" : s).toLowerCase().replace(/ё/g, "е"); }
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+function nf(x, d){
+  if (x === null || x === undefined || x === "" || !isFinite(Number(x))) return "—";
+  return Number(x).toLocaleString("ru-RU", {minimumFractionDigits: d || 0, maximumFractionDigits: d || 0});
+}
+function numv(sel){ var el = $(sel); if (!el) return NaN; var s = String(el.value).replace(",", ".").trim(); return s === "" ? NaN : Number(s); }
+
+var MODE = {direct: "Прямой рейс", feeder: "Фидер", transship: "Перевалка"};
+var SCEN = {base: "ДВ / базовый", suez: "Через Суэц", nsr: "Через СМП"};
+var STN = {ok: "подтверждено", upd: "уточнено", no: "не подтверждено", chk: "требует проверки"};
+var CONST_LABELS = {nm_m: "1 морская миля, м", nm_km: "1 морская миля, км", cable_m: "1 кабельтов, м", cable_nm: "1 кабельтов, мор. миль", min_lat_m: "1′ широты, м (практич.)", deg_lat_nm: "1° широты, мор. миль", hours_day: "часов в сутках", sec_hour: "секунд в часе", speed_lo: "скорость расчёта мин., узлы", speed_hi: "скорость расчёта макс., узлы"};
+
+/* ================= РЕНДЕР ================= */
+function renderQuick(){
+  $("#qsGrid").innerHTML = state.quickStart.map(function(t, i){
+    return '<div class="qs-card"><span class="qs-n">' + (i + 1) + '</span><p>' + esc(t) + '</p></div>';
+  }).join("");
+}
+
+function renderVessels(){
+  var q = norm(($("#vtSearch").value || "").trim());
+  var rows = state.vesselTypes.map(function(v, i){ return {v: v, i: i}; }).filter(function(x){
+    return (vtCat === "all" || x.v.cat === vtCat) && (!q || norm([x.v.cat, x.v.type, x.v.cargo, x.v.feat, x.v.note].join(" ")).indexOf(q) >= 0);
+  });
+  $("#vtCount").textContent = rows.length + " из " + state.vesselTypes.length;
+  $("#vtGrid").innerHTML = rows.map(function(x){
+    return '<article class="card" data-sid="vt-' + x.i + '"><div class="card-top"><span class="badge b-base">' + esc(x.v.cat) + '</span></div><h3>' + esc(x.v.type) + '</h3><p class="lbl">Перевозимые грузы</p><p>' + esc(x.v.cargo) + '</p><p class="lbl">Конструктивные и эксплуатационные особенности</p><p>' + esc(x.v.feat) + '</p>' + (x.v.note ? '<p class="note">' + esc(x.v.note) + '</p>' : '') + '</article>';
+  }).join("");
+}
+
+function portCard(p, i, prefix, extra){
+  return '<details class="port" data-sid="' + prefix + i + '">' +
+    '<summary><span class="pname">' + esc(p.name) + '</span> <span class="code">' + esc(p.code) + '</span> <span class="muted s">' + esc(p.region || "") + (p.teu ? " · " + esc(p.teu) : "") + '</span></summary>' +
+    '<div class="port-body">' +
+      '<p class="lbl">Специализация</p><p>' + esc(p.spec) + '</p>' +
+      (p.detail ? '<p class="lbl">Детали</p><p>' + esc(p.detail) + '</p>' : '') +
+      extra +
+    '</div></details>';
+}
+
+function portExtra(p){
+  var f = p.facts || [], r = p.rows || [];
+  var html = '<p class="lbl">Порт в цифрах</p><div class="facts">' + f.map(function(x){
+    return '<div class="fact"><div class="fv">' + esc(x[0]) + '</div><div class="fl">' + esc(x[1]) + '</div></div>';
+  }).join("") + '</div>';
+  html += '<table class="mini-table"><thead><tr><th>Направление</th><th>Характеристики и специализация</th><th>Основные грузы и примечания</th></tr></thead><tbody>' +
+    r.map(function(x){
+      return '<tr><td>' + esc(x[0]) + '</td><td>' + esc(x[1]) + '</td><td>' + esc(x[2]) + '</td></tr>';
+    }).join("") + '</tbody></table>';
+  return html;
+}
+
+function tianjinExtra(){
+  return '<p class="lbl">Тяньцзинь в цифрах</p>' +
+    '<div class="facts">' + state.tianjinFacts.map(function(f){
+      return '<div class="fact"><div class="fv">' + esc(f.v) + '</div><div class="fl">' + esc(f.l) + '</div></div>';
+    }).join("") + '</div>' +
+    '<table class="mini-table"><thead><tr><th>Направление</th><th>Характеристики и специализация</th><th>Основные грузы и примечания</th></tr></thead><tbody>' +
+    state.tianjin.map(function(v){
+      return '<tr><td>' + esc(v.sub) + '</td><td>' + esc(v.chars) + '</td><td>' + esc(v.notes) + '</td></tr>';
+    }).join("") + '</tbody></table>';
+}
+
+function renderPorts(){
+  $("#ruPortsList").innerHTML = state.ruPorts.map(function(p, i){ return portCard(p, i, "rup-", portExtra(p)); }).join("");
+  $("#cnPortsList").innerHTML = state.cnPorts.map(function(p, i){
+    return portCard(p, i, "cnp-", p.code === "CNTXG" ? tianjinExtra() : portExtra(p));
+  }).join("");
+}
+
+function routeDays(nm){
+  var c = state.constants;
+  if (!c.speed_hi || !c.speed_lo) return "—";
+  var lo = Number(nm) / c.speed_hi / c.hours_day;
+  var hi = Number(nm) / c.speed_lo / c.hours_day;
+  return nf(lo, 1) + "–" + nf(hi, 1);
+}
+
+function rowHtml(r, i){
+  var km = Math.round(Number(r.nm) * state.constants.nm_km);
+  return '<tr data-sid="rt-' + i + '">' +
+    '<td><b>' + esc(r.from) + '</b><div class="code">' + esc(r.fc) + '</div></td>' +
+    '<td><b>' + esc(r.to) + '</b><div class="code">' + esc(r.tc) + '</div><div class="muted s">' + esc(r.region) + '</div></td>' +
+    '<td class="num">' + nf(r.nm, 0) + '</td>' +
+    '<td class="num">' + km.toLocaleString("ru-RU") + '</td>' +
+    '<td class="num">' + routeDays(r.nm) + '</td>' +
+    '<td><span class="badge b-' + r.mode + '">' + (MODE[r.mode] || r.mode) + '</span><br><span class="badge b-' + r.scen + '">' + (SCEN[r.scen] || r.scen) + '</span></td>' +
+    '<td><details><summary>акватория и особенности</summary><p class="s">' + esc(r.ww) + '</p><p class="s">' + esc(r.spec) + '</p><p class="s muted">Источник: ' + (r.src === "file" ? "исходный файл" : "расчётная оценка") + ' · ' + esc(r.region) + '</p></details></td>' +
+  '</tr>';
+}
+
+function renderRoutes(){
+  var from = $("#fFrom").value, to = $("#fTo").value, mode = $("#fMode").value, scen = $("#fScen").value;
+  var q = norm(($("#fQ").value || "").trim());
+  var rows = state.routes.map(function(r, i){ return {r: r, i: i}; }).filter(function(x){
+    var r = x.r;
+    return (!from || r.from === from) && (!to || r.to === to) && (!mode || r.mode === mode) && (!scen || r.scen === scen) &&
+      (!q || norm([r.from, r.to, r.region, r.ww, r.spec, r.fc, r.tc].join(" ")).indexOf(q) >= 0);
+  });
+  rows.sort(function(a, b){
+    var va = sortKey === "from" ? a.r.from : (sortKey === "to" ? a.r.to : Number(a.r.nm));
+    var vb = sortKey === "from" ? b.r.from : (sortKey === "to" ? b.r.to : Number(b.r.nm));
+    if (va > vb) return sortDir;
+    if (va < vb) return -sortDir;
+    return 0;
+  });
+  $("#fCount").textContent = "Показано: " + rows.length + " из " + state.routes.length + " маршрутов";
+  $("#rtBody").innerHTML = rows.map(function(x){ return rowHtml(x.r, x.i); }).join("");
+  $$("#routesTable thead th[data-sort]").forEach(function(th){
+    th.classList.toggle("asc", th.dataset.sort === sortKey && sortDir === 1);
+    th.classList.toggle("desc", th.dataset.sort === sortKey && sortDir === -1);
+  });
+}
+
+function renderGlossary(){
+  var q = norm(($("#glSearch").value || "").trim());
+  var rows = state.glossary.map(function(g, i){ return {g: g, i: i}; }).filter(function(x){
+    return !q || norm(x.g.term + " " + x.g.def).indexOf(q) >= 0;
+  });
+  $("#glCount").textContent = rows.length + " из " + state.glossary.length;
+  $("#glGrid").innerHTML = rows.map(function(x){
+    return '<div class="gl" data-sid="gl-' + x.i + '"><div class="gl-term">' + esc(x.g.term) + '</div><div>' + esc(x.g.def) + '</div></div>';
+  }).join("");
+}
+
+function renderChecks(){
+  var cnt = {ok: 0, upd: 0, no: 0, chk: 0};
+  state.checks.forEach(function(c){ cnt[c.st] = (cnt[c.st] || 0) + 1; });
+  $("#chkSummary").textContent = "Позиций: " + state.checks.length + " · подтверждено: " + (cnt.ok || 0) + " · уточнено: " + (cnt.upd || 0) + " · не подтверждено: " + (cnt.no || 0) + " · требует проверки: " + (cnt.chk || 0);
+  $("#chkBody").innerHTML = state.checks.map(function(c, i){
+    return '<tr data-sid="chk-' + i + '"><td><b>' + esc(c.obj) + '</b></td><td>' + esc(c.orig) + '</td><td>' + esc(c.fix) + '</td><td><span class="badge st-' + c.st + '">' + (STN[c.st] || c.st) + '</span></td><td class="s">' + esc(c.source) + '</td><td>' + esc(c.conf) + '</td></tr>';
+  }).join("");
+}
+
+function renderToVerify(){
+  $("#tvGrid").innerHTML = state.toVerify.map(function(t, i){
+    return '<div class="card" data-sid="tv-' + i + '"><div class="card-top"><span class="badge b-est">приоритет: ' + esc(t.prio) + '</span></div><h3>' + esc(t.q) + '</h3><p class="s">' + esc(t.why) + '</p><p class="lbl">Как проверить</p><p>' + esc(t.how) + '</p></div>';
+  }).join("");
+}
+
+function renderConsts(){
+  $("#constGrid").innerHTML = Object.keys(state.constants).map(function(k){
+    return '<div class="cf"><span>' + esc(CONST_LABELS[k] || k) + '</span><b>' + state.constants[k] + '</b></div>';
+  }).join("");
+}
+
+function renderAll(){
+  renderQuick(); renderVessels(); renderPorts(); renderRoutes();
+  renderGlossary(); renderChecks(); renderToVerify(); renderConsts();
+  rebuildIndex();
+}
+
+/* ================= ГЛОБАЛЬНЫЙ ПОИСК ================= */
+function portSearchText(p){
+  var t = p.spec + " " + (p.detail || "") + " " + p.code + " " + (p.region || "");
+  (p.facts || []).forEach(function(x){ t += " " + x[0] + " " + x[1]; });
+  (p.rows || []).forEach(function(x){ t += " " + x[0] + " " + x[1] + " " + x[2]; });
+  return t;
+}
+
+function rebuildIndex(){
+  SIDX = [];
+  var tjIdx = 0;
+  state.cnPorts.forEach(function(p, i){ if (p.code === "CNTXG") tjIdx = i; });
+  state.quickStart.forEach(function(t, i){ SIDX.push({tab: "quick", sid: "qs-" + i, title: t.slice(0, 80), sub: "Быстрый старт", text: t}); });
+  state.vesselTypes.forEach(function(v, i){ SIDX.push({tab: "vessels", sid: "vt-" + i, title: v.type, sub: v.cat, text: v.cargo + " " + v.feat + " " + v.note}); });
+  state.cnPorts.forEach(function(p, i){ SIDX.push({tab: "ports", sid: "cnp-" + i, title: p.name, sub: "Порт КНР · " + p.code, text: portSearchText(p)}); });
+  state.ruPorts.forEach(function(p, i){ SIDX.push({tab: "ports", sid: "rup-" + i, title: p.name, sub: "Порт РФ · " + p.code, text: portSearchText(p)}); });
+  state.tianjin.forEach(function(v, i){ SIDX.push({tab: "ports", sid: "cnp-" + tjIdx, title: v.sub, sub: "Тяньцзинь · " + v.cat, text: v.chars + " " + v.notes}); });
+  state.tianjinFacts.forEach(function(f, i){ SIDX.push({tab: "ports", sid: "cnp-" + tjIdx, title: f.v, sub: "Тяньцзинь", text: f.l}); });
+  state.routes.forEach(function(r, i){ SIDX.push({tab: "routes", sid: "rt-" + i, title: r.from + " → " + r.to, sub: r.fc + " → " + r.tc, text: [r.region, r.ww, r.spec, r.from, r.to, r.fc, r.tc].join(" ")}); });
+  state.glossary.forEach(function(g, i){ SIDX.push({tab: "glossary", sid: "gl-" + i, title: g.term, sub: "Глоссарий", text: g.def}); });
+  state.checks.forEach(function(c, i){ SIDX.push({tab: "checks", sid: "chk-" + i, title: c.obj, sub: "Достоверность", text: c.orig + " " + c.fix + " " + c.source}); });
+  state.toVerify.forEach(function(t, i){ SIDX.push({tab: "tocheck", sid: "tv-" + i, title: t.q, sub: "Требует проверки", text: t.why + " " + t.how}); });
+}
+
+function focusSid(sid){
+  var el = document.querySelector('[data-sid="' + sid + '"]');
+  if (!el) return;
+  setTimeout(function(){
+    el.scrollIntoView({behavior: "smooth", block: "center"});
+    el.classList.add("flash");
+    setTimeout(function(){ el.classList.remove("flash"); }, 1600);
+  }, 60);
+}
+
+/* ================= ВКЛАДКИ ================= */
+function goTab(name){
+  $$(".tab").forEach(function(s){ s.classList.toggle("on", s.id === "tab-" + name); });
+  $$(".tabbtn").forEach(function(b){ b.classList.toggle("on", b.dataset.tab === name); });
+  try{ history.replaceState(null, "", "#" + name); }catch(e){}
+}
+
+/* ================= ФИЛЬТРЫ МАРШРУТОВ ================= */
+function buildFilterOptions(){
+  var f1 = $("#fFrom"), f2 = $("#fTo");
+  var cur1 = f1.value, cur2 = f2.value;
+  var froms = [], tos = [];
+  state.routes.forEach(function(r){ if (froms.indexOf(r.from) < 0) froms.push(r.from); if (tos.indexOf(r.to) < 0) tos.push(r.to); });
+  froms.sort(); tos.sort();
+  f1.innerHTML = '<option value="">Все порты</option>' + froms.map(function(x){ return '<option value="' + esc(x) + '">' + esc(x) + '</option>'; }).join("");
+  f2.innerHTML = '<option value="">Все порты</option>' + tos.map(function(x){ return '<option value="' + esc(x) + '">' + esc(x) + '</option>'; }).join("");
+  f1.value = froms.indexOf(cur1) >= 0 ? cur1 : "";
+  f2.value = tos.indexOf(cur2) >= 0 ? cur2 : "";
+}
+
+/* ================= КАЛЬКУЛЯТОР 1 ================= */
+var c1v = {d: null, s: null, t: null};
+
+function c1Read(f){
+  var c = state.constants;
+  var raw = String($("#c1" + f).value).replace(",", ".").trim();
+  if (raw === ""){ c1v[f] = null; return; }
+  var val = Number(raw);
+  if (!isFinite(val)){ c1v[f] = null; return; }
+  var u = $("#c1" + f + "u").value;
+  if (f === "d") c1v.d = (u === "nm") ? val : val / c.nm_km;
+  if (f === "s") c1v.s = (u === "kn") ? val : val / c.nm_km;
+  if (f === "t") c1v.t = (u === "h") ? val : val * c.hours_day;
+}
+function c1Set(f){
+  var c = state.constants, v = c1v[f];
+  if (v === null || v === undefined) return;
+  var u = $("#c1" + f + "u").value, shown;
+  if (f === "d") shown = (u === "nm") ? v : v * c.nm_km;
+  else if (f === "s") shown = (u === "kn") ? v : v * c.nm_km;
+  else shown = (u === "h") ? v : v / c.hours_day;
+  $("#c1" + f).value = Math.round(shown * 100) / 100;
+}
+function c1Out(){
+  var c = state.constants, v = c1v, out = $("#c1out");
+  if (v.d === null || v.s === null || v.t === null){ out.textContent = "Заполните любые два поля — третье рассчитается."; return; }
+  out.innerHTML = "Время в пути: <b>" + nf(v.t, 1) + " ч</b> = <b>" + nf(v.t / c.hours_day, 2) + " сут</b> · Расстояние: " + nf(v.d, 0) + " мор. миль = " + nf(v.d * c.nm_km, 0) + " км · Скорость: " + nf(v.s, 1) + " уз = " + nf(v.s * c.nm_km, 1) + " км/ч";
+}
+function c1Solve(f){
+  c1Read(f);
+  var v = c1v;
+  if (f === "d"){
+    if (v.d !== null && v.s){ v.t = v.d / v.s; c1Set("t"); }
+    else if (v.d !== null && v.t){ v.s = v.d / v.t; c1Set("s"); }
+  } else if (f === "s"){
+    if (v.s !== null && v.d !== null){ v.t = v.d / v.s; c1Set("t"); }
+    else if (v.s !== null && v.t !== null){ v.d = v.s * v.t; c1Set("d"); }
+  } else if (f === "t"){
+    if (v.t !== null && v.d !== null){ v.s = v.d / v.t; c1Set("s"); }
+    else if (v.t !== null && v.s !== null){ v.d = v.s * v.t; c1Set("d"); }
+  }
+  c1Out();
+}
+
+/* ================= КАЛЬКУЛЯТОР 2 ================= */
+function c2Calc(){
+  var c = state.constants;
+  var d = numv("#c2d"), sp = numv("#c2s"), load = numv("#c2load") || 0, dis = numv("#c2dis") || 0;
+  var back = numv("#c2back"), pct = numv("#c2pct") || 0, buf = numv("#c2buf") || 0;
+  var out = $("#c2out");
+  if (!isFinite(d) || !isFinite(sp) || sp <= 0){ out.innerHTML = '<span class="muted">Укажите расстояние и скорость.</span>'; return; }
+  var sea = d / sp;
+  var seaBack = (isFinite(back) ? back : d) / sp;
+  var stops = load + dis;
+  var res = (sea + seaBack) * pct / 100 + buf;
+  var trip = sea + stops + res;
+  var turn = sea + seaBack + stops + res;
+  out.innerHTML = '<table class="mini-table"><thead><tr><th>Этап</th><th>Часы</th><th>Сутки</th></tr></thead><tbody>' +
+    '<tr><td>Ход туда</td><td>' + nf(sea, 1) + '</td><td>' + nf(sea / c.hours_day, 1) + '</td></tr>' +
+    '<tr><td>Ход обратно</td><td>' + nf(seaBack, 1) + '</td><td>' + nf(seaBack / c.hours_day, 1) + '</td></tr>' +
+    '<tr><td>Стоянки (погрузка + выгрузка)</td><td>' + nf(stops, 1) + '</td><td>' + nf(stops / c.hours_day, 1) + '</td></tr>' +
+    '<tr><td>Резерв (' + nf(pct, 0) + '% + ' + nf(buf, 0) + ' ч)</td><td>' + nf(res, 1) + '</td><td>' + nf(res / c.hours_day, 1) + '</td></tr>' +
+    '<tr class="tot"><td>Рейс (доставка)</td><td>' + nf(trip, 1) + '</td><td>' + nf(trip / c.hours_day, 1) + '</td></tr>' +
+    '<tr class="tot"><td>Оборот (туда + обратно)</td><td>' + nf(turn, 1) + '</td><td>' + nf(turn / c.hours_day, 1) + '</td></tr>' +
+    '</tbody></table>';
+}
+
+/* ================= КАЛЬКУЛЯТОР 3: ПЕРЕСЧЁТ ЕДИНИЦ ================= */
+function linkFields(defs){
+  defs.forEach(function(d){
+    d.el.addEventListener("input", function(){
+      var raw = String(d.el.value).replace(",", ".").trim();
+      if (raw === ""){ defs.forEach(function(o){ if (o !== d) o.el.value = ""; }); return; }
+      var v = Number(raw);
+      if (!isFinite(v)) return;
+      var base = v * d.k();
+      defs.forEach(function(o){
+        if (o === d) return;
+        o.el.value = Math.round((base / o.k()) * 10000) / 10000;
+      });
+    });
+  });
+}
+function initConv(){
+  linkFields([{el: $("#cvKn"), k: function(){ return state.constants.nm_km; }}, {el: $("#cvKmh"), k: function(){ return 1; }}]);
+  linkFields([{el: $("#cvNm"), k: function(){ return state.constants.nm_m; }}, {el: $("#cvKm"), k: function(){ return 1000; }}, {el: $("#cvM"), k: function(){ return 1; }}]);
+  linkFields([{el: $("#cvCab"), k: function(){ return state.constants.cable_m; }}, {el: $("#cvCabM"), k: function(){ return 1; }}]);
+  linkFields([{el: $("#cvDeg"), k: function(){ return state.constants.deg_lat_nm; }}, {el: $("#cvMin"), k: function(){ return 1; }}, {el: $("#cvLatNm"), k: function(){ return 1; }}]);
+}
+
+/* ================= TEU / DWT ================= */
+function tdCalc(){
+  var t = numv("#tdT"), d = numv("#tdD"), out = $("#tdOut");
+  var parts = [];
+  if (isFinite(t) && t > 0) parts.push("Вместимость " + nf(t, 0) + " TEU → дедвейт ≈ <b>" + nf(t * 10, 0) + "–" + nf(t * 14, 0) + " т</b>");
+  if (isFinite(d) && d > 0) parts.push("Дедвейт " + nf(d, 0) + " т → вместимость ≈ <b>" + nf(d / 14, 0) + "–" + nf(d / 10, 0) + " TEU</b>");
+  out.innerHTML = parts.length ? parts.join(" · ") : "Введите значение (ориентировочно).";
+}
+
+/* ================= FEU / DWT ================= */
+function fdCalc(){
+  var f = numv("#fdF"), d = numv("#fdD"), out = $("#fdOut");
+  var parts = [];
+  if (isFinite(f) && f > 0) parts.push("Вместимость " + nf(f, 0) + " FEU (≈" + nf(f * 2, 0) + " TEU) → дедвейт ≈ <b>" + nf(f * 20, 0) + "–" + nf(f * 28, 0) + " т</b>");
+  if (isFinite(d) && d > 0) parts.push("Дедвейт " + nf(d, 0) + " т → вместимость ≈ <b>" + nf(d / 28, 0) + "–" + nf(d / 20, 0) + " FEU</b>");
+  out.innerHTML = parts.length ? parts.join(" · ") : "Введите значение (ориентировочно).";
+}
+
+/* ================= СОБЫТИЯ ================= */
+function wireEvents(){
+  $$(".tabbtn").forEach(function(b){
+    b.addEventListener("click", function(){ goTab(b.dataset.tab); window.scrollTo({top: 0, behavior: "smooth"}); });
+  });
+  $("#goNav").addEventListener("click", function(){ goTab("nav"); window.scrollTo({top: 0, behavior: "smooth"}); });
+
+  ["fFrom", "fTo", "fMode", "fScen"].forEach(function(id){ $("#" + id).addEventListener("change", renderRoutes); });
+  $("#fQ").addEventListener("input", renderRoutes);
+  $("#fReset").addEventListener("click", function(){
+    ["fFrom", "fTo", "fMode", "fScen"].forEach(function(id){ $("#" + id).value = ""; });
+    $("#fQ").value = ""; renderRoutes();
+  });
+
+  $("#routesTable").querySelector("thead").addEventListener("click", function(e){
+    var th = e.target.closest("th[data-sort]"); if (!th) return;
+    var k = th.dataset.sort;
+    if (sortKey === k) sortDir = -sortDir; else { sortKey = k; sortDir = 1; }
+    renderRoutes();
+  });
+
+  $("#vtChips").addEventListener("click", function(e){
+    var b = e.target.closest(".chip"); if (!b) return;
+    vtCat = b.dataset.cat;
+    $$("#vtChips .chip").forEach(function(c){ c.classList.toggle("on", c === b); });
+    renderVessels();
+  });
+  $("#vtSearch").addEventListener("input", renderVessels);
+  $("#glSearch").addEventListener("input", renderGlossary);
+
+  $("#gsInput").addEventListener("input", function(){
+    var q = this.value.trim(), panel = $("#gsPanel");
+    if (q.length < 2){ panel.classList.remove("on"); panel.innerHTML = ""; return; }
+    var nq = norm(q);
+    var hits = SIDX.filter(function(x){ return norm(x.title + " " + x.sub + " " + x.text).indexOf(nq) >= 0; }).slice(0, 40);
+    if (!hits.length){ panel.innerHTML = '<div class="sr-empty">Ничего не найдено</div>'; panel.classList.add("on"); return; }
+    panel.innerHTML = hits.map(function(h){
+      return '<button class="sres" data-gtab="' + h.tab + '" data-gsid="' + h.sid + '"><span class="sres-t">' + esc(h.title) + '</span><span class="sres-s">' + esc(h.sub) + '</span></button>';
+    }).join("");
+    panel.classList.add("on");
+  });
+  $("#gsPanel").addEventListener("click", function(e){
+    var b = e.target.closest(".sres"); if (!b) return;
+    goTab(b.dataset.gtab); focusSid(b.dataset.gsid);
+    this.classList.remove("on");
+  });
+  document.addEventListener("click", function(e){
+    if (!e.target.closest(".search")) $("#gsPanel").classList.remove("on");
+  });
+
+  ["d", "s", "t"].forEach(function(f){
+    $("#c1" + f).addEventListener("input", function(){ c1Solve(f); });
+    $("#c1" + f + "u").addEventListener("change", function(){ c1Set(f); c1Out(); });
+  });
+  ["c2d", "c2s", "c2load", "c2dis", "c2back", "c2pct", "c2buf"].forEach(function(id){
+    $("#" + id).addEventListener("input", c2Calc);
+  });
+  ["tdT", "tdD"].forEach(function(id){ $("#" + id).addEventListener("input", tdCalc); });
+  ["fdF", "fdD"].forEach(function(id){ $("#" + id).addEventListener("input", fdCalc); });
+}
+
+/* ================= ИНИЦИАЛИЗАЦИЯ ================= */
+function init(){
+  state = clone(DEFAULT_DATA);
+  buildFilterOptions();
+  renderAll();
+  initConv();
+  wireEvents();
+  c1Out(); c2Calc(); tdCalc(); fdCalc();
+  var h = location.hash.replace("#", "");
+  if (h && document.getElementById("tab-" + h)) goTab(h);
+}
+init();
+</script>
+</body>
+</html>

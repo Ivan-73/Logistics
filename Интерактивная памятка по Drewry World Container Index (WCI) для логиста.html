@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Drewry World Container Index (WCI): что это, из чего складывается, что двигает ставки, примеры, сравнение с ERAI, график, словарь и история.">
+<title>Drewry World Container Index — памятка логиста</title>
+<style>
+/* ===== 1. Основа ===== */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;padding:0;font-size:16px;line-height:1.6;color:#e7eef6;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background-color:#070b12;
+  background-image:radial-gradient(900px 430px at 88% -120px,rgba(211,172,99,.11),transparent 65%),radial-gradient(760px 420px at -10% 0,rgba(106,176,221,.06),transparent 60%);
+  background-repeat:no-repeat;
+}
+a{color:#e0c17f;text-decoration:underline;text-underline-offset:3px}
+a:hover{color:#f3dfae}
+::selection{background:rgba(211,172,99,.35)}
+strong{color:#fff;font-weight:600}
+code{background:rgba(255,255,255,.07);border-radius:3px;padding:1px 5px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.86em;word-break:break-word}
+h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+h3{margin:0 0 8px;font-size:20px;line-height:1.25}
+h4{margin:0 0 6px;font-size:15px}
+p{margin:0 0 10px}
+ul{padding-left:18px;margin:8px 0}
+li{margin:0 0 6px}
+li::marker{color:#d3ac63}
+.wrap{max-width:1140px;margin:0 auto;padding:0 28px}
+@media(max-width:640px){.wrap{padding:0 18px}}
+
+/* ===== 2. Шапка / hero ===== */
+.masthead{padding:22px 0 40px;border-bottom:1px solid #1b2836}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand-mark{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border:1px solid #d3ac63;color:#d3ac63;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;font-size:13px;letter-spacing:.06em;flex:0 0 auto}
+.brand-name{font-family:Georgia,"Times New Roman",serif;font-size:15px;line-height:1.25;letter-spacing:.02em}
+.brand-name span{display:block;margin-top:3px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#66788c}
+.brand-meta{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#66788c;text-align:right;line-height:1.5}
+@media(max-width:760px){.brand-meta{display:none}}
+.hero{padding-top:46px}
+.kicker{margin:0 0 14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:#d3ac63}
+.hero h1{margin:0 0 18px;max-width:960px;font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(36px,5.2vw,62px);line-height:1.05;letter-spacing:-.015em}
+.hero h1 em{font-style:italic;color:#d3ac63}
+.deck{margin:0;max-width:800px;color:#b6c4d4;font-size:18px;line-height:1.55}
+.tape{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:30px;border-top:1px solid #243447;border-bottom:1px solid #243447}
+.tape>div{padding:16px 20px 15px 0;border-right:1px solid #1b2836}
+.tape>div:last-child{border-right:0}
+.tape .lbl{display:block;margin-bottom:5px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:#66788c}
+.tape .val{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.tape .sub{display:block;margin-top:3px;font-size:12.5px;color:#93a2b4}
+.tape .sub.up{color:#45c988}
+.tape .sub.down{color:#ec6a6a}
+.tape-note{margin:10px 0 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.06em;color:#66788c}
+@media(max-width:820px){
+  .tape{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tape>div:nth-child(2){border-right:0}
+  .tape>div:nth-child(1),.tape>div:nth-child(2){border-bottom:1px solid #1b2836}
+}
+
+/* ===== 3. Навигация ===== */
+.tabs{position:sticky;top:0;z-index:60;background:rgba(7,11,18,.93);border-bottom:1px solid #1b2836;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.tabs-row{display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#2a3a4d transparent}
+.tabs-row::-webkit-scrollbar{height:5px}
+.tabs-row::-webkit-scrollbar-thumb{background:#2a3a4d}
+.tab-btn{flex:0 0 auto;display:flex;align-items:baseline;gap:7px;padding:14px 13px 12px;border:0;border-bottom:2px solid transparent;background:transparent;color:#93a2b4;font:inherit;font-size:13px;letter-spacing:.01em;white-space:nowrap;cursor:pointer}
+.tab-btn .n{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;color:#66788c}
+.tab-btn:hover{color:#e7eef6}
+.tab-btn.active{color:#e7eef6;border-bottom-color:#d3ac63}
+.tab-btn.active .n{color:#d3ac63}
+@media(max-width:640px){.tab-btn{font-size:12.5px;padding:12px 10px 10px}}
+
+/* ===== 4. Панели и заголовки ===== */
+main{padding:34px 0 70px}
+.panel{display:none;max-width:1140px;margin:0 auto;padding:0 28px}
+.panel.active{display:block}
+@media(max-width:640px){.panel{padding:0 18px}}
+.phead{display:grid;grid-template-columns:52px 1fr;gap:18px;border-top:1px solid #243447;padding-top:20px;margin:0 0 24px}
+.pnum{padding-top:9px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.14em;color:#d3ac63}
+.phead h2{margin:0 0 6px;font-size:36px;line-height:1.1}
+.psub{margin:0;max-width:800px;color:#93a2b4}
+@media(max-width:640px){
+  .phead{grid-template-columns:34px 1fr;gap:10px}
+  .phead h2{font-size:27px}
+  .pnum{padding-top:5px}
+}
+.block-title{display:flex;align-items:center;gap:14px;margin:34px 0 14px;font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:23px;color:#e7eef6}
+.block-title::after{content:"";flex:1 1 auto;height:1px;background:#1b2836}
+.intro{margin:0;max-width:920px;color:#b6c4d4}
+
+/* ===== 5. Карточки, сетки, заметки ===== */
+.grid{display:grid;gap:14px;margin:16px 0}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:980px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.g4,.g2,.g3{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,#0f1823,#0b121b);border:1px solid #1b2836;border-radius:3px;padding:18px 18px 16px}
+.card:hover{border-color:#2a3a4d}
+.card p:last-child{margin-bottom:0}
+.tag{margin:0 0 8px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#d3ac63}
+.big{margin:4px 0 8px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.15;color:#f0d391}
+.lede-box{margin:0 0 22px;padding:20px 24px;border:1px solid #243447;border-left:2px solid #d3ac63;background:linear-gradient(90deg,rgba(211,172,99,.08),rgba(211,172,99,0) 70%)}
+.lede-box p{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:20px;line-height:1.5;color:#dbe5f0}
+.callout{margin:18px 0;padding:14px 18px;border-left:2px solid #d3ac63;border-radius:0 3px 3px 0;background:linear-gradient(90deg,rgba(211,172,99,.10),rgba(211,172,99,.02) 80%);color:#d7e0ea}
+.callout.warn{border-left-color:#ec6a6a;background:linear-gradient(90deg,rgba(236,106,106,.11),rgba(236,106,106,.02) 80%)}
+.callout strong{color:#f0d391}
+.callout.warn strong{color:#ffb3b3}
+.calc{padding:12px 14px;border:1px solid rgba(211,172,99,.32);border-radius:3px;background:rgba(211,172,99,.06);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px}
+.mini{padding:14px 16px;border:1px solid #1b2836;border-left:2px solid #2a3a4d;border-radius:3px;background:#0c1420}
+.mini p:last-child{margin-bottom:0}
+.hint{margin:0 0 8px;font-size:13px;color:#7f90a4}
+.muted{color:#7f90a4;font-weight:400}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+ol.steps{margin:12px 0 0;padding-left:20px}
+ol.steps li{margin-bottom:9px}
+ol.steps li::marker{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;color:#d3ac63}
+
+/* ===== 6. Таблицы ===== */
+.table-wrap{margin:18px 0;border:1px solid #1b2836;border-radius:3px;overflow-x:auto;background:#0c1420;-webkit-overflow-scrolling:touch}
+.table-wrap table{width:100%;min-width:660px;border-collapse:collapse;font-size:15px}
+.table-wrap.compact table{min-width:480px}
+th{padding:12px 14px;text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:#93a2b4;background:rgba(255,255,255,.025);border-bottom:1px solid #243447;white-space:nowrap}
+td{padding:12px 14px;vertical-align:top;border-bottom:1px solid #1b2836;color:#c8d4e1}
+tbody tr:nth-child(even) td{background:rgba(255,255,255,.015)}
+tbody tr:last-child td{border-bottom:0}
+td ul{margin:0;padding-left:18px}
+td ul li{margin-bottom:2px}
+@media(max-width:640px){.table-wrap table{font-size:14px}th,td{padding:10px 11px}}
+
+/* ===== 7. График ===== */
+.stat-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin:0 0 16px;border:1px solid #1b2836;background:#1b2836}
+.stat{padding:14px 16px;background:#0b121b}
+.stat-l{display:block;margin-bottom:6px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#66788c}
+.stat-v{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.15;color:#e7eef6}
+.stat-v.up{color:#45c988}
+.stat-v.down{color:#ec6a6a}
+.stat-s{display:block;margin-top:2px;font-size:12.5px;color:#93a2b4}
+@media(max-width:720px){.stat-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chart-card{padding:18px 20px 14px;border:1px solid #1b2836;border-radius:3px;background:#0c1420}
+.chart-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.chart-title{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#93a2b4}
+.seg{display:inline-flex;border:1px solid #2a3a4d;border-radius:2px;overflow:hidden}
+.seg button{border:0;padding:6px 14px;background:transparent;color:#93a2b4;font:inherit;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;letter-spacing:.03em;cursor:pointer}
+.seg button+button{border-left:1px solid #2a3a4d}
+.seg button:hover{color:#e7eef6}
+.seg button.active{background:#d3ac63;color:#12110b}
+.chart-wrap{margin-top:2px}
+.chart-wrap svg{display:block;width:100%;height:auto}
+.chart-foot{margin:10px 0 0}
+.chart-empty{margin:0;padding:26px;text-align:center;color:#7f90a4;background:#0a1119;border:1px dashed #2a3a4d;border-radius:3px}
+
+/* ===== 8. Словарь ===== */
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin:16px 0;border:1px solid #1b2836;background:#1b2836}
+.gloss-item{padding:15px 18px;background:#0c1420}
+.gloss-item dt{margin:0 0 4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;letter-spacing:.05em;color:#d3ac63}
+.gloss-item dd{margin:0;font-size:15px;color:#c3d0de}
+@media(max-width:760px){.gloss{grid-template-columns:1fr}}
+
+/* ===== 9. Чек-лист ===== */
+.check{list-style:none;margin:12px 0 4px;padding:0;display:grid;gap:8px}
+.check li{margin:0}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid #1b2836;border-radius:3px;background:#0c1420;cursor:pointer}
+.check label:hover{border-color:#2a3a4d}
+.check input{width:18px;height:18px;margin:3px 0 0;flex:0 0 auto;accent-color:#d3ac63}
+.check input:checked+span{color:#8fa0b3}
+
+/* ===== 10. Подвал ===== */
+.site-footer{padding:24px 0 40px;border-top:1px solid #1b2836;color:#66788c;font-size:13px}
+.foot-row{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+.foot-row p{margin:0}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="topline">
+      <div class="brand">
+        <span class="brand-mark">WCI</span>
+        <span class="brand-name">Drewry World Container Index<span>памятка логиста · морской фрахт</span></span>
+      </div>
+      <p class="brand-meta">обновление — каждый четверг<br>US$ за 40-футовый контейнер</p>
+    </div>
+
+    <div class="hero">
+      <p class="kicker">Аналитическая памятка · обновляется по четвергам</p>
+      <h1>Drewry World Container Index<br><em>как читать стоимость контейнера</em></h1>
+      <p class="deck">Референсный индекс морского фрахта на 40-футовый контейнер по восьми ключевым маршрутам «Восток — Запад». Что он измеряет, из чего складывается и как пользоваться им в переговорах — с примерами, графиком и словарём.</p>
+
+      <div class="tape">
+        <div>
+          <span class="lbl">WCI · <span id="tape-date">17.12.2026</span></span>
+          <span class="val" id="tape-last">$4 609</span>
+          <span class="sub up" id="tape-delta">▲ 5,8% за неделю</span>
+        </div>
+        <div>
+          <span class="lbl">Пик · 23.09.2021</span>
+          <span class="val">$10 377</span>
+          <span class="sub">исторический максимум</span>
+        </div>
+        <div>
+          <span class="lbl">Минимум · 26.10.2023</span>
+          <span class="val">$1 342</span>
+          <span class="sub">−87% от пика</span>
+        </div>
+        <div>
+          <span class="lbl">Маршрутов в композите</span>
+          <span class="val">8</span>
+          <span class="sub">Восток — Запад</span>
+        </div>
+      </div>
+      <p class="tape-note">Значения — открытые публикации Drewry и отраслевых источников; дата оценки — 17 декабря 2026.</p>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Разделы памятки">
+  <div class="wrap tabs-row">
+    <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="what"><span class="n">01</span>Что такое WCI</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="lanes"><span class="n">02</span>Из чего складывается</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="drivers"><span class="n">03</span>Что двигает индекс</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="examples"><span class="n">04</span>Примеры</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="compare"><span class="n">05</span>WCI vs ERAI</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="chart"><span class="n">06</span>График WCI</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="practice"><span class="n">07</span>Практика</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="glossary"><span class="n">08</span>Словарь</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="indices"><span class="n">09</span>Другие индексы</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="history"><span class="n">10</span>История WCI</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ================= 01. ЧТО ТАКОЕ WCI ================= -->
+<section class="panel active" id="panel-what">
+  <div class="phead">
+    <div class="pnum">01</div>
+    <div>
+      <h2>Что такое WCI</h2>
+      <p class="psub">Определение, единица измерения и что именно стоит за цифрой индекса.</p>
+    </div>
+  </div>
+
+  <div class="lede-box">
+    <p>Если коротко: WCI — это биржевая котировка морского контейнера. Раз в неделю Drewry опрашивает экспедиторов и выводит среднюю спотовую ставку по 8 маршрутам «Восток — Запад». Смотреть надо не на «среднее», а на строку своего направления.</p>
+  </div>
+
+  <div class="grid g4">
+    <article class="card">
+      <p class="tag">01 · Единица измерения</p>
+      <p class="big">US$ / 40ft</p>
+      <p>Стоимость морского фрахта за один стандартный 40-футовый контейнер — <strong>FEU</strong> (Forty-foot Equivalent Unit) — в долларах США.</p>
+    </article>
+    <article class="card">
+      <p class="tag">02 · Тип ставок</p>
+      <p class="big">Спот</p>
+      <p>Краткосрочные рыночные цены на разовые отправки, а не долгосрочные годовые контракты. В расчёт идут только реально согласованные ставки по грузам, которые отправляются или готовы к отправке; предварительные котировки и оферты отсеиваются.</p>
+    </article>
+    <article class="card">
+      <p class="tag">03 · Периодичность</p>
+      <p class="big">Раз в неделю</p>
+      <p>Данные обновляются еженедельно по четвергам.</p>
+    </article>
+    <article class="card">
+      <p class="tag">04 · Защита от выбросов</p>
+      <p class="big">медиана ±30%</p>
+      <p>Drewry берёт медианное значение по опросам экспедиторов (NVOCC) и отбрасывает данные, отклоняющиеся от медианы более чем на 30%.</p>
+    </article>
+  </div>
+
+  <h3 class="block-title">Что WCI показывает — и чего не показывает</h3>
+  <div class="grid g2">
+    <article class="card">
+      <p class="tag">Показывает</p>
+      <ul>
+        <li>спотовую ставку 40-футового контейнера по 8 ключевым маршрутам «Восток — Запад»;</li>
+        <li>недельную и месячную динамику рынка — процент изменения;</li>
+        <li>ориентир для вашего плеча, если оно близко к одному из восьми маршрутов.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <p class="tag">Не показывает</p>
+      <ul>
+        <li>вашу цену «под ключ»: локальные сборы, доставку до РФ, страховку и комиссию;</li>
+        <li>долгосрочные контрактные ставки — они фиксируются отдельно;</li>
+        <li>порты России: прямых российских маршрутов в WCI нет;</li>
+        <li>ставку конкретной сделки или конкретного перевозчика.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- ================= 02. ИЗ ЧЕГО СКЛАДЫВАЕТСЯ ================= -->
+<section class="panel" id="panel-lanes">
+  <div class="phead">
+    <div class="pnum">02</div>
+    <div>
+      <h2>Из чего складывается композитный индекс</h2>
+      <p class="psub">Восемь маршрутов, три направления и почему композит — не ваша ставка.</p>
+    </div>
+  </div>
+
+  <p class="intro">Композитный WCI — это средневзвешенное по объёмам перевозок значение по 8 ключевым торговым маршрутам «Восток — Запад». Все маршруты сгруппированы в три направления.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Направление (Trade Lane)</th>
+          <th scope="col">Маршруты в составе индекса WCI</th>
+          <th scope="col">Влияние и особенности</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Азия — Европа</strong></td>
+          <td>
+            <ul>
+              <li>Шанхай — Роттердам</li>
+              <li>Шанхай — Генуя</li>
+              <li>Роттердам — Шанхай</li>
+            </ul>
+          </td>
+          <td>Главный драйвер волатильности. Прямые отправки из Китая задают основной тренд. Обратный маршрут (Европа — Азия) всегда в разы дешевле из-за дисбаланса грузопотоков (возврат порожних контейнеров).</td>
+        </tr>
+        <tr>
+          <td><strong>Транстихоокеанское (Азия — США)</strong></td>
+          <td>
+            <ul>
+              <li>Шанхай — Лос-Анджелес (Западное побережье)</li>
+              <li>Шанхай — Нью-Йорк (Восточное побережье)</li>
+              <li>Лос-Анджелес — Шанхай</li>
+            </ul>
+          </td>
+          <td>Индикатор спроса в США. Ставки до Нью-Йорка традиционно выше, чем до Лос-Анджелеса, из-за более длинного плеча (через Панамский или Суэцкий каналы).</td>
+        </tr>
+        <tr>
+          <td><strong>Трансатлантическое (Европа — США)</strong></td>
+          <td>
+            <ul>
+              <li>Роттердам — Нью-Йорк</li>
+              <li>Нью-Йорк — Роттердам</li>
+            </ul>
+          </td>
+          <td>Наиболее стабильный сегмент. Меньше подвержен резким сезонным скачкам по сравнению с азиатским экспортом.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout warn"><strong>Важно:</strong> не смотрите только на общую цифру композитного индекса. Например, при росте ставок из Шанхая в Европу и одновременном падении ставок в США общий индекс может почти не измениться. Всегда анализируйте конкретный маршрут, близкий к вашей логистике.</div>
+
+  <div class="callout">Про веса: индекс средневзвешенный по объёмам перевозок — маршрут с большим грузопотоком влияет сильнее. Конкретные доли по каждому из 8 маршрутов — <em>нет данных в источнике</em>. В примере на вкладке «Примеры» веса 80 / 20 — условная иллюстрация.</div>
+</section>
+
+<!-- ================= 03. ЧТО ДВИГАЕТ ИНДЕКС ================= -->
+<section class="panel" id="panel-drivers">
+  <div class="phead">
+    <div class="pnum">03</div>
+    <div>
+      <h2>Что двигает индекс: 4 базовых триггера</h2>
+      <p class="psub">Сезонность, GRI, геополитика и blank sailings — четыре фактора, которые сдвигают ставки.</p>
+    </div>
+  </div>
+
+  <div class="grid g2">
+    <article class="card">
+      <p class="tag">Сезон</p>
+      <h3>1. Сезонность и праздники в Азии</h3>
+      <ul>
+        <li><strong>Пик перед Китайским Новым годом (январь — февраль):</strong> заводы в Китае стараются отгрузить максимум товара до каникул — ставки резко растут.</li>
+        <li><strong>Высокий сезон (июль — сентябрь):</strong> ритейлеры в Европе и США закупают товары к «Чёрной пятнице» и Рождеству.</li>
+        <li><strong>Затишье (март — апрель и ноябрь):</strong> спрос падает, индекс корректируется вниз.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <p class="tag">Тарифы линий</p>
+      <h3>2. GRI (General Rate Increase)</h3>
+      <p>Морские линии (Maersk, MSC, CMA CGM и др.) обычно 1-го и 15-го числа каждого месяца объявляют о плановом повышении ставок.</p>
+      <p>Если спрос высокий, повышение закрепляется в WCI; если контейнеровозы недогружены, линии вынуждены давать скидки, и индекс откатывается назад.</p>
+    </article>
+    <article class="card">
+      <p class="tag">Геополитика</p>
+      <h3>3. Геополитика и «узкие места» (chokepoints)</h3>
+      <p>Кризисы в Красном море (уход судов в обход Африки через мыс Доброй Надежды), засухи и очереди в Панамском канале, забастовки портовых рабочих или тайфуны в Южно-Китайском море мгновенно сокращают доступный тоннаж и толкают WCI вверх.</p>
+    </article>
+    <article class="card">
+      <p class="tag">Управление флотом</p>
+      <h3>4. Blank Sailings (отмена рейсов)</h3>
+      <p>Когда ставки падают слишком низко, судоходные компании искусственно убирают часть судов с линий, чтобы создать дефицит мест и остановить падение индекса.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ================= 04. ПРИМЕРЫ ================= -->
+<section class="panel" id="panel-examples">
+  <div class="phead">
+    <div class="pnum">04</div>
+    <div>
+      <h2>Примеры на пальцах</h2>
+      <p class="psub">Пять разобранных кейсов — от аналогии с такси до проверки счёта экспедитора.</p>
+    </div>
+  </div>
+
+  <p class="intro">Все цифры в примерах условные — так оговорено в источнике. Они нужны, чтобы понять логику, а не запомнить конкретные ставки.</p>
+
+  <article class="card mt16">
+    <p class="tag">Пример 1 · спот vs контракт</p>
+    <h3>WCI — как агрегатор такси, а не годовой абонемент</h3>
+    <p>Представьте, что WCI — это агрегатор такси (как Яндекс Go), который каждую неделю показывает среднюю цену поездки по городу «здесь и сейчас».</p>
+    <ul>
+      <li><strong>Долгосрочный контракт:</strong> вы договорились с соседом-таксистом, что весь год он возит вас на работу за 500 ₽ независимо от погоды.</li>
+      <li><strong>Спотовая ставка (WCI):</strong> вы вызываете машину через приложение в моменте. В ясный день поездка стоит 300 ₽, в ливень — 1 200 ₽. Индекс WCI показывает именно эту «текущую цену в приложении».</li>
+    </ul>
+  </article>
+
+  <article class="card mt16">
+    <p class="tag">Пример 2 · медиана и отсечение выбросов ±30%</p>
+    <h3>Пять ответов экспедиторов: как получается «чистая» цифра</h3>
+    <p>Аналитики спрашивают 5 экспедиторов, почём они реально отправили один 40-футовый контейнер из Шанхая в Европу на этой неделе.</p>
+    <div class="table-wrap compact">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Ответ</th>
+            <th scope="col">Ставка</th>
+            <th scope="col">Что с ней происходит</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td class="num">$2 800</td><td>в диапазоне</td></tr>
+          <tr><td>2</td><td class="num">$2 950</td><td>в диапазоне</td></tr>
+          <tr><td>3</td><td class="num">$3 000</td><td>медиана</td></tr>
+          <tr><td>4</td><td class="num">$3 100</td><td>в диапазоне</td></tr>
+          <tr><td>5</td><td class="num">$5 500</td><td>срочный опасный груз с доплатой — выбрасывается</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ol class="steps">
+      <li>Находим середину списка (медиану) — это <strong>$3 000</strong>.</li>
+      <li>Проверяем границы ±30% от $3 000: нижний порог — <strong>$2 100</strong>, верхний — <strong>$3 900</strong>.</li>
+      <li>Ставка <strong>$5 500</strong> вылетает за пределы $3 900, поэтому её выбрасывают, чтобы один дорогой груз не испортил статистику. В отчёт идёт чистая рыночная цена около <strong>$3 000</strong>.</li>
+    </ol>
+  </article>
+
+  <article class="card mt16">
+    <p class="tag">Пример 3 · композит из двух маршрутов</p>
+    <h3>Почему нельзя смотреть только на общую цифру</h3>
+    <p>Композитный WCI — это как «индекс продуктовой корзины» из 8 товаров, где у каждого товара свой вес. Представьте, что в вашей корзине всего 2 маршрута:</p>
+    <ul>
+      <li>Шанхай → Роттердам (огромный поток товаров, вес в индексе — 80%). Ставка: <strong>$4 000</strong>.</li>
+      <li>Роттердам → Шанхай (возврат полупустых контейнеров, вес — 20%). Ставка: <strong>$1 000</strong>.</li>
+    </ul>
+    <p class="calc">($4 000 × 0,8) + ($1 000 × 0,2) = $3 200 + $200 = <strong>$3 400</strong></p>
+    <p><strong>В чём ловушка?</strong> Через неделю товары в Европу подорожали на $500 (ставка стала $4 500), а на другом крупном плече (в США) ставки упали на $2 000. В итоге композитный индекс может показать <strong>$3 420</strong> (рост всего на <strong>+0,6%</strong>).</p>
+    <p>Если вы везёте товар из Китая в Европу и посмотрите только на общую цифру (+0,6%), вы решите, что цены стоят на месте. А на самом деле ваш маршрут подорожал на $500 (<strong>+12,5%</strong>). Вывод: всегда открывайте таблицу и смотрите строчку именно вашего направления.</p>
+    <p class="hint">Цифры примера условные, как оговорено в источнике: важна логика, а не итоговая арифметика.</p>
+  </article>
+
+  <article class="card mt16">
+    <p class="tag">Пример 4 · сезонность и blank sailings</p>
+    <h3>Эффект «часа пик» и «отмены автобусов»</h3>
+    <p>Рынок контейнеров живёт по тем же законам, что и городские перевозки.</p>
+    <div class="grid g2 inner">
+      <div class="mini">
+        <h4>Китайский Новый год (январь–февраль)</h4>
+        <p>Обычная неделя: из порта уходит <strong>100</strong> контейнеров, а мест на кораблях — <strong>110</strong>. Мест хватает всем, цена — <strong>$2 500</strong>.</p>
+        <p>За две недели до праздников все заводы хотят успеть отгрузить товар до закрытия на каникулы: желающих <strong>180</strong>, мест по-прежнему <strong>110</strong>. Возникает аукцион — цена взлетает до <strong>$4 500</strong>.</p>
+      </div>
+      <div class="mini">
+        <h4>Blank Sailings (март)</h4>
+        <p>В Китае затишье: желающих <strong>60</strong>, мест <strong>110</strong>. Чтобы не везти воздух, морские линии снижают цену до <strong>$1 800</strong>.</p>
+        <p>Перевозчики договариваются и отменяют половину рейсов — остаётся <strong>55</strong> мест. Снова лёгкий дефицит (60 грузов на 55 мест) — цена возвращается к <strong>$2 300</strong>.</p>
+      </div>
+      <div class="mini">
+        <h4>Обход Красного моря</h4>
+        <p>Обычно рейс из Китая в Европу туда-обратно занимает <strong>60 дней</strong>. Из-за обстрелов корабли плывут вокруг Африки, и рейс занимает <strong>80 дней</strong> (на 33% дольше).</p>
+        <p>Чтобы возить тот же объём грузов каждую неделю, теперь нужно на треть больше кораблей. Свободных судов нет — индекс WCI растёт в 2–3 раза.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="card mt16">
+    <p class="tag">Пример 5 · проверка экспедитора</p>
+    <h3>Шанхай → Санкт-Петербург: аргумент из индекса</h3>
+    <p>Прямого маршрута «Шанхай — СПб» в индексе WCI нет, но есть близкий по логике Шанхай — Роттердам.</p>
+    <ol class="steps">
+      <li><strong>Шаг 1. Фиксируем базовую точку (1-я неделя).</strong> Экспедитор выставляет счёт «под ключ»: <strong>$5 000</strong> за контейнер. Вы открываете WCI Шанхай — Роттердам: там <strong>$3 000</strong>. Разница в $2 000 логична: в вашу цену заложена перевалка в Европе или фидерное судно до СПб, страховка и комиссия.</li>
+      <li><strong>Шаг 2. Проверяем изменение через месяц (4-я неделя).</strong> Экспедитор присылает новый счёт: «Рынок вырос, теперь везём за $6 200 (+24%)». WCI Шанхай — Роттердам вырос с $3 000 до <strong>$3 300</strong>. Считаем: ($3 300 − $3 000) / $3 000 × 100% = <strong>+10%</strong>.</li>
+      <li><strong>Шаг 3. Вывод для переговоров.</strong> Мировой морской фрахт вырос на 10% (на $300), а ваш экспедитор поднял цену на 24% (на $1 200). Вы показываете ему график WCI и говорите: «Базовый фрахт вырос всего на $300, откуда взялись ещё $900 сверху? Давайте скорректируем ставку до <strong>$5 300 – $5 400</strong>». Так индекс становится главным аргументом в торге.</li>
+    </ol>
+  </article>
+</section>
+
+<!-- ================= 05. WCI VS ERAI ================= -->
+<section class="panel" id="panel-compare">
+  <div class="phead">
+    <div class="pnum">05</div>
+    <div>
+      <h2>WCI vs ERAI</h2>
+      <p class="psub">Море против железной дороги: чем индексы отличаются и когда ехать поездом.</p>
+    </div>
+  </div>
+
+  <p class="intro">Когда на графиках (например, на портале Index 1520) рядом строят ERAI Composite и WCI Drewry, это прямое сравнение стоимости перевозки контейнера по железной дороге против доставки по морю между Китаем и Европой. Оба индекса считаются в одинаковых единицах — долларах США за один стандартный 40-футовый контейнер (US$/FEU).</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Параметр</th>
+          <th scope="col">WCI Drewry (море)</th>
+          <th scope="col">ERAI Composite (железная дорога)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Расшифровка</strong></td>
+          <td>World Container Index</td>
+          <td>Eurasian Rail Alliance Index (Индекс Евразийского железнодорожного альянса)</td>
+        </tr>
+        <tr>
+          <td><strong>Вид транспорта</strong></td>
+          <td>Морские контейнеровозы (Deep Sea)</td>
+          <td>Контейнерные поезда по колее 1520 мм (через Казахстан, Россию и Беларусь)</td>
+        </tr>
+        <tr>
+          <td><strong>Маршруты</strong></td>
+          <td>8 главных морских маршрутов (Азия — Европа, Азия — США, Европа — США)</td>
+          <td>Транзитный коридор Китай — Европа (ERAI West) и Европа — Китай (ERAI East)</td>
+        </tr>
+        <tr>
+          <td><strong>Поведение кривой</strong></td>
+          <td>Резкие скачки и обвалы. Чувствителен к кризисам в проливах, погоде и нехватке судов.</td>
+          <td>Плавная линия. Железнодорожные тарифы более предсказуемы и меняются медленнее.</td>
+        </tr>
+        <tr>
+          <td><strong>Срок доставки</strong></td>
+          <td>Долго (обычно 35–55 дней в зависимости от маршрута).</td>
+          <td>Быстро (транзитное время по участку 1520 мм занимает около 8 дней, весь путь Китай — ЕС ~14–18 дней).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="block-title">Как читать график на практике</h3>
+  <div class="grid g2">
+    <article class="card">
+      <p class="tag">Обычная ситуация</p>
+      <h3>ERAI выше WCI</h3>
+      <p>Море (WCI): <strong>$2 500</strong>. Железная дорога (ERAI): <strong>$3 900</strong>.</p>
+      <p>Поезд дороже моря на <strong>$1 400</strong>, но доезжает в 2–3 раза быстрее. Если у вас недорогие товары (стройматериалы, пластик), вы выбираете море. Если дорогая электроника или сезонная одежда — переплачиваете за железную дорогу, чтобы быстрее продать товар.</p>
+    </article>
+    <article class="card">
+      <p class="tag">Кризис на море</p>
+      <h3>WCI пробивает ERAI снизу вверх</h3>
+      <p>Например, как в ноябре–декабре 2026 года, когда морской WCI поднялся до <strong>$4 226 – $4 609</strong>, а железнодорожный ERAI Composite держался на уровне <strong>$3 920</strong>.</p>
+      <p>Возникает рыночная аномалия: поезд становится одновременно и дешевле, и быстрее корабля. Момент, когда кривая WCI поднимается выше кривой ERAI, служит сигналом логистам массово переводить грузы с морских линий на железную дорогу.</p>
+    </article>
+  </div>
+
+  <div class="callout">В источнике отдельно оговорено: ERAI — это транзитный коридор Китай — Европа (ERAI West / ERAI East). Если вас интересует импорт непосредственно в РФ (например, до Москвы или Сибири), а не транзит в Европу, стоит уточнять, какие индексы использовать вместо европейского ERAI.</div>
+</section>
+
+<!-- ================= 06. ГРАФИК WCI ================= -->
+<section class="panel" id="panel-chart">
+  <div class="phead">
+    <div class="pnum">06</div>
+    <div>
+      <h2>График WCI</h2>
+      <p class="psub">Динамика композита: 2026 год и длинная история 2021–2026.</p>
+    </div>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat">
+      <span class="stat-l">Последнее значение</span>
+      <span class="stat-v" id="stat-last">$4 609</span>
+      <span class="stat-s" id="stat-last-date">17.12.2026</span>
+    </div>
+    <div class="stat">
+      <span class="stat-l">К прошлой неделе</span>
+      <span class="stat-v up" id="stat-delta">+5,8%</span>
+      <span class="stat-s" id="stat-delta-sub">10.12.2026 → 17.12.2026</span>
+    </div>
+    <div class="stat">
+      <span class="stat-l">Максимум 2026</span>
+      <span class="stat-v" id="stat-max">$4 639</span>
+      <span class="stat-s" id="stat-max-date">09.07.2026</span>
+    </div>
+    <div class="stat">
+      <span class="stat-l">Минимум 2026</span>
+      <span class="stat-v" id="stat-min">$1 899</span>
+      <span class="stat-s" id="stat-min-date">26.02.2026</span>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-head">
+      <p class="chart-title">Композит WCI · US$ за 40ft FEU</p>
+      <div class="seg" role="group" aria-label="Период графика">
+        <button type="button" class="active" data-range="2026">2026</button>
+        <button type="button" data-range="long">2021 — 2026</button>
+      </div>
+    </div>
+    <div id="chart-wrap" class="chart-wrap"></div>
+    <p class="hint chart-foot">Референсные точки — открытые публикации Drewry и отраслевых изданий, 2021–2026. Недельный ряд неполный: это опорные значения для ориентира, а не официальная выгрузка.</p>
+  </div>
+
+  <div class="callout">За 2026 год композит прошёл путь от <strong>$1 899</strong> (26 февраля) до <strong>$4 639</strong> (9 июля) — рост на 144%, — затем скорректировался и 17 декабря вышел на <strong>$4 609</strong>: на 56% ниже исторического пика 2021 года.</div>
+</section>
+
+<!-- ================= 07. ПРАКТИКА ================= -->
+<section class="panel" id="panel-practice">
+  <div class="phead">
+    <div class="pnum">07</div>
+    <div>
+      <h2>Практика: как применять WCI</h2>
+      <p class="psub">Бенчмаркинг, индексируемые контракты, аргументы для переговоров и чек-лист.</p>
+    </div>
+  </div>
+
+  <div class="grid g2">
+    <article class="card">
+      <p class="tag">Сценарий 1</p>
+      <h3>Бенчмаркинг — проверка адекватности цен</h3>
+      <p>Сравнивайте ставки, которые вам выставляют экспедиторы, с динамикой соответствующего плеча WCI. Важно смотреть не на абсолютное совпадение цифр (ваша ставка может включать локальные сборы или доставку до РФ), а на процент изменения за неделю или месяц.</p>
+    </article>
+    <article class="card">
+      <p class="tag">Сценарий 2</p>
+      <h3>Индексируемые контракты</h3>
+      <p>В международной практике крупные грузовладельцы привязывают долгосрочные контракты к формуле на базе WCI: если индекс вырастает или падает более чем на оговорённый порог (например, ±10%), ставка в контракте автоматически пересматривается.</p>
+    </article>
+    <article class="card">
+      <p class="tag">Сценарий 3</p>
+      <h3>Опережающий индикатор для российского рынка</h3>
+      <p>Хотя прямых российских портов в WCI нет, ставки на базовом плече Шанхай — Роттердам напрямую коррелируют со стоимостью фрахта на маршрутах из Китая в порты Балтики (Санкт-Петербург, Усть-Луга) и Азово-Черноморского бассейна (Новороссийск), так как судовладельцы перераспределяют флот между этими направлениями.</p>
+    </article>
+    <article class="card">
+      <p class="tag">Сценарий 4</p>
+      <h3>Аргумент в переговорах с экспедитором</h3>
+      <p>Последовательность: зафиксировать базовую точку (ставка экспедитора и WCI на одну дату) → посчитать процент изменения по WCI → показать график → предложить скорректированную ставку. Пример из вкладки «Примеры»: $5 300 – $5 400 вместо $6 200.</p>
+    </article>
+  </div>
+
+  <h3 class="block-title">Чек-лист</h3>
+  <ul class="check">
+    <li><label><input type="checkbox" data-id="c1"><span>Открываю WCI в четверг и смотрю плечо, близкое к своему маршруту (для Балтики — Шанхай — Роттердам).</span></label></li>
+    <li><label><input type="checkbox" data-id="c2"><span>Сравниваю не абсолютную цифру, а процент изменения за неделю или месяц.</span></label></li>
+    <li><label><input type="checkbox" data-id="c3"><span>Фиксирую базовую точку: ставка экспедитора и значение WCI на одну дату.</span></label></li>
+    <li><label><input type="checkbox" data-id="c4"><span>Если экспедитор поднял цену сильнее индекса — запрашиваю обоснование разницы.</span></label></li>
+    <li><label><input type="checkbox" data-id="c5"><span>Проверяю, не поднялся ли WCI выше ERAI: это сигнал переводить груз на железную дорогу.</span></label></li>
+    <li><label><input type="checkbox" data-id="c6"><span>Для долгосрочного контракта прописываю порог пересмотра ставки (например, ±10%).</span></label></li>
+    <li><label><input type="checkbox" data-id="c7"><span>Держу в голове сезонность: Китайский Новый год (январь — февраль), высокий сезон (июль — сентябрь), затишье (март — апрель, ноябрь).</span></label></li>
+    <li><label><input type="checkbox" data-id="c8"><span>Помню про GRI 1-го и 15-го числа месяца — не путаю плановое повышение с рыночным скачком.</span></label></li>
+  </ul>
+  <p class="hint" id="check-count"></p>
+</section>
+
+<!-- ================= 08. СЛОВАРЬ ================= -->
+<section class="panel" id="panel-glossary">
+  <div class="phead">
+    <div class="pnum">08</div>
+    <div>
+      <h2>Словарь</h2>
+      <p class="psub">Аббревиатуры из счетов, контрактов и новостей — простыми словами.</p>
+    </div>
+  </div>
+
+  <dl class="gloss">
+    <div class="gloss-item"><dt>FEU</dt><dd>Forty-foot Equivalent Unit. Один 40-футовый контейнер. Именно в US$ за FEU публикуются значения WCI.</dd></div>
+    <div class="gloss-item"><dt>TEU</dt><dd>Twenty-foot Equivalent Unit. Один 20-футовый контейнер. В TEU указывают маршрутные ставки SCFI, поэтому цифры WCI и SCFI сравнивать напрямую нельзя.</dd></div>
+    <div class="gloss-item"><dt>Спот-ставка</dt><dd>Цена разовой отправки «здесь и сейчас», без долгосрочных договорённостей. WCI считает только спот.</dd></div>
+    <div class="gloss-item"><dt>Контрактная ставка</dt><dd>Цена, зафиксированная на длительный срок (квартал, год). В расчёт WCI не входит; её показывает, например, индекс XSI от Xeneta.</dd></div>
+    <div class="gloss-item"><dt>NVOCC</dt><dd>Non-Vessel Operating Common Carrier: экспедитор, у которого нет своих судов. Drewry опрашивает таких участников рынка и берёт медиану их ответов.</dd></div>
+    <div class="gloss-item"><dt>GRI</dt><dd>General Rate Increase: плановое повышение ставок судоходными линиями, обычно 1-го и 15-го числа месяца.</dd></div>
+    <div class="gloss-item"><dt>Blank Sailing</dt><dd>Отменённый рейс. Линии убирают часть судов с маршрута, чтобы сократить предложение и остановить падение ставок.</dd></div>
+    <div class="gloss-item"><dt>Chokepoint</dt><dd>Узкое место морского маршрута: Суэцкий канал и Красное море, Панамский канал, Ормузский пролив, Малаккский пролив. Авария или блокада здесь двигает ставки.</dd></div>
+    <div class="gloss-item"><dt>BAF</dt><dd>Bunker Adjustment Factor: топливная надбавка к базовому фрахту.</dd></div>
+    <div class="gloss-item"><dt>THC</dt><dd>Terminal Handling Charge: плата за обработку контейнера в порту.</dd></div>
+    <div class="gloss-item"><dt>Демередж / детеншн</dt><dd>Плата за простой: за хранение контейнера на терминале сверх нормы (демередж) и за использование контейнера сверх нормы (детеншн).</dd></div>
+    <div class="gloss-item"><dt>Фидер</dt><dd>Небольшое судно-«шаттл», которое возит контейнеры между крупным хабом и небольшим портом.</dd></div>
+    <div class="gloss-item"><dt>Композит</dt><dd>Сводный индекс WCI по всем 8 маршрутам, средневзвешенный по объёмам перевозок.</dd></div>
+    <div class="gloss-item"><dt>Индексируемый контракт</dt><dd>Контракт, в котором ставка пересчитывается по формуле от индекса (например, WCI), если он изменился больше чем на порог (например, ±10%).</dd></div>
+    <div class="gloss-item"><dt>FCL / LCL</dt><dd>FCL — целый контейнер (Full Container Load), LCL — сборная партия (Less than Container Load).</dd></div>
+  </dl>
+</section>
+
+<!-- ================= 09. ДРУГИЕ ИНДЕКСЫ ================= -->
+<section class="panel" id="panel-indices">
+  <div class="phead">
+    <div class="pnum">09</div>
+    <div>
+      <h2>Другие индексы</h2>
+      <p class="psub">SCFI, FBX, CCFI, XSI и BDI: чем отличаются и какой когда нужен.</p>
+    </div>
+  </div>
+
+  <p class="intro">WCI — не единственный ориентир. Индексы считаются по разным корзинам маршрутов, в разных единицах и с разной частотой.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Индекс</th>
+          <th scope="col">Кто публикует</th>
+          <th scope="col">Что измеряет</th>
+          <th scope="col">Частота</th>
+          <th scope="col">Единица</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>WCI</strong></td>
+          <td>Drewry</td>
+          <td>Спот по 8 маршрутам «Восток — Запад»</td>
+          <td>Еженедельно, четверг</td>
+          <td>USD/FEU (40ft)</td>
+        </tr>
+        <tr>
+          <td><strong>SCFI</strong></td>
+          <td>Шанхайская биржа (SSE)</td>
+          <td>Спот-экспорт из Шанхая по основным направлениям</td>
+          <td>Еженедельно, пятница</td>
+          <td>USD/TEU по маршрутам; сводный — в пунктах</td>
+        </tr>
+        <tr>
+          <td><strong>CCFI</strong></td>
+          <td>Шанхайская биржа (SSE)</td>
+          <td>Сводный индекс экспорта Китая — шире, чем SCFI</td>
+          <td>Еженедельно, пятница</td>
+          <td>Пункты (база 1000 = 01.01.1998)</td>
+        </tr>
+        <tr>
+          <td><strong>FBX</strong></td>
+          <td>Freightos</td>
+          <td>Спот по 12 основным маршрутам</td>
+          <td>Ежедневно</td>
+          <td>USD/FEU (40ft)</td>
+        </tr>
+        <tr>
+          <td><strong>XSI</strong></td>
+          <td>Xeneta</td>
+          <td>Долгосрочные контрактные ставки</td>
+          <td>Ежемесячно</td>
+          <td>USD/FEU</td>
+        </tr>
+        <tr>
+          <td><strong>BDI</strong></td>
+          <td>Baltic Exchange</td>
+          <td>Сухие балки (уголь, руда, зерно), не контейнеры</td>
+          <td>Ежедневно</td>
+          <td>Пункты</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="block-title">Какой индекс когда нужен</h3>
+  <div class="grid g2">
+    <article class="card">
+      <p class="tag">WCI</p>
+      <p>Ориентир для Азия — Европа и Азия — США, бенчмарк в переговорах, привязка контракта. Ставка в долларах за 40-футовый контейнер.</p>
+    </article>
+    <article class="card">
+      <p class="tag">FBX</p>
+      <p>Нужна ежедневная динамика и больше маршрутов, включая направления север — юг.</p>
+    </article>
+    <article class="card">
+      <p class="tag">SCFI / CCFI</p>
+      <p>SCFI — экспортный срез именно из Шанхая. CCFI — общий экспортный срез Китая с длинным историческим рядом.</p>
+    </article>
+    <article class="card">
+      <p class="tag">XSI / BDI</p>
+      <p>XSI — долгосрочные контракты. BDI — сухие грузы; к контейнерам отношения не имеет.</p>
+    </article>
+  </div>
+
+  <div class="callout">Сравнивать индексы в лоб нельзя: у них разные корзины маршрутов, единицы (FEU / TEU / пункты), периодичность и состав участников. Надёжнее сравнивать направление и процент изменения.</div>
+</section>
+
+<!-- ================= 10. ИСТОРИЯ WCI ================= -->
+<section class="panel" id="panel-history">
+  <div class="phead">
+    <div class="pnum">10</div>
+    <div>
+      <h2>История WCI</h2>
+      <p class="psub">От $10 377 в сентябре 2021 до $4 609 в декабре 2026.</p>
+    </div>
+  </div>
+
+  <p class="intro">WCI — один из самых волатильных товарных индексов: за пять лет он прошёл путь от исторического максимума до дна и обратно. Ключевые точки — по открытым публикациям Drewry и отраслевых изданий.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Дата</th>
+          <th scope="col">WCI, US$/40ft</th>
+          <th scope="col">Событие</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">23.09.2021</td><td class="num"><strong>$10 377</strong></td><td>Исторический максимум: пандемийный бум, дефицит контейнеров и судов, пробки в портах.</td></tr>
+        <tr><td class="num">26.10.2023</td><td class="num"><strong>$1 342</strong></td><td>Дно: −87% от максимума, избыток тоннажа, слабый спрос.</td></tr>
+        <tr><td class="num">18.07.2024</td><td class="num"><strong>$5 937</strong></td><td>Пик после ухода судов из Красного моря в обход Африки.</td></tr>
+        <tr><td class="num">04.12.2025</td><td class="num"><strong>$1 927</strong></td><td>Локальный минимум.</td></tr>
+        <tr><td class="num">26.02.2026</td><td class="num"><strong>$1 899</strong></td><td>Минимум 2026 года.</td></tr>
+        <tr><td class="num">09.07.2026</td><td class="num"><strong>$4 639</strong></td><td>Максимум 2026 года: +144% к февральскому дну.</td></tr>
+        <tr><td class="num">17.12.2026</td><td class="num"><strong>$4 609</strong></td><td>+6% за неделю, максимум с июля 2026.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="block-title">Что видно из истории</h3>
+  <ul>
+    <li><strong>Амплитуда — почти восьмикратная:</strong> от $1 342 до $10 377.</li>
+    <li><strong>Обвал 2021 → 2023:</strong> −87% за два года.</li>
+    <li><strong>Красное море 2024:</strong> рост до $5 937, затем снова снижение к $1 927 в 2025 году.</li>
+    <li><strong>2026 год:</strong> от $1 899 (26 февраля) до $4 639 (9 июля) — рост на 144%.</li>
+    <li><strong>Сейчас:</strong> $4 609 — на 56% ниже пика 2021 и на 22% ниже пика 2024.</li>
+  </ul>
+
+  <div class="callout">Волатильность — норма для этого рынка. Планировать закупку по одной неделе нельзя: смотрите тренд и строку своего направления в графике на вкладке 06.</div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-row">
+    <p>Памятка об индексе Drewry World Container Index — учебный материал. Не является инвестиционной рекомендацией.</p>
+    <p>Данные: открытые публикации Drewry и отраслевых изданий, 2021–2026.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     НАСТРОЙКА ИСТОЧНИКА ДАННЫХ
+     Вставьте сюда API-ключ OilPriceAPI — страница сама раз в неделю
+     будет запрашивать последнее значение WCI и дописывать его в
+     локальную историю (localStorage: wci_history_v1).
+     Пока ключ пуст, график строится по референсной истории.
+     ============================================================ */
+  var WCI_CONFIG = {
+    apiKey: 'faf831389309170570a96c27060aad4f07e4cbaa08897f1d6e4034867ef578de',   
+    apiUrl: 'https://api.oilpriceapi.com/v1/prices/latest?by_code=CONTAINER_FREIGHT_COMPOSITE_USD',
+    minIntervalDays: 7
+  };
+
+  var STORAGE_HISTORY = 'wci_history_v1';
+  var STORAGE_LAST_FETCH = 'wci_last_fetch_v1';
+  var STORAGE_CHECK = 'wci_checklist_v1';
+
+  /* Референсная история WCI, US$ за 40ft FEU.
+     Ключевые недельные значения из открытых публикаций Drewry
+     и отраслевых изданий (2026). Ряд неполный — только опорные точки. */
+  var WCI_2026 = [
+    { date: '2026-01-31', value: 2220 },
+    { date: '2026-02-26', value: 1899 },
+    { date: '2026-04-09', value: 2309 },
+    { date: '2026-05-21', value: 2712 },
+    { date: '2026-07-09', value: 4639 },
+    { date: '2026-07-16', value: 4547 },
+    { date: '2026-08-20', value: 4526 },
+    { date: '2026-09-03', value: 4465 },
+    { date: '2026-10-01', value: 4434 },
+    { date: '2026-10-08', value: 4351 },
+    { date: '2026-10-22', value: 4585 },
+    { date: '2026-11-12', value: 4305 },
+    { date: '2026-12-03', value: 4308 },
+    { date: '2026-12-10', value: 4358 },
+    { date: '2026-12-17', value: 4609 }
+  ];
+
+  var WCI_MILESTONES = [
+    { date: '2021-09-23', value: 10377 },
+    { date: '2023-10-26', value: 1342 },
+    { date: '2024-07-18', value: 5937 },
+    { date: '2025-12-04', value: 1927 }
+  ];
+
+  var activeRange = '2026';
+
+  /* ---------- localStorage ---------- */
+  function lsGet(k) {
+    try { return window.localStorage.getItem(k); } catch (e) { return null; }
+  }
+  function lsSet(k, v) {
+    try { window.localStorage.setItem(k, v); return true; } catch (e) { return false; }
+  }
+
+  /* ---------- даты и числа ---------- */
+  function pad2(n) {
+    n = Number(n);
+    return n < 10 ? '0' + n : '' + n;
+  }
+  function parseIsoDate(value) {
+    if (value === null || value === undefined) return null;
+    var s = String(value);
+    var m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (m) return m[1] + '-' + m[2] + '-' + m[3];
+    var t = Date.parse(s);
+    if (!isNaN(t)) return new Date(t).toISOString().slice(0, 10);
+    return null;
+  }
+  function dateToMs(iso) {
+    var p = iso.split('-');
+    return Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  }
+  function fmtDate(iso) {
+    var p = String(iso).split('-');
+    if (p.length < 3) return String(iso);
+    return pad2(p[2]) + '.' + pad2(p[1]) + '.' + p[0];
+  }
+  function fmtNum(v) {
+    var n = Number(v);
+    if (!isFinite(n)) return '—';
+    var s;
+    if (Math.abs(n - Math.round(n)) < 0.05) s = String(Math.round(n));
+    else s = n.toFixed(1);
+    var neg = s.charAt(0) === '-';
+    if (neg) s = s.slice(1);
+    var parts = s.split('.');
+    var ip = parts[0];
+    var grouped = '';
+    while (ip.length > 3) {
+      grouped = ' ' + ip.slice(-3) + grouped;
+      ip = ip.slice(0, -3);
+    }
+    grouped = ip + grouped;
+    var res = grouped + (parts.length > 1 ? ',' + parts[1] : '');
+    return (neg ? '-' : '') + res;
+  }
+  function setText(id, text) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = text;
+  }
+
+  /* ---------- история из localStorage (дописывается API) ---------- */
+  function loadStoredHistory() {
+    var raw = lsGet(STORAGE_HISTORY);
+    if (!raw) return [];
+    var arr;
+    try { arr = JSON.parse(raw); } catch (e) { return []; }
+    if (!arr || !arr.length) return [];
+    var out = [], i, it, v, d;
+    for (i = 0; i < arr.length; i++) {
+      it = arr[i];
+      if (!it) continue;
+      v = Number(it.value);
+      d = parseIsoDate(it.date);
+      if (!d) continue;
+      if (!isFinite(v) || v <= 0) continue;
+      out.push({ date: d, value: v });
+    }
+    return out;
+  }
+  function saveStoredPoint(dateIso, value) {
+    var list = loadStoredHistory();
+    var i, found = false;
+    for (i = 0; i < list.length; i++) {
+      if (list[i].date === dateIso) { list[i].value = value; found = true; break; }
+    }
+    if (!found) list.push({ date: dateIso, value: value });
+    list.sort(function (a, b) { return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+    if (list.length > 520) list = list.slice(list.length - 520);
+    lsSet(STORAGE_HISTORY, JSON.stringify(list));
+  }
+
+  /* ---------- серии ---------- */
+  function dedupeSort(arr) {
+    arr.sort(function (a, b) { return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+    var out = [], i;
+    for (i = 0; i < arr.length; i++) {
+      if (out.length && out[out.length - 1].date === arr[i].date) out[out.length - 1] = arr[i];
+      else out.push({ date: arr[i].date, value: arr[i].value });
+    }
+    return out;
+  }
+  function getSeries(range) {
+    var base = [], i;
+    if (range === 'long') base = base.concat(WCI_MILESTONES);
+    base = base.concat(WCI_2026);
+    var stored = loadStoredHistory();
+    for (i = 0; i < stored.length; i++) {
+      if (range === '2026' && stored[i].date < '2026-01-01') continue;
+      base.push(stored[i]);
+    }
+    return dedupeSort(base);
+  }
+
+  /* ---------- SVG ---------- */
+  function svgEl(name, attrs) {
+    var el = document.createElementNS('http://www.w3.org/2000/svg', name);
+    if (attrs) {
+      for (var k in attrs) {
+        if (Object.prototype.hasOwnProperty.call(attrs, k)) el.setAttribute(k, attrs[k]);
+      }
+    }
+    return el;
+  }
+
+  function drawChart(points) {
+    var host = document.getElementById('chart-wrap');
+    if (!host) return;
+    while (host.firstChild) host.removeChild(host.firstChild);
+
+    if (!points || !points.length) {
+      var emptyMsg = document.createElement('p');
+      emptyMsg.className = 'chart-empty';
+      emptyMsg.textContent = 'Нет данных для графика.';
+      host.appendChild(emptyMsg);
+      return;
+    }
+
+    var W = 860, H = 400, PL = 78, PR = 26, PT = 38, PB = 60;
+    var n = points.length, i;
+    var times = [], vals = [];
+    for (i = 0; i < n; i++) {
+      times.push(dateToMs(points[i].date));
+      vals.push(points[i].value);
+    }
+
+    var minT = Math.min.apply(null, times);
+    var maxT = Math.max.apply(null, times);
+    var minV = Math.min.apply(null, vals);
+    var maxV = Math.max.apply(null, vals);
+
+    if (minT === maxT) { minT -= 86400000 * 3; maxT += 86400000 * 3; }
+    if (minV === maxV) {
+      var swell = Math.max(100, minV * 0.05);
+      minV = Math.max(0, minV - swell);
+      maxV = maxV + swell;
+    } else {
+      var padV = (maxV - minV) * 0.12;
+      minV = Math.max(0, minV - padV);
+      maxV = maxV + padV;
+    }
+
+    function xOf(t) { return PL + (t - minT) / (maxT - minT) * (W - PL - PR); }
+    function yOf(v) { return H - PB - (v - minV) / (maxV - minV) * (H - PT - PB); }
+
+    var svg = svgEl('svg', {
+      viewBox: '0 0 ' + W + ' ' + H,
+      preserveAspectRatio: 'xMidYMid meet',
+      role: 'img',
+      'aria-label': 'Линейный график Drewry World Container Index'
+    });
+    svg.setAttribute('class', 'wci-svg');
+
+    var defs = svgEl('defs');
+    var lg = svgEl('linearGradient', { id: 'wciArea', x1: '0', y1: '0', x2: '0', y2: '1' });
+    lg.appendChild(svgEl('stop', { offset: '0%', 'stop-color': '#d3ac63', 'stop-opacity': '0.26' }));
+    lg.appendChild(svgEl('stop', { offset: '100%', 'stop-color': '#d3ac63', 'stop-opacity': '0' }));
+    defs.appendChild(lg);
+    svg.appendChild(defs);
+
+    var T = 4;
+    for (i = 0; i <= T; i++) {
+      var tv = minV + (maxV - minV) * i / T;
+      var gy = yOf(tv);
+      svg.appendChild(svgEl('line', { x1: PL, y1: gy.toFixed(1), x2: W - PR, y2: gy.toFixed(1), stroke: 'rgba(255,255,255,0.06)', 'stroke-width': 1 }));
+      var yl = svgEl('text', { x: PL - 10, y: (gy + 4).toFixed(1), 'text-anchor': 'end', fill: '#7f90a4', 'font-size': 12 });
+      yl.textContent = fmtNum(Math.round(tv));
+      svg.appendChild(yl);
+    }
+
+    svg.appendChild(svgEl('line', { x1: PL, y1: PT, x2: PL, y2: H - PB, stroke: '#2a3a4d', 'stroke-width': 1 }));
+    svg.appendChild(svgEl('line', { x1: PL, y1: H - PB, x2: W - PR, y2: H - PB, stroke: '#2a3a4d', 'stroke-width': 1 }));
+
+    var yTitle = svgEl('text', { x: PL, y: PT - 14, fill: '#93a2b4', 'font-size': 12, 'font-weight': 700 });
+    yTitle.textContent = 'USD за 40ft (FEU)';
+    svg.appendChild(yTitle);
+
+    var xTitle = svgEl('text', { x: W - PR, y: H - 14, 'text-anchor': 'end', fill: '#93a2b4', 'font-size': 12 });
+    xTitle.textContent = 'дата наблюдения';
+    svg.appendChild(xTitle);
+
+    var idxs = [];
+    if (n === 1) idxs = [0];
+    else if (n === 2) idxs = [0, 1];
+    else idxs = [0, Math.floor((n - 1) / 2), n - 1];
+    for (i = 0; i < idxs.length; i++) {
+      var k = idxs[i];
+      if (i > 0 && k === idxs[i - 1]) continue;
+      var lx = xOf(times[k]);
+      if (n === 2 && i === 0 && (xOf(times[1]) - lx) < 80) continue;
+      var anchor = 'middle';
+      if (lx < PL + 30) anchor = 'start';
+      if (lx > W - PR - 30) anchor = 'end';
+      var xl = svgEl('text', { x: lx.toFixed(1), y: H - PB + 20, 'text-anchor': anchor, fill: '#7f90a4', 'font-size': 12 });
+      xl.textContent = fmtDate(points[k].date);
+      svg.appendChild(xl);
+    }
+
+    if (n > 1) {
+      var lineArr = [], areaArr = [];
+      for (i = 0; i < n; i++) {
+        var px = xOf(times[i]).toFixed(1);
+        var py = yOf(vals[i]).toFixed(1);
+        lineArr.push(px + ',' + py);
+        areaArr.push(px + ',' + py);
+      }
+      var baseY = (H - PB).toFixed(1);
+      var areaPts = xOf(times[0]).toFixed(1) + ',' + baseY + ' ' + areaArr.join(' ') + ' ' + xOf(times[n - 1]).toFixed(1) + ',' + baseY;
+      svg.appendChild(svgEl('polygon', { points: areaPts, fill: 'url(#wciArea)', stroke: 'none' }));
+      svg.appendChild(svgEl('polyline', {
+        points: lineArr.join(' '),
+        fill: 'none',
+        stroke: '#d3ac63',
+        'stroke-width': 2.4,
+        'stroke-linejoin': 'round',
+        'stroke-linecap': 'round'
+      }));
+    }
+
+    var r = n > 40 ? 2.4 : (n > 20 ? 3 : 4.2);
+    for (i = 0; i < n; i++) {
+      var c = svgEl('circle', {
+        cx: xOf(times[i]).toFixed(1),
+        cy: yOf(vals[i]).toFixed(1),
+        r: r,
+        fill: '#d3ac63',
+        stroke: '#0c1420',
+        'stroke-width': 1.5
+      });
+      var tEl = svgEl('title');
+      tEl.textContent = fmtDate(points[i].date) + ' — ' + fmtNum(vals[i]) + ' USD/40ft';
+      c.appendChild(tEl);
+      svg.appendChild(c);
+    }
+
+    /* подпись максимума (если это не последняя точка) */
+    var maxIdx = 0;
+    for (i = 1; i < n; i++) if (vals[i] > vals[maxIdx]) maxIdx = i;
+    if (maxIdx !== n - 1) {
+      var mxLabelY = yOf(vals[maxIdx]) - 12;
+      if (mxLabelY < PT + 2) mxLabelY = yOf(vals[maxIdx]) + 22;
+      var mxLab = svgEl('text', {
+        x: xOf(times[maxIdx]).toFixed(1),
+        y: mxLabelY.toFixed(1),
+        'text-anchor': maxIdx === 0 ? 'start' : 'middle',
+        fill: '#cbb27a',
+        'font-size': 12
+      });
+      mxLab.textContent = '$' + fmtNum(vals[maxIdx]);
+      svg.appendChild(mxLab);
+    }
+
+    /* подпись последней точки */
+    var last = n - 1;
+    var lpx = xOf(times[last]);
+    var lpy = yOf(vals[last]);
+    var labY = lpy - 12;
+    if (labY < PT + 2) labY = lpy + 22;
+    var lab = svgEl('text', {
+      x: lpx.toFixed(1),
+      y: labY.toFixed(1),
+      'text-anchor': lpx > W - PR - 90 ? 'end' : 'middle',
+      fill: '#f0d391',
+      'font-size': 13,
+      'font-weight': 700
+    });
+    lab.textContent = '$' + fmtNum(vals[last]);
+    svg.appendChild(lab);
+
+    host.appendChild(svg);
+  }
+
+  /* ---------- сводка ---------- */
+  function updateStats() {
+    var s = getSeries('2026');
+    if (!s.length) return;
+    var last = s[s.length - 1];
+    var prev = s.length > 1 ? s[s.length - 2] : null;
+    var mx = s[0], mn = s[0], i;
+    for (i = 1; i < s.length; i++) {
+      if (s[i].value > mx.value) mx = s[i];
+      if (s[i].value < mn.value) mn = s[i];
+    }
+
+    setText('stat-last', '$' + fmtNum(last.value));
+    setText('stat-last-date', fmtDate(last.date));
+    setText('tape-last', '$' + fmtNum(last.value));
+    setText('tape-date', fmtDate(last.date));
+    setText('stat-max', '$' + fmtNum(mx.value));
+    setText('stat-max-date', fmtDate(mx.date));
+    setText('stat-min', '$' + fmtNum(mn.value));
+    setText('stat-min-date', fmtDate(mn.date));
+
+    if (prev) {
+      var d = (last.value - prev.value) / prev.value * 100;
+      var sign = d >= 0 ? '+' : '−';
+      setText('stat-delta', sign + Math.abs(d).toFixed(1).replace('.', ',') + '%');
+      setText('stat-delta-sub', fmtDate(prev.date) + ' → ' + fmtDate(last.date));
+      var td = document.getElementById('tape-delta');
+      if (td) {
+        td.textContent = (d >= 0 ? '▲ ' : '▼ ') + Math.abs(d).toFixed(1).replace('.', ',') + '% за неделю';
+        td.className = 'sub ' + (d >= 0 ? 'up' : 'down');
+      }
+      var sd = document.getElementById('stat-delta');
+      if (sd) sd.className = 'stat-v ' + (d >= 0 ? 'up' : 'down');
+    }
+  }
+
+  function renderAll() {
+    updateStats();
+    drawChart(getSeries(activeRange));
+  }
+
+  /* ---------- тихая подгрузка из API (если задан ключ) ---------- */
+  function extractLatest(json) {
+    if (!json) return null;
+    var obj = json;
+    if (obj.data !== undefined && obj.data !== null) obj = obj.data;
+    if (Array.isArray(obj)) obj = obj[0];
+    if (!obj || typeof obj !== 'object') return null;
+
+    var value = null;
+    var keys = ['price', 'value', 'last_price', 'last', 'close'];
+    for (var i = 0; i < keys.length; i++) {
+      if (obj[keys[i]] !== undefined && obj[keys[i]] !== null && obj[keys[i]] !== '') {
+        var num = Number(obj[keys[i]]);
+        if (isFinite(num) && num > 0) { value = num; break; }
+      }
+    }
+    if (value === null) return null;
+
+    var rawDate = obj.observed_at || obj.observedAt || obj.timestamp || obj.datetime || obj.created_at || obj.date || null;
+    var date = null;
+    if (rawDate !== null && rawDate !== undefined) {
+      if (typeof rawDate === 'number') {
+        var d = new Date(rawDate < 1e12 ? rawDate * 1000 : rawDate);
+        if (!isNaN(d.getTime())) date = d.toISOString().slice(0, 10);
+      } else {
+        date = parseIsoDate(rawDate);
+      }
+    }
+    if (!date) {
+      var now = new Date();
+      date = now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate());
+    }
+    return { value: value, date: date };
+  }
+
+  function maybeSyncFromApi() {
+    if (!WCI_CONFIG.apiKey) return;
+    var last = Number(lsGet(STORAGE_LAST_FETCH) || '0');
+    var gap = WCI_CONFIG.minIntervalDays * 24 * 60 * 60 * 1000;
+    if (last && (new Date().getTime() - last) < gap) return;
+
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', WCI_CONFIG.apiUrl, true);
+    xhr.setRequestHeader('Authorization', 'Token ' + WCI_CONFIG.apiKey);
+    xhr.timeout = 15000;
+    xhr.onload = function () {
+      if (xhr.status !== 200) return;
+      var json = null;
+      try { json = JSON.parse(xhr.responseText); } catch (e) { return; }
+      var parsed = extractLatest(json);
+      if (!parsed) return;
+      saveStoredPoint(parsed.date, parsed.value);
+      lsSet(STORAGE_LAST_FETCH, String(new Date().getTime()));
+      renderAll();
+    };
+    xhr.send();
+  }
+
+  /* ---------- чек-лист ---------- */
+  function updateCheckCount() {
+    var boxes = document.querySelectorAll('.check input[type="checkbox"]');
+    var total = boxes.length, doneCount = 0, i;
+    for (i = 0; i < total; i++) if (boxes[i].checked) doneCount++;
+    var el = document.getElementById('check-count');
+    if (el) el.textContent = 'Отмечено ' + doneCount + ' из ' + total + '. Отметки сохраняются в браузере (wci_checklist_v1).';
+  }
+  function initChecklist() {
+    var boxes = document.querySelectorAll('.check input[type="checkbox"]');
+    var saved = {};
+    try { saved = JSON.parse(lsGet(STORAGE_CHECK) || '{}') || {}; } catch (e) { saved = {}; }
+    var i;
+    for (i = 0; i < boxes.length; i++) {
+      (function (cb) {
+        var id = cb.getAttribute('data-id');
+        if (saved[id]) cb.checked = true;
+        cb.addEventListener('change', function () {
+          var st = {};
+          try { st = JSON.parse(lsGet(STORAGE_CHECK) || '{}') || {}; } catch (e2) { st = {}; }
+          st[id] = cb.checked;
+          lsSet(STORAGE_CHECK, JSON.stringify(st));
+          updateCheckCount();
+        });
+      })(boxes[i]);
+    }
+    updateCheckCount();
+  }
+
+  /* ---------- инициализация ---------- */
+  function init() {
+    var tabs = document.querySelectorAll('.tab-btn');
+    var panels = document.querySelectorAll('.panel');
+    var i;
+
+    function activateTab(name) {
+      var j;
+      for (j = 0; j < tabs.length; j++) {
+        var on = tabs[j].getAttribute('data-tab') === name;
+        tabs[j].className = on ? 'tab-btn active' : 'tab-btn';
+        tabs[j].setAttribute('aria-selected', on ? 'true' : 'false');
+      }
+      for (j = 0; j < panels.length; j++) {
+        panels[j].className = (panels[j].id === 'panel-' + name) ? 'panel active' : 'panel';
+      }
+    }
+
+    for (i = 0; i < tabs.length; i++) {
+      tabs[i].addEventListener('click', function () {
+        activateTab(this.getAttribute('data-tab'));
+      });
+    }
+
+    var initial = String(window.location.hash || '').replace('#', '');
+    if (!document.getElementById('panel-' + initial)) initial = 'what';
+    activateTab(initial);
+
+    var segButtons = document.querySelectorAll('.seg button');
+    for (i = 0; i < segButtons.length; i++) {
+      segButtons[i].addEventListener('click', function () {
+        activeRange = this.getAttribute('data-range');
+        for (var j = 0; j < segButtons.length; j++) {
+          segButtons[j].className = (segButtons[j] === this) ? 'active' : '';
+        }
+        drawChart(getSeries(activeRange));
+      });
+    }
+
+    initChecklist();
+    renderAll();
+    maybeSyncFromApi();
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
